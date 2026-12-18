@@ -8,7 +8,6 @@
 Values read 2026-12-16: R = 0.3: p_a = 0.9311 (total -0.0190 / +0.0245; uncertainty graphs 2.07 % up, 2.66 % down at 30 GeV);
 R = 0.4: p_a = 0.9347.
 
-**The result of 2026-12-15 used pT / 0.935** (`INSITU_DIVISOR` in `configs/analysis.config`), which is the R = 0.4 value of this
-file, on R = 0.3 jets. State of the switch to the file value: `docs/history/OUTSTANDING.md`.
+The chain reads the R = 0.3 function of this file (`INSITU_SOURCE: file` in `configs/analysis.config`): pT / 0.9311.
 
 `funcs_insitu.root`: older file (R = 0.4, 0.6, 0.8 functions only), not read by the chain.

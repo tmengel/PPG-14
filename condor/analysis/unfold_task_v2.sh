@@ -125,7 +125,8 @@ cmp -s "${UNFOLD_EFF_FILE}" "${RUN}/unfolding_hists/probability_hists_AA_r03.roo
 "${DIJET_ANA}/macros/analysis/run_one_update_v2.sh" "${C}" "${RUN}" || die "run_one_update class ${C}"
 grep -q "^trend plateau:" "${RUN}/logs/sys/datastage_cent${C}.log" || die "nominal data stage without the trend plateau"
 grep -q "RESP_EVENT_WEIGHT: cent" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the centrality weight"
-if [ "${DESK_RESP_WEIGHT:-}" = classsumet ]; then grep -q "^DESK_RESP_WEIGHT classsumet" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the class x sum-E_T weight"; fi
+[ "${DESK_RESP_WEIGHT:-}" = classsumet ] || die "DESK_RESP_WEIGHT is '${DESK_RESP_WEIGHT:-}', the nominal needs classsumet"
+grep -q "^DESK_RESP_WEIGHT classsumet" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the class x sum-E_T weight"
 grep -q "Prior blend space: perbin" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the per-bin prior"
 log "nominal done class ${C}"
 log "OK unfold_desk class ${C} nominal"; exit 0
@@ -159,6 +160,7 @@ variation()
     if [ "${v}" = QPRIOR ] || [ "${v}" = PRIORJEWD ]; then grep -q "prior target: ${n} Bayes iterations" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: no prior target"   # desk 12-17: PRIOR_MODE 4
     else grep -q "prior target: ${n} Bayes iterations of the unweighted-prior result" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: final pass did not take iteration ${n}"; fi
     grep -q "RESP_EVENT_WEIGHT: cent" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: response without the centrality weight"
+    grep -q "^DESK_RESP_WEIGHT classsumet" "logs/sys/${v}_cent${C}.log" || die "logs/sys/${v}_cent${C}.log: response without the class x sum-E_T weight"
     grep -q "Prior blend space: perbin" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: not the per-bin prior"
     [ -s "unfolding_hists/unfolding_hists_${sys}_${v}.root" ] || die "no result ${v} cent ${C}"
     log "class ${C} ${v} done"
@@ -203,6 +205,7 @@ proj()
     root -l -q -b "${U}/createResponse_exclusive_v2_AA.cxx(\"${cfg}\", 0, 10, 3, ${C}, 2, \"${UNFOLD_SIM_BASE}/${NOMINAL_SET}/exclusive\")" > "logs/response_p2_cent${C}.log" 2>&1 || die "response ${tag} class ${C} (${pr}/logs/response_p2_cent${C}.log)"
     [ -s "response_matrices/response_matrix_${sys}_PRIMER2_nominal.root" ] || die "no ${tag} response class ${C}"
     grep -q "RESP_EVENT_WEIGHT: cent" "logs/response_p2_cent${C}.log" || die "${tag} response class ${C} without the event weight"
+    grep -q "^DESK_RESP_WEIGHT classsumet" "logs/response_p2_cent${C}.log" || die "logs/response_p2_cent${C}.log: response without the class x sum-E_T weight"
     if [ "${k}" = 3 ]
     then root -l -q -b "${X}/finebin_unfold_v1.C(\"${pr}\", \"${RUN}\", ${C}, 3, ${NIT}, \"${out}\")" > "${out%.root}.log" 2>&1 || die "finebin_unfold_v1 class ${C}"
     else root -l -q -b "${X}/direct_xj_unfold_v1.C(\"${pr}\", \"${RUN}\", ${C}, ${NIT}, \"${out}\")" > "${out%.root}.log" 2>&1 || die "direct_xj_unfold_v1 class ${C}"
@@ -235,6 +238,7 @@ inclusive()
         if [ "${primer}" = 1 ]; then root -l -q -b "${U}/getCentralityReweighting.C(3, ${C}, \"${cfg}\")" >> "${L}" 2>&1 || die "getCentralityReweighting inclusive class ${C}"; fi
     done
     grep -q "RESP_EVENT_WEIGHT: cent" "${L}" || die "inclusive response without the event weight"
+    grep -q "^DESK_RESP_WEIGHT classsumet" "${L}" || die "${L}: response without the class x sum-E_T weight"
     grep -q "prior target: ${n} Bayes iterations of the unweighted-prior result" "${L}" || die "inclusive final pass did not take iteration ${n}"
     [ -s "unfolding_hists/unfolding_hists_${sys}_INCLUSIVE.root" ] || die "no inclusive result class ${C}"
 }
@@ -283,6 +287,7 @@ flavor()
         "${DIJET_ANA}/macros/analysis/run_one_update_v2.sh" "${C}" "${fr}" || die "run_one_update_v2 flavor class ${C}"
     fi
     grep -q "RESP_EVENT_WEIGHT: cent" "${fr}/logs/sys/nominal_cent${C}.log" || die "flavor final pass without the event weight"
+    grep -q "^DESK_RESP_WEIGHT classsumet" "${fr}/logs/sys/nominal_cent${C}.log" || die "${fr}/logs/sys/nominal_cent${C}.log: response without the class x sum-E_T weight"
     cd "${fr}" || die "no ${fr}"
     for v in QQ QGGG QQMIX38
     do

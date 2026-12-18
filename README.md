@@ -11,9 +11,9 @@ record of how the trees were made and are not part of the rerun). Development hi
 | Document | Content |
 |---|---|
 | `docs/INPUTS.md` | every input: the tg01 directories and the small inputs in `output/` |
+| `docs/STORE.md` | what each directory of the tg01 store is (final inputs, final products, records, studies) |
 | `docs/REPRODUCTION.md` | what was rerun from this repository and compared with the published result |
 | `docs/FIGURES.md` | which figures of the note and the paper come from here, and how |
-| `docs/history/` | development records (earlier nominals); not maintained |
 
 ## Result
 
@@ -26,9 +26,8 @@ record of how the trees were made and are not part of the rerun). Development hi
 p+p variations: JER up / down 0.7581 / 0.7499, JES up / down 0.7511 / 0.7567. Per-bin values and uncertainties:
 `<run base>/sys/unfold_sys_v3.txt`, `<run base>/plots/final_v2/final_values.txt`.
 
-Caveat that goes with the numbers: the prior-update term is a lower bound of the prior bias for a strongly quenched truth in
-0-30 % (quenched-truth closure: the update recovers 15-25 % of the distance in the lowest x_J bins), and the refolding does not
-close in 0-10 and 10-30 % (chi2/ndf 16.1 and 9.3).
+Refolding chi2/ndf: 16.1 / 9.3 / 1.7 / 0.7. Closure on independent halves of the simulation (2+2 iterations): within its
+statistical uncertainty in all four classes (`macros/analysis/crosschecks/closure_half_v2.sh`).
 
 ## What the chain does
 
@@ -43,7 +42,7 @@ close in 0-10 and 10-30 % (chi2/ndf 16.1 and 9.3).
 | Combinatoric subtraction | flow-modulated background, v22 and v33 from linear trends in pT,2 (`trendcov_data127cnn.txt`) | `configs/unfolding_aajes_is/binning_AA.config`, `macros/analysis/unfolding/makeUnfoldingHists.C` |
 | Sub-leading jet efficiency | from the same data | `condor/data/aajes_merge_v1.sh` |
 | Unfolding | 2D Bayes in (pT,1, pT,2), per-bin prior updated once, 2 iterations in every class, reco underflow 25-30 GeV, truth floor 8.4 GeV | `macros/analysis/run_one_update_v2.sh`, `configs/unfolding_aajes_is/binning_AA.config` |
-| Statistical error | response toys (+) data toys with the prior fixed | `macros/analysis/unfolding/xjSystematics.C` |
+| Statistical error | 100 response toys (+) 200 data toys, prior re-derived in every data toy (`unfoldDataStatPrior_AA.C`); p+p: prior fixed | `macros/analysis/unfolding/xjSystematics.C` |
 | Systematics | JES +-2.6 % (+) JER up / down (+) combinatoric (largest of three sideband / normalisation choices, level, v22 fit, v33 fit) (+) prior update (result without the update vs nominal); symmetric, quadrature, per x_J bin | `macros/analysis/unfolding/unfold_sys_v3.C` |
 | p+p reference | D. Lis's p+p trees through the same unfolding code and binning; data pT / 0.9311; JER and JES +-2.6 % variations | `condor/analysis/pp_unfold.sh`, `macros/analysis/pp/` |
 

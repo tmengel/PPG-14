@@ -1,6 +1,6 @@
 # Inputs of the chain
 
-N = `/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004` (`configs/paths/store.env`). Everything on tg01 is read only for
+N = `/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004` (`configs/paths/store.env`). What each of its directories is: `docs/STORE.md` (also `N/README.md`). Everything on tg01 is read only for
 this chain. Variables are those of `configs/paths/*.env`.
 
 ## 1. Large inputs on tg01 (analysis trees; made with the Fun4All stage, not remade here)
@@ -74,10 +74,10 @@ Figure by figure: `docs/FIGURES.md`. Read only; nothing below was copied into th
 | Cross-check runs of 12-17 (`chain/output/unfolding/{AAJES_IS_MAIN,AAJES_IS_SAT,AAJES_IS/flavor,AAJES_IS/A1_scaled/perbin/{inclusive,proj_direct,proj_x3}}`, `flavor_sets/`) | 745 MB (whole area) | `w2_xchk_run_v2.sh`, `w2_xchk_var_v2.sh`, `w2_xchk_var_v3.sh` (`XCHK_STORE`) | `N/w2_aajes_crosschecks_20261217` |
 | Inclusive run for the refold comparison | links into the area above | `refold_compare_v1.sh` (3rd argument) | `N/w2_aajes_crosschecks_20261217/refold/incl_as_nominal` |
 | Iteration scan, FULL closure, flow points of the note run | 3.2 MB, 11 MB, 2.5 MB | `make_note_figures_aajes.sh` (`ITERSCAN_DIR`, `CLOSURE_DIR`, step `flow` reads the run) | `N/w3_notefigs_20261217/{iterscan_npnf/A2W_AAJES_IS,closure_full,flow_v9}` |
-| Sub-leading efficiency (SLE) | 105 kB | `closure_half_v1.sh`, `make_note_plots.sh` (`SUBEFF_FILE`) | `/sphenix/tg/tg01/jets/tmengel/ppg14/desk03_aaJES_20261217/data_v2/efficiency/probability_hists_AA_r03_rhonf_emf_div_notube.root` |
+| Sub-leading efficiency (SLE) | 105 kB | `closure_half_v2.sh`, `make_note_plots.sh` (`SUBEFF_FILE`) | `/sphenix/tg/tg01/jets/tmengel/ppg14/desk03_aaJES_20261217/data_v2/efficiency/probability_hists_AA_r03_rhonf_emf_div_notube.root` |
 | Centrality calibration of the nine late runs | 261 kB | `plot_centcalib_v2.C` | `N/centcalib_lead24_20261213/derive/{centcalib_derive.root,centcalib_scales.txt}` |
 | p+p EM-fraction JES payload | small | `make_note_figures_aajes.sh` step `calib` (`EMF_FILE`) | CDB `JES_Calibration_EMfrac` of the tag in use; resolve with `CDBInterface::instance()->getUrl("JES_Calibration_EMfrac")` (a cvmfs path) |
-| 12-15 result table | 39 kB | `closure_half_v1.sh` (published sys file), `overview_plots_lead26_v2.C` | in this repository: `output/comparisons/records/A1_scaled_perbin_w30.root` (identical to the 12-15 file of `tmengel/ppg14`) |
+| 12-15 result table | 39 kB | `closure_half_v2.sh` (published sys file), `overview_plots_lead26_v2.C` | in this repository: `output/comparisons/records/A1_scaled_perbin_w30.root` (identical to the 12-15 file of `tmengel/ppg14`) |
 | September per-source systematics | 1.1 MB | `overview_plots_lead26_v2.C` (relative path `results/september/uncertainties/`) | `tmengel/ppg14`: `results/september/uncertainties/systematics_AA_cent_<c>_r03.root`; not in this repository |
 | Preliminary totals (D. Lis) | 3.0 MB | `overview_plots_lead26_v2.C` (6th argument) | `/sphenix/user/dlis/Projects/jet/ppg08-analysis/forJamie/uncertainties` (another user's area, read in place) |
 
@@ -85,6 +85,6 @@ Inputs that exist only in the development area (`tmengel/ppg14`, untracked direc
 
 | Input | Size | Used by |
 |---|---|---|
-| Even / odd simulation halves of the note's half closure (`condor_kappasim/out/A2wv16/{even,odd}`) | 29 MB + 29 MB | `closure_half_v1.sh` (1st, 2nd argument); remade by `condor/sim/kappasim_A2wv16.sh` |
+| Even / odd simulation halves of the note's half closure (`condor_kappasim/out/A2wv16/{even,odd}`) | 29 MB + 29 MB | `closure_half_v2.sh` (1st, 2nd argument); remade by `condor/sim/kappasim_A2wv16.sh` |
 | A2W_AAJES development run (`fa_copy/output/unfolding/A2W_AAJES`), whose `centrality/ vertex/ sumeT/` reweights the halves used | 405 MB | `kappasim_A2wv16.sh` (`CC_RWDIR`); for a remake with the final weights use `S/A1_scaled/perbin/one_update_perbin` |
 | A2W_AAJES_IS development run (`fa_copy/output/unfolding/A2W_AAJES_IS`), on which the cross-check figures were first drawn; the drivers here read `S` instead | 405 MB | none (record) |

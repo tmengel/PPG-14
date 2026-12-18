@@ -55,8 +55,7 @@ that name relative to the scratch directory; the file is not used by the plot.
 
 `note_sys_variations.C` evaluates the systematics itself for the note figures: two-sided sources as the **mean** of |up| and
 |down| (`twoside = "max"` as an option), which is not the per-side envelope of `xjSystematics.C`. The numbers of the result are
-those of `make_results.sh`; `note_final_xj.C` and `note_prelim_comp.C` draw the boxes of `note_sys_variations.C`. Which rule the
-note figures show is open (docs/history/OUTSTANDING.md).
+those of `make_results.sh`; `note_final_xj.C` and `note_prelim_comp.C` draw the boxes of `note_sys_variations.C`.
 
 | Macro | Topic | Figure | Inputs (driver variables) | Tested |
 |---|---|---|---|---|

@@ -47,7 +47,7 @@ overwrites an existing output.
 | Cross check: even / odd simulation halves for the half closure (`closure_half_v1.sh`) | `sim/kappasim_A2wv16.job` | `sim/kappasim_A2wv16.sh` (`sim_match_calib_v2.C`, `comb_closure_fill_v11.C`) | ported 12-18, not run here; the stored halves (29 + 29 MB) are in the development area, `docs/INPUTS.md` section 5 |
 
 Not in batch: the centrality tables of the nine runs (`macros/preprocessing/data/centcalib_*.C`) and the min-bias UE terms
-(`macros/preprocessing/ue_smearing/`) were made by hand; their outputs are stored inputs (`docs/history/OUTSTANDING.md`).
+(`macros/preprocessing/ue_smearing/`) were made by hand; their outputs are stored inputs.
 
 `lists/`: DST and job lists (`data/remake_20261206/jobs_1seg_v4.txt`: 9,581 data segments; `cand_run_groups.txt`: 45 run groups;
 `data/remake_20261212/`: the nine runs; `sim/remake_20261206/`: embedding and MDC2 job lists). `logs/` is created for the jobs
