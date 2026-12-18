@@ -1,0 +1,16 @@
+# HIJING-only reco sum E_T of the embedded events (step 4a of 12-13): hijsumet_v1.sh, one part (about 25 DSTs, about 20 min) of
+# Memory (Tanner 12-13, lower requests): peak MemoryUsage 293 MB over 71 finished jobs of cluster 1027839 -> 400 MB.
+# one embed_v002 block; job list lists/sim/hijsumet_v1/jobs_all.txt (3906 lines "sample block part nparts").
+# From the repository root, after creating the output directory and condor/logs/sim/<name>:
+#   condor_submit name=<name> joblist=$DIJET_ANA/lists/sim/hijsumet_v1/jobs_all.txt outdir=<new directory on tg01> njobs=<lines> condor/sim/hijsumet_v1.job
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/hijsumet_v1.sh
+Arguments      = "$(joblist) $(Process) $(outdir)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) EMCAL_MASK=54424"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 400MB
+batch_name     = ppg14_$(name)
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/$(name)/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/$(name)/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(njobs)

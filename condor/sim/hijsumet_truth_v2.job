@@ -1,0 +1,17 @@
+# HIJING truth sum E_T of the 18329 run-31 HIJING segments under the embedding (condor/sim/hijsumet_truth_v2.sh, lead 25): 46 jobs x 400
+# Memory (Tanner 12-13): truth v2 finished jobs peak 534 MB RSS (lead 24) -> 768 MB.
+# G4Hits DSTs, ~20 min, 0.5 GB measured by lead 24 (1 GB requested). From the repository root:
+#   source setup.sh   (stored output: $N/embed_v002_hijtruth_v2)
+#   O=<new directory on tg01>/embed_v002_hijtruth_v2; mkdir -p $O condor/logs/sim/hijsumet_truth_v2
+#   condor_submit njobs=46 outdir=$O condor/sim/hijsumet_truth_v2.job
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/hijsumet_truth_v2.sh
+Arguments      = "$(Process) $(outdir)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 768MB
+batch_name     = ppg14_hijsumet_truth_v2
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/hijsumet_truth_v2/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/hijsumet_truth_v2/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(njobs)

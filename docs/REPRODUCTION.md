@@ -30,5 +30,5 @@ Known differences to expect: `TEnv` path strings in `uncertainties/*.root`; head
 The response toys use fixed seeds (identical in the 0-10 % test).
 
 Not part of the rerun at all: the Fun4All tree stage (`macros/fun4all`, `condor/{data/make_trees,sim/make_*_trees}.*`), the
-HIJING-only sum-E_T friend trees (maker not in this repository), the centrality tables of the nine runs, the trend constants
+HIJING-only sum-E_T friend trees (chain in `condor/sim/hijsumet_*`, `docs/INPUTS.md`), the centrality tables of the nine runs, the trend constants
 `trendcov_data127cnn.txt` and the response-weight target (both from the 12-15 data pass, frozen inputs here).

@@ -6,6 +6,8 @@
 |---|---|
 | `make_results_aajes_v2.sh results <run base>` | `<x_J>` and statistical errors (`xjSystematics.C`), systematics (`unfold_sys_v3.C`), result figures (`results/plot_final_aajes_v2.C`) into `<run base>/sys` and `<run base>/plots/final_v2`; never overwrites |
 | `make_paper_figures.sh <run base> <p+p base> <outdir>` | p+p comparison, paper x_J figures, paper delta-phi figures into `<outdir>/{pp_cmp,pp_cmp_jes,pp,paper}` |
+| `make_final_plots_aajes_v3.sh <run base> <outdir>` | result figures only, with `results/plot_final_aajes_v3.C` (= v2 numbers): `RESULT_LOOK=new` (default) renames the comparison legend and sets the ratio range of the comparison with the preliminary result to 0-2.8 with a taller comparison frame; `old` is pixel-identical to v2. Needs `<run base>/sys/unfold_sys_v3.root` |
+| `make_note_figures_aajes.sh <run base> <outdir> [steps]` | note figures of worker 3 and the note worker (flow trend, subtraction examples, iteration scan, full closure, control, calibration); variables in its header |
 
 Figure by figure: `docs/FIGURES.md`.
 

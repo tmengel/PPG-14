@@ -14,9 +14,9 @@
 //           T         events with at least one accepted jet of pT >= 20 GeV; all jets of pT >= 5 GeV
 //           h_mb_cent centrality of all minimum-bias events read (|z| <= 60 cm, class 0-99)
 //
-// Jet pT ("jet_pT") = EM-fraction-calibrated pT / 0.935. The EM-fraction JES is applied when the
-// analysis trees are made (<collection>_jet_calib_emfrac_pT); 0.935 is the in-situ factor, a divisor,
-// for data only. There is no other variant; "emf_div" stays in the file name because the stored
+// Jet pT ("jet_pT") = c(class, pT0, f_EM) x pT0, pT0 = EM-fraction-calibrated pT / in-situ factor. The EM-fraction JES is applied
+// when the analysis trees are made (<collection>_jet_calib_emfrac_pT); the in-situ factor (0.9311 for R = 0.3, read from
+// jes_insitu_v3.root through configs/analysis.config) is a divisor, for data only. There is no other variant; "emf_div" stays in the file name because the stored
 // files and everything downstream use it. "jet_raw_pT" is the subtracted, uncalibrated pT.
 //
 // Events: minimum bias, |z| <= 60 cm, centrality 0-99, at least one jet inside the z-dependent

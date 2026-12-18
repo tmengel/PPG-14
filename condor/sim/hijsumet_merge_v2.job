@@ -1,0 +1,19 @@
+# HIJING-only sum E_T friends of embed_v002 / embed_v002_unscaled (step 4a of 12-13, lead 25): condor/sim/hijsumet_merge_v2.sh, the 2014
+# embedding blocks in 4 groups (about 500 blocks, 15-25 min each). Needs all 46 truth_v2 files and all reco parts (main + Jet10m fix);
+# the job stops before merging if one is missing, and fails if any event has no truth entry. Memory: local test 650 MB with 1.52 M truth
+# events (19 files) -> about 1.4 GB with the full 3.7 M -> 1600 MB.
+#   source setup.sh; mkdir -p condor/logs/sim/hijsumet_merge_v2
+#   condor_submit outdir=<new directory on tg01>/embed_v002_hijsumet condor/sim/hijsumet_merge_v2.job   (stored: $N/embed_v002_hijsumet)
+# A remake of the parts and the truth: add HIJ_PARTS, HIJ_PARTS_FIX (empty), HIJ_TRUTH_EMB to "environment".
+ngroups        = 4
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/hijsumet_merge_v2.sh
+Arguments      = "$(Process) $(ngroups) $(outdir)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1600MB
+batch_name     = ppg14_hijsumet_merge_v2
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/hijsumet_merge_v2/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/hijsumet_merge_v2/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(ngroups)

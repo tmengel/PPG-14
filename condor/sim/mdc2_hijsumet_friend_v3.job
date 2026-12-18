@@ -1,0 +1,18 @@
+# HIJING-only sum E_T friends of the MDC2 jet10/20/30 trees (step 4b of 12-13, ppg14 lead 25): condor/sim/mdc2_hijsumet_friend_v3.sh,
+# one job per tower set, all 4500 files of the set (the truth load, 47 files / ~3.7M events, dominates: local test 12 files in 24 s with
+# 19 truth files, 650 MB peak RSS; per file < 0.5 s -> ~15-20 min per job). Memory: 650 MB at 19 of 47 truth files, scaled -> 1600 MB.
+# Needs all 46 embedding truth files (788572) and mdc2_jet_hijtruth_v2/truth_v2_00.root (788574); the wrapper stops otherwise.
+#   source setup.sh; mkdir -p condor/logs/sim/mdc2_hijsumet_friend_v3
+#   condor_submit outdir=<new directory on tg01> condor/sim/mdc2_hijsumet_friend_v3.job   (output <outdir>/mdc2_v003_<tset>_hijsumet; stored: $N/mdc2_v003[_unscaled]_hijsumet)
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)
+Executable     = $ENV(DIJET_ANA)/condor/sim/mdc2_hijsumet_friend_v3.sh
+Arguments      = "$(tset) 0 4500"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) HIJ_OUT=$(outdir)/mdc2_v003_$(tset)_hijsumet"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1600MB
+batch_name     = ppg14_mdc2_hijsumet_friend_v3
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/mdc2_hijsumet_friend_v3/$(tset).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/mdc2_hijsumet_friend_v3/$(tset).err
+Log            = /tmp/condorjob-tmengel.log
+Queue tset in (scaled unscaled)

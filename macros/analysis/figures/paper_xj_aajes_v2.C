@@ -12,9 +12,10 @@
 //   - label "#it{#bf{sPHENIX}} Internal"; y maxima raised so that labels and legends sit above all points, boxes and curves
 //   - Hybrid legend split in two blocks, model entries under a "Hybrid model" header (same five curves)
 //   - 600 x 500 canvases (wider than the standard 500 x 500 so that the label stack and the legend fit side by side)
-// Inputs : sysfile    <run>/sys/unfold_sys_v2.root: h_xj_cent<c>, g_stat_cent<c>, g_sys_cent<c> (symmetric sys)
-//          ppfile     results/september/final_hists/final_hists_AA_cent_0_r03.root: h_final_xj_pp_unfold_range_1_iter_1,
-//                     g_final_xj_pp_systematics_range_1_iter_1 (asymmetric sys; the p+p reference of the old figures)
+// Inputs : sysfile    <run>/sys/unfold_sys_v3.root for the published figures (plotting/make_paper_figures.sh):
+//                     h_xj_cent<c>, g_stat_cent<c>, g_sys_cent<c> (symmetric sys)
+//          ppfile     the p+p file passed by plotting/make_paper_figures.sh (re-unfolded p+p with JER and JES boxes):
+//                     h_final_xj_pp_unfold_range_1_iter_1, g_final_xj_pp_systematics_range_1_iter_1 (asymmetric sys)
 //          jewelfile  JEWEL_xj_centrality.root (= JEWEL_for_Dan_Update.root): h1_vacuum, h1_medium_<lo>_<hi>
 //          hybridfile XJ_YIELDS.root: vacuum_pp, {no,with}_elastic_{no,with}_wake
 // Outputs: <outdir>/h_final_xj_unfolded_AA_cent_all_r03_range_1<suffix>.pdf, h_final_jewel_xj_unfolded_AA_cent_<c>_r03_range_1<suffix>.pdf,

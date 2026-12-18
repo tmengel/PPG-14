@@ -1159,12 +1159,9 @@ int createResponse_exclusive_AA (
 				continue;
 			}
 
-			// No hard centrality cut on the MC: the response is built from the full
-			// 0-90% embedded sample and the final (non-PRIMER) pass weights each
-			// event by the data/MC z-vertex and SumET ratios for this centrality
-			// bin (AA note Fig. 14/15 procedure). Restricting the MC to the target
-			// window starves the response (~8.5x fewer pairs in 0-10%), which the
-			// minentries trimming then turns into a different unfolding space.
+			// Nominal (RESP_EVENT_WEIGHT cent with DESK_RESP_WEIGHT=classsumet): the simulation is cut to the centrality
+			// class above and weighted in z-vertex and, inside the class, in sum E_T. Only the record mode "sumet" runs
+			// without the class cut.
 
 			// Closure semantics: FULL closure trains on ALL events and unfolds the
 			// same sample (response = test = everything); HALF closure trains on a

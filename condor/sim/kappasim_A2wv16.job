@@ -1,0 +1,25 @@
+# kappasim_A2wv16.job (PPG-14, 2026-12-17): the even / odd closure halves (condor/sim/kappasim_A2wv16.sh), port of the desk's kappasim_v16.job
+# (8 groups of about 20 min or more, 1 GB). Not submitted from here. Submit after "source setup.sh", "export CC_STORE=<new directory>
+# CC_RWDIR=<run directory with the reweights>" and "mkdir -p $DIJET_ANA/condor/logs/sim": condor_submit kappasim_A2wv16.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/kappasim_A2wv16.sh
+getenv         = CC_STORE, CC_RWDIR, N
+Arguments      = "$(samples)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+request_disk   = 30GB
+batch_name     = kappasim_A2wv16
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/kappasim_A2wv16_$(group).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/kappasim_A2wv16_$(group).err
+Log            = /tmp/condorjob-tmengel.log
+Queue group, samples from (
+  A, Jet5
+  B, Jet10m+Jet30
+  C, Jet10n+Jet50
+  D, Jet10+Jet15+Jet20
+  E, Jet15n+Jet40
+  F, jet10
+  G, jet20
+  H, jet30
+)

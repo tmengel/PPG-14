@@ -125,6 +125,7 @@ cmp -s "${UNFOLD_EFF_FILE}" "${RUN}/unfolding_hists/probability_hists_AA_r03.roo
 "${DIJET_ANA}/macros/analysis/run_one_update_v2.sh" "${C}" "${RUN}" || die "run_one_update class ${C}"
 grep -q "^trend plateau:" "${RUN}/logs/sys/datastage_cent${C}.log" || die "nominal data stage without the trend plateau"
 grep -q "RESP_EVENT_WEIGHT: cent" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the centrality weight"
+if [ "${DESK_RESP_WEIGHT:-}" = classsumet ]; then grep -q "^DESK_RESP_WEIGHT classsumet" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the class x sum-E_T weight"; fi
 grep -q "Prior blend space: perbin" "${RUN}/logs/sys/nominal_cent${C}.log" || die "final pass without the per-bin prior"
 log "nominal done class ${C}"
 log "OK unfold_desk class ${C} nominal"; exit 0
@@ -240,7 +241,7 @@ inclusive()
 
 # flavor: nine tagged samples (the others carry no parton flavor)
 TAGGED="jet10 jet10e jet15e jet20 jet20e jet30 jet30e jet40e jet50e"
-FSET="/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/a2w_jer_sumw_v1/flavor_sets"
+FSET="${FSET:-/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/a2w_jer_sumw_v1/flavor_sets}"   # docs/INPUTS.md section 1
 FCD="${TB}/flavor/configs"
 flavor_split()
 {

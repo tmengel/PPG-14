@@ -35,6 +35,7 @@ overwrites an existing output.
 | MDC2 UE calibration (stored payload; not rerun) | `sim/mdc2_ue_central.job` | `sim/mdc2_ue_central.sh`, then `sim/mdc2_ue_payload.sh` | 300, 26-73 min, 2 GB |
 | Embedding trees and skims | `sim/make_embed_trees.job` | `sim/make_embed_trees.sh` | one block of about 50 DSTs per job, 2 GB |
 | MDC2 trees and skims | `sim/make_mdc2_trees.job` | `sim/make_mdc2_trees.sh` | 4,500, about 50 min, 3.5 GB |
+| HIJING-only sum-E_T friend trees (stored on tg01; merge and MDC2 mapping tested identical, the rest not rerun) | `sim/hijsumet_v1.job`, `sim/hijsumet_truth_v2.job`, `sim/hijsumet_truth_v2_mdc2extra.job`, `sim/hijsumet_merge_v2.job`, `sim/mdc2_hijsumet_friend_v3.job` | the `.sh` of the same names; lists `lists/sim/hijsumet_v1/` | not measured here |
 | Matched response trees (nominal, JER up, JER down) | `sim/match.job` + `sim/match_groups.txt` | `sim/match_group.sh`, `sim/match.sh` | 15, 16-25 min, 600 MB |
 | Unfolding and systematics (A2W_JER_SUMW, 12-17) | `analysis/unfold.job` with `list=list_nominal.txt`, then `list_sys.txt`, `list_bunch.txt` (lines: profile class task) | `analysis/unfold.sh` -> `analysis/unfold_task.sh` | 4 + 74 + 8, about 12 min, 3 GB |
 | Cross check: closure of the combinatoric subtraction | `analysis/comb_closure.job` | `analysis/comb_closure.sh` | 13, 2 GB; not rerun after the cleanup |
@@ -42,6 +43,8 @@ overwrites an existing output.
 | A2W_AAJES_IS: merge of the chunks, sub-leading efficiency | `data/aajes_merge_v1.job` | `data/aajes_merge_v1.sh` | 1, 2 GB; not rerun |
 | A2W_AAJES_IS: matched response trees (residual JES, sum-E_T UE, per-jet JER nominal / up / down) | `sim/match_aajes_v1.job` + `sim/match_aajes_groups_v1.txt` | `sim/match_aajes_group_v1.sh`, `sim/match_aajes_v1.sh` (`sim_match_calib_v2.C`, `dijet_pair_matching{,_inclusive}_v3.C`) | 24, 600 MB; one file per sample checked, the full set is desk03's |
 | **Unfolding and systematics, nominal A2W_AAJES_IS (12-17)** | `analysis/unfold_v3.job` with `list=list_aajes_is_c0.txt`, `list_aajes_is_c123.txt`, then `list_aajes_is_sys.txt`, `list_aajes_is_priorjewd.txt` | `analysis/unfold_v3.sh` -> `analysis/unfold_task_v2.sh` | 1 + 3 + 68 + 4, 11-12 min, at most 733 MB measured (3 GB requested); clusters 789177-789180 |
+| Cross check: full closure of the nominal response (note figures `closure_FULL_cent<c>`) | none (interactive, a few minutes per class) | `analysis/closure_full_v1.sh <run base> <outdir> [class]` | ported 12-18, syntax-checked only; the note figures are drawn from the 12-17 run of the same code in `tmengel/ppg14` |
+| Cross check: even / odd simulation halves for the half closure (`closure_half_v1.sh`) | `sim/kappasim_A2wv16.job` | `sim/kappasim_A2wv16.sh` (`sim_match_calib_v2.C`, `comb_closure_fill_v11.C`) | ported 12-18, not run here; the stored halves (29 + 29 MB) are in the development area, `docs/INPUTS.md` section 5 |
 
 Not in batch: the centrality tables of the nine runs (`macros/preprocessing/data/centcalib_*.C`) and the min-bias UE terms
 (`macros/preprocessing/ue_smearing/`) were made by hand; their outputs are stored inputs (`docs/history/OUTSTANDING.md`).
