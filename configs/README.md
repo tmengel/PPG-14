@@ -1,0 +1,12 @@
+# configs
+
+Every value and option of the analysis is here; the code has no second set of defaults for them.
+
+| Path | Content |
+|---|---|
+| `analysis.config` | pre-processing: in-situ correction (data only; `INSITU_SOURCE: file` or the constant 0.935 of the stored result), response scheme and tower suffix, result window and <x_J> range, `SYS_<SOURCE>` switches, z-vertex cut, jet pT thresholds of the unfolding input, the efficiency ntuple and the centrality skim. Read through `DijetUtils::AnalysisConfig` (`<dijetana/DijetUtils.h>`); a missing key stops the macro |
+| `stored_result.config` | regression mode `DIJET_MODE=stored`: the keys that reproduce the stored result tables (in-situ constant 0.935, flat JER 6.0 %, UE term and combinatoric trends from the values of the stored run); read on top of `analysis.config`. The nominal defaults of `analysis.config` (in-situ and JER from file) have not been run |
+| `unfolding/binning_AA.config` | the unfolding: binning, regions, event selection, samples, combinatoric trends, Bayes iterations, prior, response weight |
+| `unfolding/binning_<name>_AA.config` | one systematic variation each, written by `unfolding/make_variations.sh`; `unfolding/README.md` |
+| `paths/data.env`, `paths/sim.env`, `paths/analysis.env` | stores on tg01, lists, payload directories, JER (flat 6.0 %, step 2.4 points), response sets; sourced by `../setup.sh`. `paths/README.md` |
+| `unfolding_aajes_is/` | unfolding configs of the nominal A2W_AAJES_IS (12-17): desk03's set (`trendcov_data127cnn.txt`, JES +-2.6 %, JEWEL prior `PRIOR_MODE 4`); own README |

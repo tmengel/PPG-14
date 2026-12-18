@@ -1,0 +1,18 @@
+# MDC2 trees and skims: make_mdc2_trees.sh, ten segments per job. Settings from configs/paths/sim.env (payloads of the central
+# towers; whole-tower HIJING scales 0.99 / 1.29 / 1.34, i.e. 0.990 / 1.272 / 1.318 on the pass-1 towers); CDB tag MDC2.
+# Measured (jet10 segment 7001, 200 events): reconstruction 2 min + truth 3 min per segment, peak 2.3 GB; about 50 min per job.
+# After "source setup.sh"; create the output directory and condor/logs/sim/<name> first:
+#   condor_submit name=<name> joblist=$DIJET_ANA/lists/sim/remake_20261206/jobs_mdc2.txt outdir=<new directory on tg01> njobs=4500 condor/sim/make_mdc2_trees.job
+# env: optional "VAR=value ..." overriding values of configs/paths/*.env.
+env            =
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/make_mdc2_trees.sh
+Arguments      = "$(joblist) $(Process) $(outdir)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 3500MB
+batch_name     = ppg14_$(name)
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/$(name)/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/$(name)/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(njobs)

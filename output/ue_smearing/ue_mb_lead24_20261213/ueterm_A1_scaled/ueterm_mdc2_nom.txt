@@ -1,0 +1,1 @@
+MDC2 chain, set nom: sigma 0.060, UE term 0.000,0.923,0.558,0.000

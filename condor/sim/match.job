@@ -1,0 +1,19 @@
+# Matched response trees of the nominal response: match.sh via match_group.sh, flat JER 6.0 % +- 2.4 points
+# (nom / jerUp / jerDn) x 5 sample groups (match_groups.txt) = 15 jobs, 16-25 min each, peak 416 MB measured.
+# Settings from configs/paths/sim.env. After "source setup.sh"; create condor/logs/sim/match first and give a new
+# output directory (existing outputs are not overwritten):
+#   condor_submit env="RESPONSE_STORE=<new directory on tg01>" condor/sim/match.job
+# env: "VAR=value ..." overriding values of configs/paths/*.env.
+env            =
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/match_group.sh
+Arguments      = "$(set) $(samples)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 600MB
+request_disk   = 10GB
+batch_name     = ppg14_match
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/match/$(set)_$(gtag).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/match/$(set)_$(gtag).err
+Log            = /tmp/condorjob-tmengel.log
+Queue set, gtag, samples from $ENV(DIJET_ANA)/condor/sim/match_groups.txt

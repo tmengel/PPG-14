@@ -1,0 +1,17 @@
+# products of running the chain in this directory
+/build/
+/install/*
+!/install/README.md
+/output/unfolding/candidate_v003*/
+/output/combinatoric/
+/output/plots/
+/condor/logs/
+/configs/unfolding_candidate3/*_c3flat/
+/output/unfolding/*
+!/output/unfolding/inputs/
+*_C.so
+*_C.d
+*_C_ACLiC_dict_rdict.pcm
+*_cxx.so
+*_cxx.d
+*.pcm

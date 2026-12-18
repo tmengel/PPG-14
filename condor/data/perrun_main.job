@@ -1,0 +1,17 @@
+# Per-run data pass of the 118 runs (condor/data/perrun_group.sh main): 45 jobs, about 22 minutes each, 1 GB.
+# Needs the complete trees of $DATA_TREES_MAIN; a run with a missing tree fails without output.
+#   source setup.sh; mkdir -p condor/logs/data/perrun_main; condor_submit condor/data/perrun_main.job
+# Output $DATA_PERRUN_MAIN/{unfold_input,dijetnt}; existing files are not overwritten.
+# env: optional "NAME=value ..." overrides of configs/paths/data.env, e.g. env="DATA_PERRUN_MAIN=<new directory>"
+env            =
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/data/perrun_group.sh
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+Arguments      = "main $(run)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+batch_name     = ppg14_perrun_main
+Output         = $ENV(DIJET_ANA)/condor/logs/data/perrun_main/group_$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/data/perrun_main/group_$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue run from $ENV(DATA_RUN_GROUPS_MAIN)

@@ -1,0 +1,17 @@
+# Embedding trees and skims: make_embed_trees.sh, one block of about 50 DSTs per job. Settings from configs/paths/sim.env
+# (payloads, HIJING scales 1.00 / 1.29 / 1.32, EMCal mask 54424); CDB tag MDC2. 2 GB per job.
+# After "source setup.sh"; create the output directory and condor/logs/sim/<name> first:
+#   condor_submit name=<name> joblist=$DIJET_ANA/lists/sim/remake_20261206/jobs_embed.txt outdir=<new directory on tg01> njobs=<lines> condor/sim/make_embed_trees.job
+# env: optional "VAR=value ..." overriding values of configs/paths/*.env.
+env            =
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/make_embed_trees.sh
+Arguments      = "$(joblist) $(Process) $(outdir)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+batch_name     = ppg14_$(name)
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/$(name)/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/$(name)/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(njobs)

@@ -1,0 +1,2 @@
+jetbase, jetbackground, calibrations/jets/rho_ue_calib of /sphenix/user/tmengel/jstgtf03/coresoftware branch jstgtf03 at a16f2d6b3 (rho candidate 6), git archive, generated autotools files removed (autogen.sh recreates them).
+Made 2026-12-09. R/src/coresoftware is NOT touched. Built by: DIJET_CORESOFTWARE=$PWD/src/coresoftware_cand6 REMAKE_PREFIX=ana.589_rho6 ./build.sh (after source setup_remake.sh).

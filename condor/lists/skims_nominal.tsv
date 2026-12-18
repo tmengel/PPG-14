@@ -1,0 +1,16 @@
+# Skimmed trees and merged inputs the nominal chain reads. N = /sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004
+# files: counted 2026-12-16 (ls). size: SIZE_PENDING where the scan of tg01 had not finished; see docs/STORE_LAYOUT_PROPOSAL.md
+# path	variable	files	size	content	read_by
+N/data_v002	DATA_TREES_MAIN	9581	SIZE_PENDING	anatree_v5_<run>_<chunk>.root, 118 runs	condor/data/perrun.sh main
+N/data_v002_nine	DATA_TREES_NINE	2132	SIZE_PENDING	anatree_v5_<run>_<chunk>.root, nine late runs	condor/data/perrun.sh nine
+N/candidate_v002/data	DATA_PERRUN_MAIN	-	SIZE_PENDING	unfold_input/, dijetnt/ per run (118 runs)	condor/data/merge.sh
+N/candidate_v002_nine_cnn/data	DATA_PERRUN_NINE	-	SIZE_PENDING	unfold_input/, dijetnt/ per run (nine runs, neighbour-table centrality)	condor/data/merge.sh
+N/candidate_v002_127cnn/data/unfold_input_rhonf_emf_div.root	DATA_MERGED	1	5.7 GB	unfolding input, 127 runs	condor/analysis/unfold.sh
+N/candidate_v002_127cnn/data/dijetnt_rhonf_emf_div.root	DATA_MERGED	1	0.56 GB	dijet ntuple, 127 runs	efficiency, cross checks
+N/candidate_v002_127cnn/data/efficiency/probability_hists_AA_r03_rhonf_emf_div_notube.root	(source of SUBLEADING_EFF_FILE)	1	0.1 MB	sub-leading jet efficiency; the chain reads the byte-identical copy output/calibrations/efficiency/	record (copy read by condor/analysis/unfold.sh)
+N/embed_v002	EMBED_SKIMS	2014	SIZE_PENDING	embed_v3_<Sample>_c<block>_<part>.root, scaled towers (Jet5 369, Jet10 128, Jet10m 362, Jet10n 313, Jet15 135, Jet15n 266, Jet20 118, Jet30 114, Jet40 111, Jet50 98)	condor/sim/match.sh
+N/mdc2_v003	MDC2_SKIMS	4500	SIZE_PENDING	mdc2_v4_jet{10,20,30}_<segment>.root, scaled towers, 1500 each	condor/sim/match.sh
+N/embed_v002_unscaled	-	2014	SIZE_PENDING	as embed_v002, unscaled towers (not in the nominal)	A1_unscaled / A2w responses
+N/mdc2_v003_unscaled	-	4500	SIZE_PENDING	as mdc2_v003, unscaled towers (not in the nominal)	A1_unscaled / A2w responses
+N/fill_lead25_20261213/A1_scaled/response_sets	RESPONSE_STORE	-	SIZE_PENDING	{nom,jerUp,jerDn}_emf_rhonf/{matched,slim,exclusive,inclusive}/<sample>_scaled.root, 13 samples	condor/analysis/unfold.sh
+N/centcalib_lead24_20261213/tables/centcalib_tables_nn_v1.root	CENT_TABLE_NINE	1	1.8 MB	neighbour-table centrality	condor/data/perrun.sh nine

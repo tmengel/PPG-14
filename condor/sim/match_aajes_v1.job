@@ -1,0 +1,16 @@
+# match_aajes_v1.job: matched response trees of the final result, 24 groups (nom, jerUp, jerDn x 8 sample groups); 600 MB, 30 GB disk
+# (inputs are staged to the job's scratch). Output ${FINAL_STORE}/response_sets/<set>_emf_rhonf/{exclusive,inclusive}.
+# Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/sim": condor_submit match_aajes_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/match_aajes_group_v1.sh
+Arguments      = "$(set) $(samples)"
+getenv         = FINAL_STORE, N
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 600MB
+request_disk   = 30GB
+batch_name     = ppg14_fa_match_aajes
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/match_aajes_$(gtag).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/match_aajes_$(gtag).err
+Log            = /tmp/condorjob-tmengel.log
+Queue set, gtag, samples from $ENV(DIJET_ANA)/condor/sim/match_aajes_groups_v1.txt

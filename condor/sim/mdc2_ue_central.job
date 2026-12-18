@@ -1,0 +1,19 @@
+# MDC2 two-pass UE calibration on the central towers (calo004): step ue2 of mdc2_ue_central.sh, whole-tower HIJING scales
+# 0.99 / 1.29 / 1.34 (macros/calibrations/README.md); knee and s-map of 2026-12-09 reused: neither depends on
+# the scales. 300 jobs of 50 DSTs, 26 to 73 min (median 54), 2 GB. This made output/calibrations/sim/rho_v4_mdc2_central_20261211;
+# it is not rerun in the nominal chain. After "source setup.sh":
+#   O_old=/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261206/mdc2_ue_central_v001; O=<new directory on tg01>
+#   mkdir -p $O condor/logs/sim/mdc2_ue_central
+#   condor_submit step=ue2 todo=$O_old/lists_ue2/todo.txt njobs=300 outdir=$O knee=$DIJET_ANA/output/calibrations/sim/rho_cand4_mdc2_central_20261209/knee.txt smap=$O_old/smap_payload.root condor/sim/mdc2_ue_central.job
+# then condor/sim/mdc2_ue_payload.sh (merge and payload directory).
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/sim/mdc2_ue_central.sh
+Arguments      = "$(step) $(todo) $(Process) $(outdir) $(knee) $(smap) $(s_cemc:0.99) $(s_ihcal:1.29) $(s_ohcal:1.34)"
+environment    = "DIJET_ANA=$ENV(DIJET_ANA)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+batch_name     = ppg14_mdc2_ue_central
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/mdc2_ue_central/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/mdc2_ue_central/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(njobs)

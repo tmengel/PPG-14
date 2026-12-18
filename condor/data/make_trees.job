@@ -1,0 +1,19 @@
+# Data analysis trees, one job per line of the job list (one DST_CALOFITTING segment): condor/data/make_trees.sh.
+#   source setup.sh
+#   condor_submit group=main njobs=9581 condor/data/make_trees.job      the 118 runs  ($DATA_JOBS_MAIN)
+#   condor_submit group=nine njobs=2132 condor/data/make_trees.job      the nine late runs ($DATA_JOBS_NINE)
+# 2 GB per job (one segment each). Create condor/logs/data/trees_<group> first. Output directories and lists: configs/paths/data.env; existing trees are not
+# overwritten (a rerun needs DATA_TREES_MAIN / DATA_TREES_NINE set to a new directory before the submission).
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/data/make_trees.sh
+# env: optional "NAME=value ..." overrides of configs/paths/data.env, e.g. env="DATA_TREES_MAIN=<new directory>"
+env            =
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+Arguments      = "$(group) $(Process)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+batch_name     = ppg14_trees_$(group)
+Output         = $ENV(DIJET_ANA)/condor/logs/data/trees_$(group)/$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/data/trees_$(group)/$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue $(njobs)

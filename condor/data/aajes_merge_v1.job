@@ -1,0 +1,14 @@
+# aajes_merge_v1.job: aajes_merge_v1.sh after all 358 aajes_chunk_v1 jobs: merged unfolding input and dijet ntuple, sub-leading jet
+# efficiency. One job, about 30 min, 2 GB. Output ${FINAL_STORE}/data.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/data
+Executable     = $ENV(DIJET_ANA)/condor/data/aajes_merge_v1.sh
+getenv         = FINAL_STORE, N
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+request_disk   = 20GB
+batch_name     = ppg14_fa_aajes_merge
+Output         = $ENV(DIJET_ANA)/condor/logs/data/aajes_merge_v1.out
+Error          = $ENV(DIJET_ANA)/condor/logs/data/aajes_merge_v1.err
+Log            = /tmp/condorjob-tmengel.log
+Queue

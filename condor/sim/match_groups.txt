@@ -1,0 +1,15 @@
+nom embA Jet5+Jet10+Jet15+Jet20+Jet30+Jet40+Jet50
+nom embB Jet10m+Jet10n+Jet15n
+nom jet10 jet10
+nom jet20 jet20
+nom jet30 jet30
+jerUp embA Jet5+Jet10+Jet15+Jet20+Jet30+Jet40+Jet50
+jerUp embB Jet10m+Jet10n+Jet15n
+jerUp jet10 jet10
+jerUp jet20 jet20
+jerUp jet30 jet30
+jerDn embA Jet5+Jet10+Jet15+Jet20+Jet30+Jet40+Jet50
+jerDn embB Jet10m+Jet10n+Jet15n
+jerDn jet10 jet10
+jerDn jet20 jet20
+jerDn jet30 jet30

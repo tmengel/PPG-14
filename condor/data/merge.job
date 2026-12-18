@@ -1,0 +1,16 @@
+# Merge of the per-run files of the 127 runs and the sub-leading efficiency (condor/data/merge.sh): 1 job, about
+# 10 minutes, 1 GB. Submit after perrun_main.job and perrun_nine.job have finished.
+#   source setup.sh; mkdir -p condor/logs/data/merge; condor_submit condor/data/merge.job
+# Output $DATA_MERGED; existing files are not overwritten.
+# env: optional "NAME=value ..." overrides of configs/paths/data.env, e.g. env="DATA_MERGED=<new directory>"
+env            =
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/data/merge.sh
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+batch_name     = ppg14_merge
+Output         = $ENV(DIJET_ANA)/condor/logs/data/merge/merge.out
+Error          = $ENV(DIJET_ANA)/condor/logs/data/merge/merge.err
+Log            = /tmp/condorjob-tmengel.log
+Queue 1

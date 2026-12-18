@@ -1,0 +1,8 @@
+sub-leading efficiency, rhonf, emf_div, notube, 0-10%, events 70594500 (log bins from 7 GeV): 0.0250 0.0603 0.1929 0.3955 0.6054 0.8774 0.9579 0.9944
+sub-leading efficiency, rhonf, emf_div, notube, 10-30%, events 155562575 (log bins from 7 GeV): 0.0977 0.1918 0.4292 0.6594 0.8211 0.9609 0.9891 0.9989
+sub-leading efficiency, rhonf, emf_div, notube, 30-50%, events 153284487 (log bins from 7 GeV): 0.4569 0.6216 0.8344 0.9351 0.9761 0.9970 0.9994 0.9999
+sub-leading efficiency, rhonf, emf_div, notube, 50-90%, events 305671420 (log bins from 7 GeV): 0.9349 0.9671 0.9909 0.9974 0.9992 0.9999 1.0000 1.0000
+sub-leading efficiency, rhonf, emf_div, main_notube, 0-10%, events 39054281 (log bins from 7 GeV): 0.0239 0.0580 0.1877 0.3886 0.5989 0.8744 0.9567 0.9942
+sub-leading efficiency, rhonf, emf_div, main_notube, 10-30%, events 86920148 (log bins from 7 GeV): 0.0951 0.1878 0.4237 0.6546 0.8180 0.9601 0.9888 0.9989
+sub-leading efficiency, rhonf, emf_div, main_notube, 30-50%, events 85767371 (log bins from 7 GeV): 0.4526 0.6177 0.8321 0.9340 0.9757 0.9969 0.9994 0.9999
+sub-leading efficiency, rhonf, emf_div, main_notube, 50-90%, events 171722695 (log bins from 7 GeV): 0.9344 0.9669 0.9909 0.9974 0.9992 0.9999 1.0000 1.0000

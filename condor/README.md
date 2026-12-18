@@ -1,0 +1,51 @@
+# condor: everything that runs in batch
+
+## Final chain (A2W_AAJES_IS, 2026-12-17)
+
+Order, commands and sizes: top-level `README.md`, "How to rerun". Files:
+
+| Step | Job file | Wrapper |
+|---|---|---|
+| Data pass, 358 chunks | `data/aajes_chunk_v1.job` | `data/aajes_chunk_v1.sh` |
+| Merge, sub-leading efficiency | `data/aajes_merge_v1.job` | `data/aajes_merge_v1.sh` |
+| Response trees, 24 groups | `sim/match_aajes_v1.job` (`sim/match_aajes_groups_v1.txt`) | `sim/match_aajes_group_v1.sh`, `sim/match_aajes_v1.sh` |
+| Unfolding and variations | `analysis/unfold_v3.job` with `list=list_aajes_is_{c0,c123,sys_grouped}.txt` | `analysis/unfold_v3.sh` -> `analysis/unfold_task_v2.sh` |
+| p+p | `analysis/pp_unfold.job` | `analysis/pp_unfold.sh` |
+
+`list_aajes_is_sys.txt` is the same set of variations as `sys_grouped`, one job per task (68 jobs of about 12 min, the layout the
+stored run was made with); `list_aajes_is_priorjewd.txt` is the JEWEL-prior check, not part of the result.
+
+## Development record
+
+Everything below describes the steps as they were run between 12-11 and 12-17, including earlier nominals. The tree-making steps
+show how the inputs on tg01 were made. `analysis/unfold.job` / `unfold.sh` (A2W_JER_SUMW) are not in this repository.
+
+Submit from the top directory after `source setup.sh`; create the log directory first (a missing one holds the batch). Each job
+file carries its submit command, job count, length and memory in its header. `Log` is in `/tmp`. Paths come from
+`configs/paths/*.env`; a job file's `env="NAME=value ..."` overrides one of them for a remake into a new directory. No step
+overwrites an existing output.
+
+| Step | Job file | Wrapper | Jobs, time, memory (measured 12-11 to 12-15) |
+|---|---|---|---|
+| Data trees, 118 runs | `data/make_trees.job` (`group=main njobs=9581`) | `data/make_trees.sh` | 9,581, 2 GB |
+| Data trees, nine late runs | `data/make_trees.job` (`group=nine njobs=2132`) | `data/make_trees.sh` | 2,132, 2 GB |
+| Data pass per run, 118 runs | `data/perrun_main.job` | `data/perrun_group.sh`, `data/perrun.sh` | 45, about 22 min, 1 GB |
+| Data pass per run, nine runs (neighbour-table centrality) | `data/perrun_nine.job` | `data/perrun_group.sh`, `data/perrun.sh` | 7, 20-45 min, 1 GB |
+| Merge to 127 runs, sub-leading efficiency | `data/merge.job` | `data/merge.sh` (`data/count_entries.C` checks the merge) | 1, about 10 min, 1 GB |
+| MDC2 UE calibration (stored payload; not rerun) | `sim/mdc2_ue_central.job` | `sim/mdc2_ue_central.sh`, then `sim/mdc2_ue_payload.sh` | 300, 26-73 min, 2 GB |
+| Embedding trees and skims | `sim/make_embed_trees.job` | `sim/make_embed_trees.sh` | one block of about 50 DSTs per job, 2 GB |
+| MDC2 trees and skims | `sim/make_mdc2_trees.job` | `sim/make_mdc2_trees.sh` | 4,500, about 50 min, 3.5 GB |
+| Matched response trees (nominal, JER up, JER down) | `sim/match.job` + `sim/match_groups.txt` | `sim/match_group.sh`, `sim/match.sh` | 15, 16-25 min, 600 MB |
+| Unfolding and systematics (A2W_JER_SUMW, 12-17) | `analysis/unfold.job` with `list=list_nominal.txt`, then `list_sys.txt`, `list_bunch.txt` (lines: profile class task) | `analysis/unfold.sh` -> `analysis/unfold_task.sh` | 4 + 74 + 8, about 12 min, 3 GB |
+| Cross check: closure of the combinatoric subtraction | `analysis/comb_closure.job` | `analysis/comb_closure.sh` | 13, 2 GB; not rerun after the cleanup |
+| A2W_AAJES_IS (12-17): data pass with the residual JES, 127 runs in 358 chunks | `data/aajes_chunk_v1.job` (`lists/data/aajes_chunks_v1/chunk_list.txt`) | `data/aajes_chunk_v1.sh` (`data_tree_v2.C`, `dijet_ntuple_v2.C`) | 358, 1 GB; one chunk of each group rerun as a check, the full pass is desk03's `data_v2` |
+| A2W_AAJES_IS: merge of the chunks, sub-leading efficiency | `data/aajes_merge_v1.job` | `data/aajes_merge_v1.sh` | 1, 2 GB; not rerun |
+| A2W_AAJES_IS: matched response trees (residual JES, sum-E_T UE, per-jet JER nominal / up / down) | `sim/match_aajes_v1.job` + `sim/match_aajes_groups_v1.txt` | `sim/match_aajes_group_v1.sh`, `sim/match_aajes_v1.sh` (`sim_match_calib_v2.C`, `dijet_pair_matching{,_inclusive}_v3.C`) | 24, 600 MB; one file per sample checked, the full set is desk03's |
+| **Unfolding and systematics, nominal A2W_AAJES_IS (12-17)** | `analysis/unfold_v3.job` with `list=list_aajes_is_c0.txt`, `list_aajes_is_c123.txt`, then `list_aajes_is_sys.txt`, `list_aajes_is_priorjewd.txt` | `analysis/unfold_v3.sh` -> `analysis/unfold_task_v2.sh` | 1 + 3 + 68 + 4, 11-12 min, at most 733 MB measured (3 GB requested); clusters 789177-789180 |
+
+Not in batch: the centrality tables of the nine runs (`macros/preprocessing/data/centcalib_*.C`) and the min-bias UE terms
+(`macros/preprocessing/ue_smearing/`) were made by hand; their outputs are stored inputs (`docs/history/OUTSTANDING.md`).
+
+`lists/`: DST and job lists (`data/remake_20261206/jobs_1seg_v4.txt`: 9,581 data segments; `cand_run_groups.txt`: 45 run groups;
+`data/remake_20261212/`: the nine runs; `sim/remake_20261206/`: embedding and MDC2 job lists). `logs/` is created for the jobs
+and ignored by git.

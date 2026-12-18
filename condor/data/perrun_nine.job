@@ -1,0 +1,17 @@
+# Per-run data pass of the nine late runs with the neighbour-table centrality (condor/data/perrun_group.sh nine):
+# 7 jobs, 20-45 minutes each, 1 GB. Needs the complete trees of $DATA_TREES_NINE and the table $CENT_TABLE_NINE.
+#   source setup.sh; mkdir -p condor/logs/data/perrun_nine; condor_submit condor/data/perrun_nine.job
+# Output $DATA_PERRUN_NINE/{unfold_input,dijetnt}; existing files are not overwritten.
+# env: optional "NAME=value ..." overrides of configs/paths/data.env, e.g. env="DATA_PERRUN_NINE=<new directory>"
+env            =
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/data/perrun_group.sh
+environment    = "DIJET_ANA=$ENV(DIJET_ANA) $(env)"
+Arguments      = "nine $(run)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+batch_name     = ppg14_perrun_nine
+Output         = $ENV(DIJET_ANA)/condor/logs/data/perrun_nine/group_$(Process).out
+Error          = $ENV(DIJET_ANA)/condor/logs/data/perrun_nine/group_$(Process).err
+Log            = /tmp/condorjob-tmengel.log
+Queue run from $ENV(DATA_RUN_GROUPS_NINE)

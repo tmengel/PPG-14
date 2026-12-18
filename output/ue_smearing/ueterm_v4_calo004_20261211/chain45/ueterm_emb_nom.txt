@@ -1,0 +1,1 @@
+embedding chain, set nom: sigma 0.107, UE term 0.000,0.971,0.458,0.000

@@ -1,0 +1,16 @@
+# Cross check, not part of the result chain: reco-level closure of the combinatoric subtraction (comb_closure.sh),
+# one job per simulation sample (13), 2 GB. Writes $N/comb_closure/<name>.root. Not rerun after the cleanup of 2026-12-15.
+#   source setup.sh; mkdir -p $DIJET_ANA/condor/logs/analysis/comb_closure
+#   condor_submit condor/analysis/comb_closure.job
+Universe       = vanilla
+Executable     = $ENV(DIJET_ANA)/condor/analysis/comb_closure.sh
+environment    = "DIJET_ANA=$ENV(DIJET_ANA)"
+Arguments      = "$(sample)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+request_disk   = 20GB
+batch_name     = ppg14_fa_comb_closure
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/comb_closure/$(sample).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/comb_closure/$(sample).err
+Log            = /tmp/condorjob-tmengel.log
+Queue sample in (Jet5 Jet10 Jet10n Jet10m Jet15 Jet15n Jet20 Jet30 Jet40 Jet50 jet10 jet20 jet30)

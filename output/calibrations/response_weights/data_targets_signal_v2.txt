@@ -1,0 +1,28 @@
+input: /sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/fa_insitu_v3_20261216/merged/unfold_input_rhonf_emf_div.root (staged as input.root); trend: /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/production/trend/newdata/trendcov_newdata.txt
+
+Processing l21_response_targets_v2.C+("input.root","out.root","/sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/production/trend/newdata/trendcov_newdata.txt")...
+Info in <TUnixSystem::ACLiC>: creating shared library /home/condor/local/execute/dir_4131553/scratch/./l21_response_targets_v2_C.so
+trend A2 C0: 0.019960 + 0.007244 pT2, plateau 27.57
+trend A3 C0: 0.009266 + 0.003734 pT2, plateau 27.57
+trend A2 C1: 0.102460 + 0.012962 pT2, plateau 27.56
+trend A3 C1: 0.017796 + 0.003378 pT2, plateau 27.56
+trend A2 C2: 0.125547 + 0.015236 pT2, plateau 17.15
+trend A3 C2: -0.014071 + 0.006853 pT2, plateau 17.15
+trend A2 C3: 0.119877 + 0.000000 pT2, plateau 10.60
+trend A3 C3: 0.202237 + 0.000000 pT2, plateau 10.60
+per-5 % templates: 193 of 252 (5 % bin, pT2 bin) cells fell back to the class trend (fewer than 50 pairs)
+l21_response_targets_v1: input.root
+class 0-10 %: signal-like pairs 26916 (chain events 1000614)
+   5 % fractions, signal | chain:  0.498|0.550  0.502|0.450
+   mean sum E_T, signal | chain: 1183.7 | 1279.3 GeV;  jets removed: 1106.7 | 1199.8 GeV
+class 10-30 %: signal-like pairs 25483 (chain events 479008)
+   5 % fractions, signal | chain:  0.431|0.531  0.289|0.278  0.182|0.133  0.098|0.058
+   mean sum E_T, signal | chain: 814.6 | 876.0 GeV;  jets removed: 753.5 | 814.4 GeV
+class 30-50 %: signal-like pairs 3694 (chain events 19118)
+   5 % fractions, signal | chain:  0.416|0.598  0.262|0.246  0.187|0.103  0.135|0.053
+   mean sum E_T, signal | chain: 387.6 | 432.3 GeV;  jets removed: 343.4 | 390.1 GeV
+class 50-90 %: signal-like pairs 984 (chain events 1380)
+   5 % fractions, signal | chain:  0.341|0.388  0.235|0.231  0.157|0.145  0.121|0.106  0.053|0.049  0.051|0.044  0.025|0.024  0.016|0.013
+   mean sum E_T, signal | chain: 145.7 | 151.8 GeV;  jets removed: 109.7 | 117.3 GeV
+wrote out.root
+(int) 0

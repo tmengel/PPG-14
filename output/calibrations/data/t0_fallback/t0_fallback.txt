@@ -1,0 +1,18 @@
+# Main-bunch t0 centre for the runs whose calo004 CentralityScale payload has no bunch classes (15 of the 127 runs).
+# Values copied from knee_v6.txt (RhoUECalibPayload::FitMbdKnees); read by RhoUECalibEventVeto::set_t0_fallback_table.
+# run t0 t0_rms source
+54423 0.00682517 0.749659 knee_v6.txt
+54485 3.26445 0.739789 knee_v6.txt
+54487 3.21274 0.734762 knee_v6.txt
+54488 3.13646 0.730203 knee_v6.txt
+54591 -0.00591722 0.739697 knee_v6.txt
+54677 0.0217841 0.800139 knee_v6.txt
+54684 -0.00283527 0.779251 knee_v6.txt
+54689 -0.00211825 0.776905 knee_v6.txt
+54693 -0.00630181 0.776586 knee_v6.txt
+54697 0.00529521 0.772939 knee_v6.txt
+54754 0.0138412 0.735387 knee_v6.txt
+54768 0.0225177 0.736404 knee_v6.txt
+54794 0.0322148 0.735197 knee_v6.txt
+54798 0.01703 0.736968 knee_v6.txt
+54932 0.0127655 0.738783 knee_v6.txt

@@ -1,0 +1,14 @@
+# targets_v2.job (ppg14 CEO, 2026-12-17): sum-E_T data target of the response weight on the 12-16 data trees with the trend rederived on them
+# (production/trend/newdata/trendcov_newdata.txt); one job, input 5.9 GB staged.
+Universe       = vanilla
+initialDir     = /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/condor/analysis
+Executable     = /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/condor/analysis/targets_v2.sh
+Arguments      = "/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/fa_insitu_v3_20261216/merged/unfold_input_rhonf_emf_div.root /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/production/weights/data_targets_signal_v2.root /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/production/trend/newdata/trendcov_newdata.txt"
+request_memory = 2GB
+request_disk   = 9GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_sumw_targets_v2
+Output         = /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/condor/logs/analysis/sumw_v2/targets_v2.out
+Error          = /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/condor/logs/analysis/sumw_v2/targets_v2.err
+Log            = /tmp/condorjob-tmengel.log
+Queue

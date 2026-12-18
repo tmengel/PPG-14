@@ -1,0 +1,3 @@
+# MBD charge knee and main-bunch t0 centre per run (RhoUECalibPayload::FitMbdKnees, /sphenix/tg/tg01/jets/tmengel/jstg03/rho_calibrations/emb_hijing31_unscaled_v2/knee_all.root)
+# run knee knee_err sigma chi2ndf status events t0 t0_rms
+31 1221.87 1.08165 74.3029 2.05045 0 1.71305e+06 0.104219 0.0348294
