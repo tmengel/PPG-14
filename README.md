@@ -6,7 +6,7 @@ binning. Private repository; sPHENIX internal. Frozen on 2026-12-17 ("The analys
 It matches the analysis note at commit `f3effa4` and the paper draft at `3d26cd6` (Overleaf).
 
 The chain starts from the analysis trees on tg01 (made with the Fun4All macros in `macros/fun4all`, which are included as the
-record of how the trees were made and are not part of the rerun). Development history is in the private repository `tmengel/ppg14`.
+record of how the trees were made and are not part of the rerun).
 
 | Document | Content |
 |---|---|
@@ -116,7 +116,7 @@ export FINAL_STORE=$S; source setup.sh     # then steps 4-9
 cp -r /sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/a2w_aajes_is_20261217/runs/aajes_is_20261217/A1_scaled <scratch>/stored/
 ln -s <scratch>/stored output/unfolding/stored
 plotting/make_results_aajes_v2.sh results stored
-plotting/make_paper_figures.sh stored /sphenix/user/tmengel/ppg14/output/unfolding/pp_aajes_20261217 <outdir>
+plotting/make_paper_figures.sh stored /sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/pp_aajes_runs_20261217 <outdir>
 ```
 
 The run directory below the run base is called `A1_scaled/perbin/one_update_perbin` for historical reasons; the name carries no

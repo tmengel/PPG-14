@@ -2,7 +2,7 @@
 # closure_full_v1.sh (PPG-14, 2026-12-17): full closure of the nominal A2W_AAJES_IS response (note figures closure_FULL_cent<c>, drawn by
 # plotting/make_note_figures_aajes.sh closure): createResponse_exclusive_AA.cxx in mode 2 (per-bin prior, primer 2 iterations), the
 # simulation unfolded with its own response, with the class weights and the nominal prior (CLOSURE_WEIGHTS 1, CLOSURE_PRIOR 1,
-# CLOSURE_SEED 12345). Port of condor/analysis/closure_aajes_w3_v1.sh of tmengel/ppg14 (worker 3, 12-17); only the paths changed:
+# CLOSURE_SEED 12345). Port of the script of the note run (12-17); only the paths changed:
 # the stored run and the output directory are arguments, the inputs come from setup.sh unless overridden below.
 #   condor/analysis/closure_full_v1.sh <run base> <outdir> [class 0-3 | all]     (a few minutes per class; reads the response trees)
 #     <run base>  name below output/unfolding, or an absolute path (the stored run ${N}/a2w_aajes_is_20261217/runs/aajes_is_20261217);

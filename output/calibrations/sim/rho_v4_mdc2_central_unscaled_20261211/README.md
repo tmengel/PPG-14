@@ -1,7 +1,7 @@
 # Rho UE payload v4, MDC2 central towers, UNSCALED HIJING (2026-12-11)
 
 This is the payload directory for `mdc2_v003_unscaled`: MDC2 reconstruction with `MDC2_HIJ_SCALE="1, 1, 1"`, and the MB HIJING
-pass `condor/sim/mdc2_mb_tree_v1.job`. Lead 21 made it on 12-11 at about 22:40; the md5 sums are in `MANIFEST.md5`.
+pass `condor/sim/mdc2_mb_tree_v1.job`. Made on 12-11; the md5 sums are in `MANIFEST.md5`.
 
 - `rho_ue_payload.root` is the ue2 step of cluster 788505 (sphnxuser02, submitted as a replacement of 1026759).
   - 600 of 600 jobs, 0 failed, 2,997,600 events read.

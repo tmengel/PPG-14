@@ -1,13 +1,12 @@
-# response_weights_20261216 (desk work-sphnxuser03)
+# response_weights_20261216
 
-UE terms and in-response event weights for A1_scaled and A2w_unscaled (Tanner 12-16: "get me the UE terms and in response event weighting
-files for both cases"). Agreed scheme (12-16):
+UE terms and in-response event weights for A1_scaled and A2w_unscaled. Scheme (12-16):
 
 - class cut on the simulation's centrality (the measurement class is an MBD selection);
 - z-vertex weight as now;
 - inside the class one weight, in sum E_T (the variable that sets the UE under the jets), to the **signal-like dijets** of the data (window minus
   flow, kappa = 1), not to every event with a leading jet (the chain's present target, dominated by combinatoric pairs) and not to minimum bias;
-- UE term as a function of sum E_T (random-cone width difference at FIXED sum E_T, min-bias data vs min-bias HIJING, lead 24); the dijet
+- UE term as a function of sum E_T (random-cone width difference at FIXED sum E_T, min-bias data vs min-bias HIJING); the dijet
   population enters only through the weight. This replaces the class terms, whose size came from the within-class population mismatch.
 
 ## Data targets: `data_targets_signal_v1.root` (`../local_tests/l21_response_targets_v1.C`, log `data_targets_signal_v1.txt`)
@@ -32,7 +31,7 @@ where a cell has fewer than 50 pairs: 193 of 252 cells, mostly pT2 > 20 GeV and 
 
 Simulation, same variables (jet30e, 0-10 %, Fill rows): A1_scaled `sumeT` 1152 GeV (total), A2w_unscaled `sumeT` 1086 GeV (HIJING-only E'_T).
 
-## How the chain uses them (desk copy `../fa_copy`, hooks added 12-16)
+## How the chain uses them (hooks added 12-16)
 
 - data stage (`makeUnfoldingHists.C`): `SUMET_SIGNAL_FILE=<this dir>/data_targets_signal_v1.root`, `SUMET_SIGNAL_HIST=h_sumeT_signal_c%d` (A1) or
   `h_sumeTue_signal_c%d` (A2w): the written data `h_sumeT` becomes the target; `getCentralityReweighting.C` then forms

@@ -1,6 +1,6 @@
 #ifndef _COMB_CLOSURE_FILL_V11_C_
 #define _COMB_CLOSURE_FILL_V11_C_
-// comb_closure_fill_v11.C (PPG-14, 2026-12-17): verbatim port of desks/work-sphnxuser03/condor_kappasim/comb_closure_fill_v11desk.C, the fill
+// comb_closure_fill_v11.C (PPG-14, 2026-12-17): verbatim port of comb_closure_fill_v11desk.C, the fill
 // of the A2wv16 closure halves (condor/sim/kappasim_A2wv16.sh). Changed: function and guard names, and read_binning.h is found through
 // ROOT_INCLUDE_PATH (macros/analysis/pp; identical to the header the desk used). Original header below.
 // v11desk (desk work-sphnxuser03, 2026-12-16 evening): v10desk + CC_CENTMODE=3 = the 12-16 response weighting: centrality CLASS CUT x z-vertex

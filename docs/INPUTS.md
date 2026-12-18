@@ -58,7 +58,7 @@ The numbers in the note and the paper were made from these files. Steps 1-3 of t
 | Response trees (`nom`, `jerUp`, `jerDn`) | `N/a2w_aajes_is_20261217/response_sets` |
 | Unfolding run (4 classes, all variations), tables, figures | `N/a2w_aajes_is_20261217/runs/aajes_is_20261217` (`A1_scaled/perbin/one_update_perbin`, `sys/`, `plots/final_v2/`) |
 | p+p trees and response | `N/pp_aajes_20261217` |
-| p+p run directories | `/sphenix/user/tmengel/ppg14/output/unfolding/pp_aajes_20261217/{nominal,jerup,jerdown,jesup,jesdown}` |
+| p+p run directories | `N/pp_aajes_runs_20261217/{nominal,jerup,jerdown,jesup,jesdown}` |
 
 ## 4. Products of this repository
 
@@ -77,14 +77,13 @@ Figure by figure: `docs/FIGURES.md`. Read only; nothing below was copied into th
 | Sub-leading efficiency (SLE) | 105 kB | `closure_half_v2.sh`, `make_note_plots.sh` (`SUBEFF_FILE`) | `/sphenix/tg/tg01/jets/tmengel/ppg14/desk03_aaJES_20261217/data_v2/efficiency/probability_hists_AA_r03_rhonf_emf_div_notube.root` |
 | Centrality calibration of the nine late runs | 261 kB | `plot_centcalib_v2.C` | `N/centcalib_lead24_20261213/derive/{centcalib_derive.root,centcalib_scales.txt}` |
 | p+p EM-fraction JES payload | small | `make_note_figures_aajes.sh` step `calib` (`EMF_FILE`) | CDB `JES_Calibration_EMfrac` of the tag in use; resolve with `CDBInterface::instance()->getUrl("JES_Calibration_EMfrac")` (a cvmfs path) |
-| 12-15 result table | 39 kB | `closure_half_v2.sh` (published sys file), `overview_plots_lead26_v2.C` | in this repository: `output/comparisons/records/A1_scaled_perbin_w30.root` (identical to the 12-15 file of `tmengel/ppg14`) |
-| September per-source systematics | 1.1 MB | `overview_plots_lead26_v2.C` (relative path `results/september/uncertainties/`) | `tmengel/ppg14`: `results/september/uncertainties/systematics_AA_cent_<c>_r03.root`; not in this repository |
+| 12-15 result table | 39 kB | `closure_half_v2.sh` (published sys file), `overview_plots_lead26_v2.C` | in this repository: `output/comparisons/records/A1_scaled_perbin_w30.root` (the 12-15 result) |
+| September per-source systematics | 1.1 MB | `overview_plots_lead26_v2.C` (relative path `results/september/uncertainties/`) | `results/september/uncertainties/systematics_AA_cent_<c>_r03.root`; not in this repository |
 | Preliminary totals (D. Lis) | 3.0 MB | `overview_plots_lead26_v2.C` (6th argument) | `/sphenix/user/dlis/Projects/jet/ppg08-analysis/forJamie/uncertainties` (another user's area, read in place) |
 
-Inputs that exist only in the development area (`tmengel/ppg14`, untracked directory `desks/work-sphnxuser03/`; not copied, not on tg01):
+Inputs of the half closure of the note (`N/closure_half_A2wv16_20261217`):
 
 | Input | Size | Used by |
 |---|---|---|
-| Even / odd simulation halves of the note's half closure (`condor_kappasim/out/A2wv16/{even,odd}`) | 29 MB + 29 MB | `closure_half_v2.sh` (1st, 2nd argument); remade by `condor/sim/kappasim_A2wv16.sh` |
-| A2W_AAJES development run (`fa_copy/output/unfolding/A2W_AAJES`), whose `centrality/ vertex/ sumeT/` reweights the halves used | 405 MB | `kappasim_A2wv16.sh` (`CC_RWDIR`); for a remake with the final weights use `S/A1_scaled/perbin/one_update_perbin` |
-| A2W_AAJES_IS development run (`fa_copy/output/unfolding/A2W_AAJES_IS`), on which the cross-check figures were first drawn; the drivers here read `S` instead | 405 MB | none (record) |
+| Even / odd simulation halves of the note's half closure (`N/closure_half_A2wv16_20261217/{even,odd}`) | 29 MB + 29 MB | `closure_half_v2.sh` (1st, 2nd argument); remade by `condor/sim/kappasim_A2wv16.sh` |
+| `centrality/ vertex/ sumeT/` reweights the halves used (`N/closure_half_A2wv16_20261217/reweight`; from an earlier run, A2W_AAJES, not the final A2W_AAJES_IS) | 5 MB | `kappasim_A2wv16.sh` (`CC_RWDIR`); for a remake with the final weights use `S/A1_scaled/perbin/one_update_perbin` |

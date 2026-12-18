@@ -2,7 +2,7 @@
 
 Width [GeV] of the Gaussian added to the calibrated pT of every simulated reco jet (times the JES factor of the jet):
 the fluctuations of the underlying event that the embedding sample lacks with respect to data. From min-bias random
-cones (R = 0.3, `rhonf`), sigma_data^2 - sigma_sim^2, core width, negative values set to 0 (Tanner, 2026-12-13).
+cones (R = 0.3, `rhonf`), sigma_data^2 - sigma_sim^2, core width, negative values set to 0.
 
 | Directory | Scheme | Simulation towers | Sum E_T of mode `sumet` |
 |---|---|---|---|

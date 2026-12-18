@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kappasim_A2wv16.sh (PPG-14, 2026-12-17): the even / odd simulation halves of the closure test of the full chain (note figures
 # legfix_v2/closure_half_cent<c>.pdf, analysed by macros/analysis/crosschecks/closure_half_v1.sh). Port of
-# desks/work-sphnxuser03/condor_kappasim/kappasim_A2wv16.sh (job kappasim_v16.job, which made the halves the note uses); only the paths
+# the script that made the halves the note uses; only the paths
 # changed. Per sample:
 #   1. macros/preprocessing/matching/sim_match_calib_v2.C (= the desk's sim_match_calib_v13desk.C): calibrated pT x residual Au+Au JES
 #      (AAJES_FILE), pT-dependent JER (JER_FILE, h_jer_smear_r03_EMfracJES_nominal), UE term of UE_TABLE at the HIJING-only sum E_T; the
@@ -11,9 +11,9 @@
 #   kappasim_A2wv16.sh "<Sample>[+<Sample>...]"    (Jet5 Jet10 Jet10n Jet10m Jet15 Jet15n Jet20 Jet30 Jet40 Jet50 jet10 jet20 jet30)
 # Required environment (no defaults on purpose):
 #   CC_STORE   output directory; writes ${CC_STORE}/{even,odd}/<name>.root (small histogram files); nothing is overwritten
-#   CC_RWDIR   run directory with centrality/ vertex/ sumeT/ reweights. The note's halves used the desk run
-#              desks/work-sphnxuser03/fa_copy/output/unfolding/A2W_AAJES/A1_scaled/perbin/one_update_perbin (A2W_AAJES, not the final
-#              A2W_AAJES_IS; desk only, not copied, see docs/INPUTS.md)
+#   CC_RWDIR   run directory with centrality/ vertex/ sumeT/ reweights. The note's halves used
+#              ${N}/closure_half_A2wv16_20261217/reweight (from the A2W_AAJES run, not the final
+#              A2W_AAJES_IS; see docs/INPUTS.md)
 # Optional: CC_CONFIG (default configs/closure_half/binning_AA_ctl.config, the desk's config), CC_NEVENTS (default
 #   ${RESP_STORE}/response_sets/nom_emf_rhonf/nevents.txt, the same counts as the desk's), CC_MAXFILES (first n files, for a test), CC_SCALES (0).
 # Inputs on tg01 are staged to the job scratch before ROOT reads them (small reads on tg01 are slow). Test one sample with CC_MAXFILES=1 first.

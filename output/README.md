@@ -13,7 +13,7 @@ Small inputs kept with the code, and the place where the chain writes.
 | `nominal_inputs/` | symbolic links to the artifacts of the stored nominal result (own README) |
 | `unfolding/cleanup_final_20261215` | **reference run of the stored nominal result** (benchmark reference; read only) |
 | `calibrations/aa_residual_jes` | residual JES of A2W_AAJES_IS and the merged f_EM response maps it is made from |
-| `calibrations/response_weights/data_targets_signal_v1.root` | sum-E_T targets of the response event weight (signal-like dijets, desk03) |
+| `calibrations/response_weights/data_targets_signal_v1.root` | sum-E_T targets of the response event weight (signal-like dijets) |
 | `unfolding/aajes_is_20261217` | **run of the nominal A2W_AAJES_IS (12-17)**: link to `$DIJET_STORE/.../a2w_aajes_is_20261217/runs/aajes_is_20261217`; tables in its `sys/` |
 | `combinatoric/`, other directories of `unfolding/` (`repro_*`, `bench_*`, `cleanup_check_*`, `candidate_v003*`), `benchmark/`, `plots/` | written by the chain and by `scripts/benchmark.sh`; ignored by git |
 

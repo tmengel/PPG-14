@@ -9,4 +9,4 @@ Every value and option of the analysis is here; the code has no second set of de
 | `unfolding/binning_AA.config` | the unfolding: binning, regions, event selection, samples, combinatoric trends, Bayes iterations, prior, response weight |
 | `unfolding/binning_<name>_AA.config` | one systematic variation each, written by `unfolding/make_variations.sh`; `unfolding/README.md` |
 | `paths/data.env`, `paths/sim.env`, `paths/analysis.env` | stores on tg01, lists, payload directories, JER (flat 6.0 %, step 2.4 points), response sets; sourced by `../setup.sh`. `paths/README.md` |
-| `unfolding_aajes_is/` | unfolding configs of the nominal A2W_AAJES_IS (12-17): desk03's set (`trendcov_data127cnn.txt`, JES +-2.6 %, JEWEL prior `PRIOR_MODE 4`); own README |
+| `unfolding_aajes_is/` | unfolding configs of the nominal A2W_AAJES_IS (12-17): the set of the published run (`trendcov_data127cnn.txt`, JES +-2.6 %, JEWEL prior `PRIOR_MODE 4`); own README |

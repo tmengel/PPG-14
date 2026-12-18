@@ -42,7 +42,7 @@ directory. `<run base>` is a name below `output/unfolding` or an absolute path (
 
 | Note figure | Driver / macro | Status |
 |---|---|---|
-| `aajes/desk03_final_v6/xj_final_{all,cent<c>}` | `make_results_aajes_v2.sh` or `make_final_plots_aajes_v3.sh` | reproduced here: values and text identical; the note's PDFs were drawn by the development version of the macro from the same `unfold_sys_v3.root`, so not pixel-identical, same look |
+| `aajes/desk03_final_v6/xj_final_{all,cent<c>}` | `make_results_aajes_v2.sh` or `make_final_plots_aajes_v3.sh` | reproduced here: values and text identical; the note's PDFs were drawn by an earlier version of the macro from the same `unfold_sys_v3.root`, so not pixel-identical, same look |
 | `aajes/desk03_final_v6/relunc_cent<c>` | same | reproduced here: values identical. The look differs from the note: this repository's macro uses a 3x maximum so the legend clears the curves, a violet comb line and the label "JES (+-2.6 %)" |
 | `aajes/desk03_vs_prelim_pu/xj_vs_prelim_cent<c>` | same | reproduced here: values and text identical. v3 (the note figure since 12-18): ratio range 0-2.8 (the 30-50 % lowest box reaches 2.52) |
 | `aajes/final_w5/xj_compare_cent<c>` | same | reproduced here: pixel-identical (v2, and v3 with the old look); v3 default (the note figure since 12-18) has the new legend names and a taller frame |
@@ -51,7 +51,7 @@ directory. `<run base>` is a name below `output/unfolding` or an absolute path (
 | `aajes/legfix_v2/var_{jes,jer,comb,prior}_cent<c>` | `w2_xchk_var_v2.sh` (`w2_xchk_xj_v2.C`), not `note_var_xj_v2.C` | reproduced here: identical with `W2_VN_LABEL=old`; the default relabels the comb legend |
 | `aajes/legfix_v2/var_comb_cent<c>` (since 12-18) | `w2_xchk_var_v4.sh` (`w2_xchk_xj_v2.C`) | remade here from the stored run: the six variations of `unfold_sys_v3.C` (level, `v_{2,2}`, `v_{3,3}`, up and down) |
 | `aajes/priorupdate_v3/var_priorupdate_cent<c>` | `w2_xchk_var_v3.sh` (`w2_xchk_xj_v2.C`) | reproduced here: identical |
-| `aajes/legfix_v3/closure_half_cent<c>` (since 12-18) | `closure_half_v2.sh` on the halves of `kappasim_A2wv16.sh` | analysis step reproduced here (identical) from the 12-17 halves; the halves are ported, not rerun (condor over the simulation trees; they used the reweight of the A2W_AAJES development run, `docs/INPUTS.md`) |
+| `aajes/legfix_v3/closure_half_cent<c>` (since 12-18) | `closure_half_v2.sh` on the halves of `kappasim_A2wv16.sh` | analysis step reproduced here (identical) from the 12-17 halves; the halves are ported, not rerun (condor over the simulation trees; they used the reweights in `N/closure_half_A2wv16_20261217/reweight`, `docs/INPUTS.md`) |
 | `aajes/noteworker_v1/var_comb_nc_cent<c>` | `make_note_figures_aajes.sh` step `control` (`w2_xchk_xj_v2.C`, `note_comb_nc_bins_aajes_v1.C`) | reproduced here: identical |
 | `aajes/noteworker_v1/{control_leadpt,sumet_weight}` | step `control` (`note_control_figs_aajes_v2.C`) | reproduced here: identical with `CONTROL_LEGEND=old`; the default moves the sum-E_T legend |
 | `aajes/noteworker_v1/{emf_jes_calib_r03,residual_jes_mu,residual_jes_corr,jer_smear_r03}` | step `calib` (`note_calib_figs_aajes_v1.C`) | reproduced here: identical (needs `EMF_FILE`, the CDB `JES_Calibration_EMfrac` payload) |
@@ -63,9 +63,9 @@ directory. `<run base>` is a name below `output/unfolding` or an absolute path (
 | `aajes/refold_w30-36_excl_incl`, `aajes/refold_w36-43_excl_incl` | `refold_compare_v1.sh` | reproduced here: identical with `REFOLD_LOOK=old` |
 | `aajes/xj_projection_filled_truth_v3` (since 12-18) | `xj_projection_run_v2.sh` | made here from the stored run |
 | `truth_matching/matching_efficiency_jet30e_20261218` (since 12-18) | `matching_efficiency_v1.C` | made here (60 Jet30 files matched with `match.sh`); replaces the three September panels below in the note |
-| `update_20261215/{cent_nine_methods,nlead_per_mb_event}` | `plot_centcalib_v2.C` (`plot_centcalib.C` = the note's version) | reproduced here: pixel-identical with `old_ratio = true`. 12-13 material, kept in the note on Tanner's word |
-| `prelimcomp_final_20261215/sys_source_cent<c>_crop` | `overview_plots_lead26_v2.C` + crop | reproduced here: pixel-identical to the uncropped original, text identical to the crop. 12-15 result (labelled so in the appendix). Needs the 12-15 table `output/comparisons/records/A1_scaled_perbin_w30.root`, the September per-source files `results/september/uncertainties/systematics_AA_cent_<c>_r03.root` of `tmengel/ppg14` (1.1 MB, not in this repository) and D. Lis's preliminary totals (`/sphenix/user/dlis/Projects/jet/ppg08-analysis/forJamie/uncertainties`, read in place) |
-| `update_20261215/comb_persample_pt2_cent0-10` | lead 26's `overview_extra_lead26_v1.C` in `tmengel/ppg14` | external: the state of the macro that wrote the 3-panel PDF is lost (the current version writes `*_w<n>` only); kept on Tanner's word (12-17) |
+| `update_20261215/{cent_nine_methods,nlead_per_mb_event}` | `plot_centcalib_v2.C` (`plot_centcalib.C` = the note's version) | reproduced here: pixel-identical with `old_ratio = true`. 12-13 material |
+| `prelimcomp_final_20261215/sys_source_cent<c>_crop` | `overview_plots_lead26_v2.C` + crop | reproduced here: pixel-identical to the uncropped original, text identical to the crop. 12-15 result (labelled so in the appendix). Needs the 12-15 table `output/comparisons/records/A1_scaled_perbin_w30.root`, the September per-source files `results/september/uncertainties/systematics_AA_cent_<c>_r03.root` (1.1 MB, not in this repository) and D. Lis's preliminary totals (`/sphenix/user/dlis/Projects/jet/ppg08-analysis/forJamie/uncertainties`, read in place) |
+| `update_20261215/comb_persample_pt2_cent0-10` | `overview_extra_lead26_v1.C` (not in this repository) | external: the state of the macro that wrote the 3-panel PDF is lost (the current version writes `*_w<n>` only) |
 | `jetreco_jstgtf03_20261215/rho_flowchart` | `jstgtf03/analysis/onemethod/code/flowchart_{standalone,body}.tex`, `make.sh flowchart` | external (jstgtf03 project, `/sphenix/user/tmengel/jstgtf03`) |
 | `jetreco_jstgtf03_20261215/f_knee_fit` | `jstgtf03/analysis/rho/knee_fit_fig.C` (`make.sh`), inputs `analysis/inputs/rho_calibrations/campaign_v4/run2auau_v4/{knee_all.root,knee.txt}` | external |
 | `jetreco_jstgtf03_20261215/affine_{bias,rms}_oh` | `jstgtf03/analysis/onemethod/code/fig_affine.C` (`make.sh affine`), about 400 files of `perf_final/ue/run2auau_final/ue2` in the jstgtf03 tg01 area | external |
@@ -75,7 +75,7 @@ directory. `<run base>` is a name below `output/unfolding` or an absolute path (
 | `rho_subtraction/{jes_across_R_r03,jes_across_R_r04,jes_across_R_r05,centrality_check_rho,centrality_check_nominal,fixed_seeding_check}` | images imported with the note (12-11) | external, source not found (JES of the rho subtraction for R = 0.3, 0.4, 0.5) |
 | `hijing_afterburner/{flowAfterburner_v2,flucuation_validation,flucuation_validation_sigma,flucuation_validation_vn}` | images of the TF03 note (`jstgtf03/note/ananote/fig/afterburner/`, md5 identical) | external, no macro |
 | `hijing_afterburner/{hijing_only_scaling_v1,hijing_only_scaling_v2,all_vn_hijing_afterburner,phenix_flowfluc_plot}` | images imported with the note (12-11); the last is a PHENIX figure | external, source not found |
-| `truth_matching/matching_eff_{acceptance,rank,cent}_r03` | `dijet-ana-auau/macros/truth-matching/plot_matching_efficiency.C` (crops of pages 1-3), September matched trees | external (September era); no longer in the note since 12-18 |
+| `truth_matching/matching_eff_{acceptance,rank,cent}_r03` | `plot_matching_efficiency.C` (not in this repository; crops of pages 1-3), September matched trees | external (September era); no longer in the note since 12-18 |
 | `unfolding/response_diagram.png` | hand-made schematic | external |
 | `detector_geom/*` | commented out in the note (not compiled) | not used |
 
@@ -86,7 +86,7 @@ directory. `<run base>` is a name below `output/unfolding` or an absolute path (
 | `h_final_xj_unfolded_AA_cent_all_r03_range_1_aajes_pu_20261217`, `h_final_jewel_xj_unfolded_AA_cent_{0-3}_..._aajes_pu_20261217`, `h_final_hybrid_xj_unfolded_AA_cent_0_..._aajes_pu_20261217`, `paper_xj_values_aajes_pu_20261217.txt` | `make_paper_figures.sh` (`macros/analysis/figures/paper_xj_aajes_v2.C`) | reproduced (2026-12-17). The header correction of `paper_xj_aajes_v2.C` was made by another session |
 | `dphi_COMB_modulation_AA_cent_{0-3}_r03_aajes_20261217` | same (`paper_comb_dphi_aajes_v1.C`) | reproduced (2026-12-17) |
 | p+p points of the paper figures | same (`note_pp_compare_aajes_v2.C`, `crosschecks/fiveidx_unfold_compare_v3.C`) | reproduced (2026-12-17) |
-| `response_matrix_AA_cent_0_r03_nominal`, `dphi_COMB_modulation_AA_cent_3_r03`, `h_xj_unfolded_AA_cent_0_r03_range_1` | earlier iterations kept in the draft | external (study code of `tmengel/ppg14`) |
+| `response_matrix_AA_cent_0_r03_nominal`, `dphi_COMB_modulation_AA_cent_3_r03`, `h_xj_unfolded_AA_cent_0_r03_range_1` | earlier iterations kept in the draft | external (study code, not in this repository) |
 
 ## Not ported
 

@@ -35,12 +35,14 @@ Every directory of N is in exactly one view. New output of the final chain does 
 Final inputs outside N: `../desk03_aaJES_20261217/data_v2` (data stage of the published result), `../sim_scaling/08_14_2026_v001`
 (MDC2 HIJING trees, tree stage), `/sphenix/tg/tg01/jets/tmengel/hijing_emb/truth_regen` (repaired truth). Full table: `docs/INPUTS.md`.
 
-## _final_products (4)
+## _final_products (6)
 
 | Directory | Content |
 |---|---|
 | `a2w_aajes_is_20261217` | the published result: `residual_jes`, `response_sets/{nom,jerUp,jerDn}_emf_rhonf`, `runs/aajes_is_20261217` (four classes, all variations, tables, figures), `mirror_inputs`, `tests` |
 | `pp_aajes_20261217` | p+p reference: trees and response (nominal, JER and JES variations) |
+| `pp_aajes_runs_20261217` | p+p reference: the unfolding run directories (nominal, JER and JES variations), read by `plotting/make_paper_figures.sh` |
+| `closure_half_A2wv16_20261217` | half closure of the note: even / odd simulation halves and the reweights they used (`reweight/`) |
 | `w2_aajes_crosschecks_20261217` | cross-check runs of 12-17: main / satellite bunch, parton tag, inclusive, projection, half closure, in-situ |
 | `w3_notefigs_20261217` | note figures that need a run: iteration scan, full closure, flow points |
 

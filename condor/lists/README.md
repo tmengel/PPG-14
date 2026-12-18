@@ -1,6 +1,6 @@
 # lists
 
-Input lists of the nominal chain (`full-analysis/lists` is a link to this directory). State of 2026-12-16.
+Input lists of the nominal chain. State of 2026-12-16.
 `N` = `/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004`. Every command is given after `source setup.sh`;
 the variables are those of `configs/paths/{data,sim}.env`.
 

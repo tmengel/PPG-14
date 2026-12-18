@@ -1,8 +1,8 @@
-# ue_mb_lead24_20261213: UE term from min-bias samples only (lead 24, CEO order of 12-13, steps 1-3)
+# ue_mb_lead24_20261213: UE term from min-bias samples only (12-13)
 
-Tanner, 12-13: the random-cone widths of the UE term come only from min-bias samples, MB HIJING vs MB data, never from embedded
+The random-cone widths of the UE term come only from min-bias samples, MB HIJING vs MB data, never from embedded
 (jet-sample) cones. These tables replace the 12-12 sum-E_T tables (`../ue_sumet_lead24_20261212`) and the v4 class term
-(`../ueterm_v4_calo004_20261211`), which used embedded cones with a truth-jet veto. Deck: `slides/ue_mb_lead24_20261213/`.
+(`../ueterm_v4_calo004_20261211`), which used embedded cones with a truth-jet veto.
 Large files: `N = /sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004`, below `$N/ue_mb_lead24_20261213/`.
 
 ## Samples (the same for every term of one mode)
@@ -27,12 +27,12 @@ Large files: `N = /sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004`, 
 | `ue_mb_mb_<mode>_class.txt` | (i) class term | each sample in its own centrality; 4 analysis classes, then 10 % classes |
 | `ue_mb_mb_<mode>_uesumet_core.txt`, `_plain.txt` | (ii) sum-E_T term, uesumet format (knots every 25 GeV) | x = event reco sum E_T; unscaled sim: x = E'_T = 0.99 et_cemc + 1.29 et_ihcal + 1.34 et_ohcal; scaled sim and data: the sum E_T itself. d(x) = pol2 fit of the merged bins (≥ 4000 cones per bin) |
 | `ue_mb_mb_<mode>_ppg22.txt` | (iii) PPG22 class term | sim events weighted with w_c(x) = n_data,c / n_sim in 10 GeV bins of x; no class cut on the sim |
-| `ue_mb_mb_<mode>_weight.txt` | weight function for lead 25 | w(x) = (n_data/N_data)/(n_sim/N_sim) for 0-90 %, and the per-class w_c, 10 GeV bins of x |
+| `ue_mb_mb_<mode>_weight.txt` | weight function for the response | w(x) = (n_data/N_data)/(n_sim/N_sim) for 0-90 %, and the per-class w_c, 10 GeV bins of x |
 | `ue_mb_mb_<mode>.txt` | full log of the run | widths of data and sim, cone counts, fit parameters |
 
 Width: "core" = iterated ±3σ RMS / 0.9866; "plain" = RMS. The tables give both; the core width is the nominal one.
 
-### Applied (clamped) terms (Tanner 12-13: "Put negative UE terms to 0")
+### Applied (clamped) terms (negative UE terms set to 0)
 
 `macros/preprocessing/ue_smearing/make_ue_applied_v1.sh` writes, from the signed tables above:
 - `ue_mb_mb_<mode>_{class,ppg22,uesumet_core,uesumet_plain}_applied.txt`: d -> max(0, d), s = sqrt(d), errors unchanged; a zeroed flag per row
@@ -57,7 +57,7 @@ restarts every 50 segments (evtseq = 200 (segment mod 50) + i + 1), so most reco
 selected events join, no duplicate keys.
 - truth: HIJING truth sum E_T of the same MB events, `hijing_truth_sumet_v2.C` (condor `mdc2_mb_truth_v2`, cluster 1027842, tree H):
   HIJING GenEvent with the lowest embedding id, status 1, no neutrinos (muons kept), E_T = E / cosh(eta_p). Two acceptances:
-  - `_vtx` (nominal; Tanner 12-13: "the sum eT of the particles in the towers. not the whole event"): `et_truth_vtx[1]`. A particle counts
+  - `_vtx` (nominal: the sum E_T of the particles that reach the towers, not of the whole event): `et_truth_vtx[1]`. A particle counts
     if its straight line from the production point (collision vertex + displacement) crosses the IHCal radius 127.503 cm inside
     |z| < 170.299 cm, i.e. the eta range of the towers seen from the event vertex, as the reco `calc_sumeT` (all 24 × 64 towers of
     each layer, eta corrected for the vertex). `et_truth_vtx[0]`, `[2]` are the same for the CEMC (93.5 / 130.23 cm) and the OHCal

@@ -1,7 +1,7 @@
 # JES in-situ factor
 
 `jes_insitu_v3.root`: copy of the CDB payload `JES_Insitu/42/66/4266c547e44fecb5e15f25c7f19449bf_jes_insitu_v3.root`
-(the md5 in the CDB file name is the md5 of the file; `MANIFEST.md5`), copied 2026-12-16 on Tanner's order. Per radius: `fJES_pa_R0x`
+(the md5 in the CDB file name is the md5 of the file; `MANIFEST.md5`), copied 2026-12-16. Per radius: `fJES_pa_R0x`
 (constant p_a, 10.5-91 GeV), `gJES_pa_{low,high}_R0x`, `gJES_err_{up,down}_R0x` (total JES uncertainty in %), tree `insitu`
 (p_a with statistical, systematic and total errors). Source named in the file: PPG18 production, v3, EM-fraction JES.
 

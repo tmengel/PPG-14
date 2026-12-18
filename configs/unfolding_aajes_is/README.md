@@ -1,18 +1,17 @@
 # configs/unfolding_aajes_is
 
-Configuration of the A2W_AAJES_IS nominal (Tanner 2026-12-17) and of its variations. Copied unchanged (2026-12-17, ppg14 worker w1)
-from `desks/work-sphnxuser03/fa_copy/configs/unfolding`, the configuration desk03's A2W_AAJES_IS run used. Read by
+Configuration of the A2W_AAJES_IS nominal (2026-12-17) and of its variations: the configuration the published run used, copied unchanged. Read by
 `condor/analysis/unfold_v3.sh` (DIJET_CONFIG_PATH).
 
 Difference from `configs/unfolding` (the A2W_JER_SUMW configuration): only the combinatoric trend constants. Here they are those of
 `trendcov_data127cnn.txt` (trend fits on the 127-run data of 12-15, e.g. `FLOW_A2_TREND_MAX_C1 23.38`); `configs/unfolding` has
-`trendcov_newdata.txt` (27.56). The trend constants were NOT rederived on the residual-JES data (desk03 data_v2); desk03 ran with these.
+`trendcov_newdata.txt` (27.56). The trend constants were NOT rederived on the residual-JES data (`desk03_aaJES_20261217/data_v2`); the published run used these.
 
 Files kept: the nominal, the twelve `COMB*` variations, `posJES` / `negJES` (JES +-0.026, i.e. +-2.6 %), `posJER` / `negJER` (the response
 set jerUp / jerDn is chosen by the task), `prior` (half-strength reweighting, record), `priorjewd` (PRIOR_MODE 4, PRIOR_SOURCE JEWDTGT: the
-JEWEL prior of the systematic recipe). Not copied: the desk's UE, jewel-reco, vacuum and q-prior files (not in the recipe).
+JEWEL prior of the systematic recipe). Not copied: the UE, jewel-reco, vacuum and q-prior study files (not in the recipe).
 
-Header of the desk README follows.
+Description of the files (header of the original README):
 
 # configs/unfolding
 

@@ -4,13 +4,12 @@
 # The driver of the note run (w2 chain, output ${N}/w2_aajes_crosschecks_20261217/closure_half_sle_data_v2_legfix) was a command line; this
 # script is that call with the inputs as arguments.
 #   macros/analysis/crosschecks/closure_half_v1.sh <even dir> <odd dir> <SLE file> <published sys file> <outdir>
-#     <even dir>, <odd dir>  the halves of condor/sim/kappasim_A2wv16.sh (${CC_STORE}/even, /odd). Note run: the desk's
-#                            desks/work-sphnxuser03/condor_kappasim/out/A2wv16/{even,odd} (desk only, see docs/INPUTS.md)
+#     <even dir>, <odd dir>  the halves of condor/sim/kappasim_A2wv16.sh (${CC_STORE}/even, /odd). Note run:
+#                            ${N}/closure_half_A2wv16_20261217/{even,odd} (see docs/INPUTS.md)
 #     <SLE file>             sub-leading efficiency probability_hists_AA_r03_rhonf_emf_div_notube.root. Note run:
 #                            /sphenix/tg/tg01/jets/tmengel/ppg14/desk03_aaJES_20261217/data_v2/efficiency/
 #     <published sys file>   x_J result that defines the quenched test truth q = published / simulation truth. Note run: the 12-15 file
-#                            output/unfolding/comb_trend2_cnn_it2222_20261215/sys/A1_scaled_perbin_w30.root of tmengel/ppg14, identical
-#                            (cmp) to output/comparisons/records/A1_scaled_perbin_w30.root of this repository
+#                            output/comparisons/records/A1_scaled_perbin_w30.root of this repository
 #     <outdir>               PDFs and l22_mirror_closure.txt
 # Interactive, a few minutes. Compiled in a scratch copy.
 set -euo pipefail

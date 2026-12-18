@@ -24,4 +24,4 @@ investigated further.
 
 w bins with new / old outside 0.5-2: CEMC 0; HCALIN 120 (all in Q' bin 0); HCALOUT 192 (24 in Q' bin 0, 168 in Q' bin 1), of 24,960 per
 layer: only the two lowest Q' bins (most peripheral, rho near 0, w = sy / sx with sx near 0; some old values negative). Used for mdc2_v003
-(cluster 1026868, sphnxuser05, submitted 18:17 on the CEO's go).
+(cluster 1026868, sphnxuser05).
