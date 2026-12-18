@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# make_results_aajes_v2.sh (ppg14 w5, 2026-12-17): end stages of the A2W_AAJES_IS result (docs/NOMINAL_A2W_AAJES_IS_20261217.md) with the
-# FINAL systematic recipe (Tanner 12-17: "Make a result with the "with or without term" as the prior uncertainty (no JEWEL or mirror)";
-# "Great write that down and we will do that"). make_results_aajes_v1.sh with only the results stage changed.
+# make_results_aajes_v2.sh (2026-12-17): end stages of the A2W_AAJES_IS result (docs/NOMINAL_A2W_AAJES_IS_20261217.md) with the
+# FINAL systematic recipe (prior uncertainty = the result with vs without the prior update; no JEWEL prior, no mirrored response).
+# make_results_aajes_v1.sh with only the results stage changed.
 #   plotting/make_results_aajes_v2.sh targets <run base>   JEWEL targets JEWDTGT (makeModelTruth_v2desk.C, base data) for the 4 classes;
 #                                                          unchanged from v1 (PRIORJEWD is no longer in the total, kept as a record variation)
 #   plotting/make_results_aajes_v2.sh results <run base>   xjSystematics.C (window 8,10 in every class; quoted <x_J> and stat; skipped if present),

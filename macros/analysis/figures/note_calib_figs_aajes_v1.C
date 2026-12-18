@@ -1,4 +1,4 @@
-// note_calib_figs_aajes_v1.C (ppg14 note worker, 2026-12-17). Note figures of the calibration inputs of the A2W_AAJES_IS nominal:
+// note_calib_figs_aajes_v1.C (2026-12-17). Note figures of the calibration inputs of the A2W_AAJES_IS nominal:
 //   emf_jes_calib_r03.pdf   p+p EM-fraction calibration (CDB JES_Calibration_EMfrac, h2d_jes_calib_r03 = calibrated pT against
 //                           reco pT and EM fraction): calibrated / reco pT against reco pT for five EM fractions
 //   residual_jes_mu.pdf     Au+Au residual: mean response mu against truth pT per EM-fraction interval and class (g_mu_c<c>_e<e>)

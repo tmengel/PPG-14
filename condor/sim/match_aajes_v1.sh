@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# match_aajes_v1.sh (full-analysis, 2026-12-17, ppg14 worker w1): matched response trees of the A2W_AAJES_IS nominal (Tanner 12-17) for one
-# smearing set and one sample. Port of desks/work-sphnxuser03/condor_rw/cand_match_v16si.sh (jobs rw_A2wv16aajes{,_jer}_si.job, which made the
+# match_aajes_v1.sh (2026-12-17): matched response trees of the A2W_AAJES_IS nominal (12-17) for one
+# smearing set and one sample. Port of condor_rw/cand_match_v16si.sh (jobs rw_A2wv16aajes{,_jer}_si.job, which made the
 # v16aajes response sets). Chain per sample, inputs staged to scratch first:
 #   macros/preprocessing/matching/sim_match_calib_v2.C (calibrated pT x residual JES c(class, pT, f_EM) of AAJES_FILE; pT-dependent JER of
 #     JER_FILE at the truth pT; UE term of UE_TABLE at the event's HIJING-only sum E_T, friend HIJ_EMB / HIJ_MDC2, clamped at 0)
 #   -> slim_matched_jets.C -> dijet_pair_matching_v3.C (exclusive) -> dijet_pair_matching_inclusive_v3.C (inclusive) [-> filter_jet5_pairs.C]
 #   match_aajes_v1.sh <nom|jerUp|jerDn> <Sample: Jet5 Jet10 Jet10n Jet10m Jet15 Jet15n Jet20 Jet30 Jet40 Jet50 | MDC2: jet10 jet20 jet30>
-# Writes ${RESP_STORE}/response_sets/<set>_emf_rhonf/{exclusive,inclusive}/<name>_scaled.root (the "_scaled" suffix is the desk's name, the towers
+# Writes ${RESP_STORE}/response_sets/<set>_emf_rhonf/{exclusive,inclusive}/<name>_scaled.root (the "_scaled" suffix is the original name, the towers
 # are unscaled, A2w) and nevents.txt (is_minbias entries, no vertex cut). Nothing is overwritten. Test: MATCH_MAXFILES=<n> first n files.
 # The A2w event weight (class cut x z-vertex x in-class sum-E_T to the signal-like dijets) is applied later, when the response is filled
 # (DESK_RESP_WEIGHT=classsumet in condor/analysis/unfold_v3.sh).

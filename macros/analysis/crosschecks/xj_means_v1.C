@@ -1,6 +1,6 @@
 #ifndef _XJ_MEANS_V1_C_
 #define _XJ_MEANS_V1_C_
-// xj_means_v1.C (CEO 2026-12-17): <x_J> (0.28-1.0) and the normalised x_J of unfolded results named in a list, for the cross
+// xj_means_v1.C (2026-12-17): <x_J> (0.28-1.0) and the normalised x_J of unfolded results named in a list, for the cross
 // checks of the A2W candidate (inclusive vs exclusive, flavor QQ / QG+GG / MIX38 vs the reduced nominal).
 // Same projection as xjSystematics_v2.C: h_flat_unfold_pt1pt2_<BAYES_ITERATIONS-1>, leading bins 8-10 (30-43.2 GeV), histo_opps::project_xj.
 // files: "label=path;label=path;..." (class taken from the file); output: one line per entry on stdout and h_xj_<label> in out.root.

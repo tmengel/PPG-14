@@ -1,13 +1,13 @@
 #ifndef _UE_TRUTH_RECO_MAP_V3_C_
 #define _UE_TRUTH_RECO_MAP_V3_C_
-// ue_truth_reco_map_v3.C (2026-12-13, lead 24): v2 with the correct event join. In the run-31 MB HIJING production the EventHeader
+// ue_truth_reco_map_v3.C (2026-12-13): v2 with the correct event join. In the run-31 MB HIJING production the EventHeader
 // sequence restarts every 50 segments (evtseq = 200 (segment mod 50) + i + 1), so v2, which joined on evtseq alone, paired most reco
 // events with a HIJING event of segments 0-49 (wrong; v2 maps are not to be used). v3 joins on (segment, evtseq): truth trees carry the
 // segment (seg); a reco file mbtree_v1_<J>.root holds the DSTs on lines files_per_job * J + 1 ... + files_per_job of the DST list
 // (argument dst_list = lists/sim/mdc2_ue_central/mb_central_calocluster.list, 15 DSTs per job in mdc2_mb_tree_v1.sh; the list skips
 // segments, so the segment numbers are read from the file names), and among those segments evtseq fixes the one.
 // v2 text: v1 with a choice of the truth definition (argument truth_def): "vtx" (default) =
-// et_truth_vtx[1] of hijing_truth_sumet_v2.C, the particles that point into the tower acceptance from the production vertex (Tanner 12-13:
+// et_truth_vtx[1] of hijing_truth_sumet_v2.C, the particles that point into the tower acceptance from the production vertex (12-13:
 // "the sum eT of the particles in the towers"); "eta" = et_truth, |eta_p| < 1.1 from the origin (the v1 definition). Otherwise as v1:
 // v1 text: HIJING truth sum E_T -> reco sum E_T map in minimum-bias MDC2 HIJING, in the PPG22 form
 // (J. Park: "In MC, use truth-ET vs reco-ET to make a scale + gaussian smearing to all truth-ET event-by-event to reproduce the reco-ET").
@@ -21,7 +21,7 @@
 // scale(t) = mu / <t>; sigma(t) from a second Gaussian fit of the residual x - mu_fit(t) in the slice (no spread of t inside the slice). Smooth forms fitted to the slices: mu(t) = pol2, sigma^2(t) = pol2 (a + b t + c t^2). Event-by-event smearing:
 //   x_smeared = mu(t) + sigma(t) * gauss(0, 1). The closure (smeared truth vs reco) is written as histograms.
 // Outputs: <outdir>/map_<tag>.root (h2_reco_vs_truth, slice graphs, f_mu, f_sigma2, closure histograms) and map_<tag>.txt (slice table
-// and the fit parameters; the format lead 25 reads).
+// and the fit parameters; the format the response reads).
 //   root -l -b -q 'ue_truth_reco_map_v3.C+("truth.list", "mbtree.list", "unscaled", "0.99,1.29,1.34", "<outdir>", "mb_unscaled", 2000, "vtx", "mb_central_calocluster.list", 15)'
 #include <TChain.h>
 #include <TObjString.h>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applied (clamped) UE terms of lead 24, 2026-12-13. Tanner 12-13 (via the CEO): "Put negative UE terms to 0": every term handed to the
+# Applied (clamped) UE terms, 2026-12-13. Negative UE terms are put to 0: every term handed to the
 #   response is max(0, value), per class and pointwise in sum E_T; the signed tables stay as they are (plots and tables show the signed values).
 # Reads  <dir>/ue_mb_mb_<mode>_{class,ppg22,uesumet_core,uesumet_plain}.txt (ue_mb_terms.C), mode = unscaled, scaled.
 # Writes <dir>/ue_mb_mb_<mode>_<term>_applied.txt: d -> max(0, d), s = sqrt(d), errors unchanged, a zeroed flag per row (class tables: core, plain);

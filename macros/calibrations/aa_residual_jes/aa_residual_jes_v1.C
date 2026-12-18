@@ -1,8 +1,8 @@
-// aa_residual_jes_v1.C (full-analysis, 2026-12-17, ppg14 worker w1): verbatim port of desks/work-sphnxuser03/local_tests/l30_aa_jes_v1.C
+// aa_residual_jes_v1.C (2026-12-17): verbatim port of local_tests/l30_aa_jes_v1.C
 // (only the function name and the include guard renamed). Au+Au EM-fraction dependent residual JES c(class, reco pT, f_EM) of the
-// A2W_AAJES_IS nominal (Tanner 2026-12-17). Usage: root -l -b -q 'aa_residual_jes_v1.C+("<maps>","aa_residual_jes_v1.root","aa_residual_jes_v1.txt")'
+// A2W_AAJES_IS nominal (2026-12-17). Usage: root -l -b -q 'aa_residual_jes_v1.C+("<maps>","aa_residual_jes_v1.root","aa_residual_jes_v1.txt")'
 // Original header follows.
-// l30_aa_jes_v1.C (desk work-sphnxuser03, 2026-12-17; Tanner "Do (a) and (b)"): (a) the Au+Au EM-fraction dependent residual JES and the JER
+// l30_aa_jes_v1.C (2026-12-17: (a) the Au+Au EM-fraction dependent residual JES and the JER
 // of the A2w embedding, from the l28_emf_maps_v1.C maps (hadd of the embedding and MDC2 parts): per class and EM-fraction bin (0-0.2 ... 0.8-1.0;
 // below 0 into the first, above 1 into the last), per truth-pT bin a Gaussian fit to the core of R = calibrated / truth pT (iterated, +-1.5 sigma)
 // gives mu and sigma; mu(pT) is smoothed with a + b / pT + c / pT^2 and inverted numerically: for reco pT x, t solves x = mu(t) t, the

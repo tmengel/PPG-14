@@ -1,4 +1,4 @@
-// makeUnfoldingHists_pp_v1.C (ppg14 lead 26, 2026-12-15; Tanner's order of 12-15 ~02:00: p+p trees through the same unfolding machinery):
+// makeUnfoldingHists_pp_v1.C (2026-12-15: p+p trees through the same unfolding machinery):
 // makeUnfoldingHists_v3.C with the combinatoric subtraction switched off (the two ext_bkg calls replaced by flow_signal = 0); the
 // 1 / eff division is neutralised by a unity efficiency file given as UNFOLD_EFF_FILE (condor/analysis/pp_unfold_v1.sh). Input: the
 // p+p tree of macros/preprocessing/data/pp_data_tree_v1.C (cent = 5, class 0 as stand-in). Everything else as v3.
@@ -638,7 +638,7 @@ void makeUnfoldingHists_pp_v1(
     { const std::string cv = env_a.GetValue(Form("FLOW_A3_TREND_COV_C%d", centrality_bin), ""); if (!cv.empty()) sscanf(cv.c_str(), "%lf:%lf:%lf", &a3_c00, &a3_c01, &a3_c11); }
     // 2026-12-02 (test, this copy directory only): FLOW_A2_TREND_C<class> "q0:q1" fixes v22 = q0 + q1 x (center of the sub-leading bin) in every fitted bin
     { const std::string tr2 = env_a.GetValue(Form("FLOW_A2_TREND_C%d", centrality_bin), ""); if (!tr2.empty() && sscanf(tr2.c_str(), "%lf:%lf", &a2_p0, &a2_p1) == 2) a2_trend_on = true; { const std::string cv2 = env_a.GetValue(Form("FLOW_A2_TREND_COV_C%d", centrality_bin), ""); if (!cv2.empty()) sscanf(cv2.c_str(), "%lf:%lf:%lf", &a2_c00, &a2_c01, &a2_c11); } std::cout << "a2 of the per-bin fit: " << (a2_trend_on ? Form("fixed to %.4f + %.5f x pT2", a2_p0, a2_p1) : "free") << std::endl; }
-    // 2026-12-14 (v3, Tanner: the closure-deck fit method becomes the nominal): FLOW_A2_TREND_MAX_C<class> / FLOW_A3_TREND_MAX_C<class>
+    // 2026-12-14 (v3: the closure-deck fit method becomes the nominal): FLOW_A2_TREND_MAX_C<class> / FLOW_A3_TREND_MAX_C<class>
     // [GeV] hold the trend constant above that p_T,2 (the plateau of estimate (ii), comb_closure_v2_plots_v8.C); the trend value and its
     // error (FLOW_ERR_SHIFT) are both evaluated at min(p_T,2 centre, max). Key absent = no plateau = makeUnfoldingHists_v2.C.
     a2_max = env_a.GetValue(Form("FLOW_A2_TREND_MAX_C%d", centrality_bin), 1e9); a3_max = env_a.GetValue(Form("FLOW_A3_TREND_MAX_C%d", centrality_bin), 1e9);

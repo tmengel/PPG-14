@@ -1,4 +1,4 @@
-// histo_opps_v2.h (ppg14 CEO, 2026-12-17): the candidate's histo_opps.h (install/ana.589/include/dijetana) with the two 30-entry arrays of
+// histo_opps_v2.h (2026-12-17): the candidate's histo_opps.h (install/ana.589/include/dijetana) with the two 30-entry arrays of
 // normalize_histo enlarged to 512, for grids of more than 30 bins (fine-bin projection x3, nbins 45). Same include guard on purpose:
 // included first, it replaces it. (The main repository's version has other signatures and does not compile with priorReweightQA.h.)
 #ifndef HISTO_OPPS_H

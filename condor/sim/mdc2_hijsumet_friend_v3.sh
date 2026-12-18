@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# HIJING-only sum E_T friends of the MDC2 jet10 / jet20 / jet30 trees, one tower set (step 4b of the 12-13 order, ppg14 lead 25).
+# HIJING-only sum E_T friends of the MDC2 jet10 / jet20 / jet30 trees, one tower set (step 4b of the 12-13 order).
 # macros/preprocessing/sim/mdc2_hijsumet_friend_v3.C: truth HIJING E_T (key (MDC2 segment / 2, evtseq), vertex cross-check per event)
-# mapped to reco with lead 24's maps v3 (map_nom = map_mb_unscaled_vtx_v3.txt -> sumeT_hij_dat; map_alt = map_mb_scaled_vtx_v3.txt ->
+# mapped to reco with the maps v3 (map_nom = map_mb_unscaled_vtx_v3.txt -> sumeT_hij_dat; map_alt = map_mb_scaled_vtx_v3.txt ->
 # sumeT_hij_dat_alt). Filling B reads sumeT_hij_dat (unscaled) / sumeT_hij_dat_alt (scaled), condor/sim/cand_match_v9_fillB.job.
 #   mdc2_hijsumet_friend_v3.sh <scaled|unscaled> <job from 0> [files per job, default 300]
 # Input : $N/mdc2_v003[_unscaled]/mdc2_v4_jet{10,20,30}_*.root (sorted, 4500 per set), lines NPER x job + 1 ... of that list;

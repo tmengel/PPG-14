@@ -1,7 +1,7 @@
 #ifndef _W2_XCHK_XJ_V2_C_
 #define _W2_XCHK_XJ_V2_C_
 // v2 (2026-12-17): legend clear of the points (two columns from five entries, frame maximum from the legend position); else as v1.
-// w2_xchk_xj_v2.C (ppg14 worker w2, 2026-12-17): one cross check of the A2W_AAJES_IS nominal for one centrality class: unfolded
+// w2_xchk_xj_v2.C (2026-12-17): one cross check of the A2W_AAJES_IS nominal for one centrality class: unfolded
 // x_J of a reference and of variants, normalised to unit area, upper panel; variant / reference, lower panel; <x_J> over 0.28-1.0.
 // Same projection as xjSystematics_v2.C / xj_means_v1.C: h_flat_unfold_pt1pt2_<BAYES_ITERATIONS-1>, leading bins wlo-whi
 // (8-10 = 30-43.2 GeV), histo_opps::project_xj. An entry whose path ends in "::<hist>" is read as a ready x_J TH1 instead

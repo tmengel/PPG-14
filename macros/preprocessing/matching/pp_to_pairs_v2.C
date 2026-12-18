@@ -1,11 +1,11 @@
-// v2 (ppg14 CEO, 2026-12-17; Tanner: "The p+p results will need to be re-unfolded from Dans tree", "same binning"): v1 with the
+// v2 (2026-12-17: v1 with the
 // resolution term of the A2W_AAJES_IS nominal. jer_file / jer_hist (new last arguments, both non-empty): sigma = content of the
 // histogram (D. Lis, JERSmear_dlis_2026-12-09.root, h_jer_smear_r03_EMfracJES_{nominal,sysup,sysdown}) at the TRUTH pT of the matched
 // truth jet (unmatched: at the calibrated reco pT), first / last bin outside the axis, as in sim_match_calib_v13desk.C. jer_sigma is
 // then ignored. Empty: v1 exactly. No residual Au+Au JES and no UE term (p+p).
 //   root -l -b -q 'pp_to_pairs_v2.C+("in.root","out.root",0.0,20,-1,7.0,17.38,"JERSmear_dlis_2026-12-09.root","h_jer_smear_r03_EMfracJES_nominal")'
-// p+p cross check (ppg14 lead 26, 2026-12-15; Tanner: "Reprocess the pp trees Dan pointed to with the same unfold machinery- just
-// not cent or sum et reweighing or Ue jer"): one p+p simulation tree of D. Lis (read only, tree "ttree", R = 0.3 branches *_3)
+// p+p cross check (2026-12-15; the p+p trees through the same unfolding machinery, without centrality or sum-E_T
+// reweighting and without the UE JER term): one p+p simulation tree of D. Lis (read only, tree "ttree", R = 0.3 branches *_3)
 // -> a pair tree "T" in the format createResponse_exclusive_v3_AA.cxx reads, so that the response and unfolding macros of the
 // Au+Au chain run unchanged.
 // What is done as in the nominal Au+Au matching (sim_match_calib_v3.C -> dijet_pair_matching_v3.C):
@@ -19,7 +19,7 @@
 //   centrality and sum-E_T weights of the response macro are constants; psi2 = dpsi2 = 0.
 // Event selection: mbd_hit == 1, MBD vertex defined, |z| < 60 cm. The trigger bit of the simulation (D. Lis: bit 22) is NOT asked.
 // truth_lead_pt = the hardest R = 0.4 truth jet (truth_jet_pt_4), the variable D. Lis stitches his samples on.
-// jer_sigma: 0.060 default order of the CEO (flat JER 6 % on the simulation); 0 = no smearing. Never an in-situ factor here.
+// jer_sigma: 0.060 default (flat JER 6 % on the simulation); 0 = no smearing. Never an in-situ factor here.
 // His trees are ana.583 / calo001 / MDC2 run 28, not the tags of this analysis.
 //   root -l -b -q 'pp_to_pairs_v2.C+("in.root","out.root",0.060,20,-1)'
 #ifndef _PP_TO_PAIRS_V2_C_

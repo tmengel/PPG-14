@@ -1,8 +1,8 @@
-// l21_response_targets_v2.C (ppg14 CEO, 2026-12-17; Tanner 12-17: "Remake the reweight targets with that trend"). v1 with the flow trend
+// l21_response_targets_v2.C (2026-12-17. v1 with the flow trend
 // of the fallback template (FLOW_A2/A3_TREND_C<c> and _MAX_C<c>) read from a trend file (trendcov_<tag>.txt of comb_closure_plots.C or a
 // binning config, TEnv format) instead of the constants of the stored trend2 hard-coded in v1. Everything else is v1 (below).
-// l21_response_targets_v1.C (desk work-sphnxuser03, 2026-12-16; Tanner: "get me the UE terms and in response event weighting files for both
-// cases"): the DATA targets of the response event weights, for the population that enters the measurement (signal-like dijets), per class.
+// l21_response_targets_v1.C (2026-12-16):
+// the DATA targets of the response event weights, for the population that enters the measurement (signal-like dijets), per class.
 //   pairs: exclusive leading pair of the data selection (jets pT >= 8 GeV, E >= 0, unsubtracted E >= 0, eta acceptance; event dropped with a
 //          jet >= 74.5 GeV), reco leading 25.01-74.5 GeV, sub-leading >= 8.40 GeV (the reco region of the response).
 //   signal-like weight: +1 in the window dphi > 7pi/8, -r in the sideband 0.8-2.5 rad, r = template ratio window / sideband with v2, v3 FITTED

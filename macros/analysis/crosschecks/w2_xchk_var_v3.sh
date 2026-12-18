@@ -3,7 +3,7 @@
 # distributions with a ratio to the nominal (w2_xchk_xj_v2.C), per class: nominal (prior updated once, PRIMER2 chain) against the
 # result without the prior update (PRIMER2_nominal: 2 iterations from the simulation truth). Note figures
 # fig/aajes_is_20261217/priorupdate_v3/var_priorupdate_cent<c>.pdf.
-# Ported from the ppg14 working area (2026-12-17); only the paths changed: the run base is an argument instead of the desk run.
+# Ported from the development repository (2026-12-17); only the paths changed: the run base is an argument instead of the development run.
 #   macros/analysis/crosschecks/w2_xchk_var_v3.sh <run base> <outdir>
 #     <run base>  name below output/unfolding, or an absolute path (e.g. the stored run ${FINAL_STORE}/runs/<name>); read only
 #     <outdir>    PDFs and var_means.txt (XCHK lines)

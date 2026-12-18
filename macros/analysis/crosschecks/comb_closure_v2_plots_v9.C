@@ -1,9 +1,9 @@
-// comb_closure_v2_plots_v9.C (worker 3 of the ppg14 CEO, 2026-12-17; note figure flow_trend_data127 remade on A2W_AAJES_IS).
+// comb_closure_v2_plots_v9.C (2026-12-17; note figure flow_trend_data127 remade on A2W_AAJES_IS).
 // v8 unchanged except one extra output: <outdir>/points_<tag>.txt with the fitted v22 / v33 points drawn on the flow page
 // (grp = merged p_T,2 groups g2all / g3all, nom = single-bin nominal points g2nom / g3nom; columns: kind class harmonic pT2 v err),
 // read by macros/analysis/figures/note_flow_trend_aajes_v1.C.
-// comb_closure_v2_plots_v8.C (2026-12-14 night; Tanner: "compare the method currently in the nominal analysis to the method in the closure
-// slides. Remake all the plots to have the nominal method fits for comparison"). v7 plus a third estimate on every plot:
+// comb_closure_v2_plots_v8.C (2026-12-14): the nominal method next to the closure-deck method.
+// v7 plus a third estimate on every plot:
 //   (iii) the nominal as run by makeUnfoldingHists_v2.C: per (p_T,1, p_T,2) bin v22 / v33 from the LINEAR trend in p_T,2 (no plateau),
 //         clamped to [0, 0.5], level from the bin's exclusive sideband [0.8, 2.5], flat when the inclusive bin has fewer counts than fit bins.
 //         Trend of (iii): data = FLOW_A2_TREND_C<c> / FLOW_A3_TREND_C<c> of CC_NOMCFG (default: the config argument);
@@ -18,7 +18,7 @@
 //         window integral equals h_bkg_con (bins where h_nwin differs from the window count by > 0.5 keep the trend, as ext_bkg). $(COMB_DIR)
 //         from the environment. Sim has no constrained fit: (iii) of the simulation is the trend part only.
 //   (ii) stays the closure-deck method (trend refit from merged p_T,2 points, held constant above the last point).
-// comb_closure_v2_plots_v7.C (comb worker, 2026-12-14; Tanner's four points of 12-14 on the v3 deck). v6 with options, all off by default
+// comb_closure_v2_plots_v7.C (2026-12-14). v6 with options, all off by default
 // (default output identical to v6):
 //   CC_FLO / CC_FHI   fit range of the inclusive harmonic fit (fit-range scan);
 //   CC_FULL=1         fit the whole 0-pi range: flow + Gaussian away-side peak at pi (free amplitude and width 0.15-1.2 rad); CC_FLO sets the start (default 0);
@@ -30,21 +30,20 @@
 //                     exclusive combinatorics get the same extra modulation; the whole inclusive histogram is reweighted (its away-side
 //                     dijet peak lies outside the default fit range).
 //   data mode: the remaining file lists the signal-window counts of the exclusive pairs and of both estimates (summed p_T,1, p_T,2).
-// comb_closure_v2_plots_v6.C (comb worker, 2026-12-14; Tanner 12-14: "Use the truth-unmatched def that shows what we are trying to remove
-//   with the comb sub. i.e. comb jets that are not correlated to the true dijet pair.").
+// comb_closure_v2_plots_v6.C (2026-12-14; truth-unmatched = the combinatoric pairs the subtraction removes).
 // Changes against v5:
 //   - truth-unmatched = all - MM (at least one reco leg matched to no truth jet: the combinatoric pairs the subtraction removes);
 //   - truth-matched stays M12 (legs = truth leading and sub-leading jets);
 //   - third class "other truth jet" = MM - M12 (both legs real jets, at least one not t0/t1; correlated with the hard scattering, not
 //     combinatoric), drawn on the truth-split pages so that all = M12 + other + unmatched.
-// comb_closure_v2_plots_v5.C (comb worker, 2026-12-14; Tanner 12-14: "truth-matched" = matched to the actual leading and sub-leading truth jets).
+// comb_closure_v2_plots_v5.C (2026-12-14 = matched to the actual leading and sub-leading truth jets).
 // Changes against v4:
 //   - truth-matched = M12 (both reco legs matched to the two highest-pT truth jets, h_ex_M12 of the fill; v4: MM = legs matched to any truth jet);
 //     truth-unmatched = all - M12 (includes MM pairs matched to a third truth jet), error^2 = err_all^2 - err_M12^2 (disjoint subsets);
 //   - low-count threshold exactly as makeUnfoldingHists_v2.C: counts in bins FindBin(low)..FindBin(high) < FindBin(high) - FindBin(low)
 //     (v4 required one bin more);
-//   - only the _s0 histograms of the fill are read (no injected flow; Tanner 12-14: no jet flow injected).
-// comb_closure_v2_plots_v4.C (comb worker, 2026-12-14; Tanner's list of 12-14 late evening on slides/comb_closure_v2_20261214).
+//   - only the _s0 histograms of the fill are read (no injected flow).
+// comb_closure_v2_plots_v4.C (2026-12-14).
 // Changes against v3 (header of v3 below still describes the pages):
 //   - low-count check of the analysis (makeUnfoldingHists_v2.C): an inclusive histogram with fewer (effective) counts in the fit range than
 //     bins there gets a flat fit (v22 = v33 = 0), in the group fits and per original bin in estimate (ii); flat fits are not trend points;
@@ -53,14 +52,14 @@
 //   - data: the trend is fit to the data points the same way as in simulation and held constant above the last point (v3 drew the config
 //     trend, which has no plateau and runs to unphysical v22 / v33); flow y range from the points;
 //   - axis title on the remaining-combinatoric plot; legend names "sim" / "data".
-// v3: (comb worker, 2026-12-14; Tanner's plotting list of 12-14 evening on slides/comb_closure_v2_20261214).
+// v3: (2026-12-14).
 // Purpose: the plots of the comb-subtraction closure deck, now SUMMED OVER p_T,1 >= 25 GeV (leading bins ilo..ihi) instead of per leading bin:
 //   an overview summed over p_T,1 and p_T,2 >= 8.4 GeV, then binned in p_T,2 where the statistics permit (adjacent p_T,2 bins merged until the
 //   exclusive all pairs in the sideband [0.8, 2.5] have N_eff >= CC_NEFF, default 100, or the whole histogram 2 CC_NEFF; a remainder below that joins the previous group).
 //   Per class and per p_T,2 group: exclusive delta-phi with the truth split (simulation), the inclusive |delta eta| > 0.8 delta-phi with its
 //   harmonic fit and chi2/ndf, the exclusive delta-phi with the two background estimates (zoom and full range), truth-unmatched / estimate
 //   (simulation) or exclusive - estimate (data), the remaining combinatoric (U - est) / U in the signal window per group, and v22 / v33 of the
-//   inclusive fits against p_T,2 with the linear trend. Linear y axes everywhere (Tanner 12-14).
+//   inclusive fits against p_T,2 with the linear trend. Linear y axes everywhere (12-14).
 // Changes against v2: summed-p_T,1 pages replace the per-leading-bin pages; merged low-statistics p_T,2 bins; chi2/ndf on every fit; no log y;
 //   flow and trend-compare x axes end a few GeV above the last trend point (the trend is held constant above it, v2 drew it out to 75 GeV).
 // Estimates (unchanged method, both normalised to the mean of the exclusive histogram over the sideband [0.8, 2.5], FLOW_NORM_MODE 1):
@@ -582,7 +581,7 @@ int comb_closure_v2_plots_v9( const std::string & mode = "sim",
         return e2 > 0 ? s * s / e2 : 0.;
     };
     // enough: sideband N_eff >= neffmin; for data also when the whole histogram has N_eff >= 2 neffmin (peripheral data: the sideband is nearly
-    // empty, the shape is not). Sim needs the sideband criterion: its peripheral back-to-back peak otherwise keeps sparse bins apart (Tanner 12-14: merge)
+    // empty, the shape is not). Sim needs the sideband criterion: its peripheral back-to-back peak otherwise keeps sparse bins apart (12-14: merge)
     auto enough_stat = [ & ]( TH1D * h ) { return side_neff( h ) >= neffmin || ( !sim && h -> GetEffectiveEntries() >= 2 * neffmin ); };
     std::vector< std::vector< std::pair< int, int > > > groups( ncl );
     std::ofstream gtxt( outdir + "/groups_" + tag + ".txt" );

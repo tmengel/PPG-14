@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and install the local packages of the chain into full-analysis/install/<release> (default ana.589):
+# Build and install the local packages of the chain into install/<release> (default ana.589):
 #   ./build.sh            all packages, in dependency order
 #   ./build.sh myana      one or several packages
 # Packages (all autotools, -Wall -Werror -Wextra -Wshadow):

@@ -1,7 +1,7 @@
 #ifndef _NOTE_VAR_XJ_V2_C_
 #define _NOTE_VAR_XJ_V2_C_
-// note_var_xj_v2.C (note worker, 2026-12-15; Tanner via the CEO: "make any remaining needed plots that involve no condor jobs").
-// v2 (12-15, CEO): legend moved below the label stack in two columns, y maximum raised from the largest drawn curve.
+// note_var_xj_v2.C (2026-12-15.
+// v2 (12-15): legend moved below the label stack in two columns, y maximum raised from the largest drawn curve.
 // Per-variation unfolded x_J against the nominal for one systematic source, one PDF per centrality class, for the analysis note.
 // The projection is the one of macros/analysis/crosschecks/window_sys_v2.C (same reader, same window, same normalisation), so the
 // curves are the inputs of the systematic table of the 2/2/2/2 result.

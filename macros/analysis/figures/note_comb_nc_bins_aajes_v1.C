@@ -1,4 +1,4 @@
-// note_comb_nc_bins_aajes_v1.C (note worker, 2026-12-17; Tanner: "make the plot and check").
+// note_comb_nc_bins_aajes_v1.C (2026-12-17.
 // Per-bin change of the unfolded x_J under the combinatoric non-closure cross check (COMBPT2Up / COMBPT2Dn: subtracted data
 // scaled by 1 +- delta) relative to the nominal, per centrality class. Same projection as crosschecks/w2_xchk_xj_v2.C:
 // h_flat_unfold_pt1pt2_<BAYES_ITERATIONS-1>, measurement window "range" (1 = 30-43.2 GeV), histo_opps::project_xj, unit area

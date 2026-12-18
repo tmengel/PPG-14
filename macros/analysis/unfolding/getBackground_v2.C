@@ -1,4 +1,4 @@
-// getBackground_v2.C (ppg14 CEO, 2026-12-17): copy of getBackground.C with one change. njet_good counts a jet before the
+// getBackground_v2.C (2026-12-17): copy of getBackground.C with one change. njet_good counts a jet before the
 // pT > top-edge (107.187 GeV) skip, so an event whose only good jet is above the edge passed "njet_good >= 1" with an empty
 // myrecojets and dereferenced begin() / begin()+1 of an empty vector (segfault in NEWDATA 50-90 %, entry 7394978). The two
 // pair blocks now also require a non-empty vector; every event with at least one in-range jet is processed as before. Function renamed getBackground_v2 (ROOT calls the function named after the file).

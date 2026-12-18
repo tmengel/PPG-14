@@ -1,4 +1,4 @@
-// note_flow_trend_aajes_v1.C (worker 3 of the ppg14 CEO, 2026-12-17). Note figure fig:flow_trend on the nominal A2W_AAJES_IS.
+// note_flow_trend_aajes_v1.C (2026-12-17). Note figure fig:flow_trend on the nominal A2W_AAJES_IS.
 // v22 (top row) and v33 (bottom row) against p_T,2 for the four centrality classes:
 //   filled points = merged p_T,2 groups, open points = single p_T,2 bins (both from comb_closure_v2_plots_v9.C "data" mode on the
 //   preload files of the stored run, file points_<tag>.txt);

@@ -1,8 +1,8 @@
 #ifndef _RC_CONES_C_
 #define _RC_CONES_C_
-// rc_cones.C (2026-12-12, lead 24): per-event random-cone tree for the sum-E_T-dependent UE term (Tanner 12-12: "Create a sum ET
-// dependent UE smearing term"). Against the earlier versions:
-//   1. Simulation is NOT cut on its own centrality (CEO 12-12: the simulation is reweighted by sum E_T, so no sim centrality cut anywhere).
+// rc_cones.C (2026-12-12): per-event random-cone tree for the sum-E_T-dependent UE term (12-12).
+// Against the earlier versions:
+//   1. Simulation is NOT cut on its own centrality (12-12: the simulation is reweighted by sum E_T, so no sim centrality cut anywhere).
 //      Data keep cent in [0, 90) (the data minimum-bias definition). The tree still stores cent for comparisons.
 //   2. Per-layer cone residuals res_cemc / res_ihcal / res_ohcal (same cones as res) for the per-layer cross check.
 //   3. truth_et: scalar sum of truth-jet pT (> 3 GeV, |eta| < 1.1) of the event, so that the HIJING-only sum E_T of an embedded event can

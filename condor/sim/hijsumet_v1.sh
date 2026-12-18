@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HIJING-only reco sum E_T of the embedded events (Tanner's order of 12-13, step 4a), one part of one block of embedded DSTs:
+# HIJING-only reco sum E_T of the embedded events (12-13, step 4a), one part of one block of embedded DSTs:
 #   per DST macros/fun4all/sim/Fun4All_HijSumET_v1.C (tree "hij": segment, event_id, zvrtx, sumeT_hij[3] unscaled, sumeT_emb[3])
 #   -> hadd of the part. The per-block friend trees in the entry order of embed_v002 come from hijsumet_merge_v1.C.
 #   hijsumet_v1.sh <list of lines "sample block part nparts"> <line number from 0> <output directory> [DSTs, default 0 = all]

@@ -1,4 +1,4 @@
-// makeModelTruth_v2desk.C (desk work-sphnxuser03, 2026-12-17): makeModelTruth_AA.C with a selectable BASE. base = "sim" is the original
+// makeModelTruth_v2desk.C (2026-12-17): makeModelTruth_AA.C with a selectable BASE. base = "sim" is the original
 // (the simulation truth PRIMER2 reweighted to the model x_J: the model's x_J on the PYTHIA leading-jet spectrum); base = "data" reweights
 // the nominal prior target instead, the data's primer result (unfolding_hists_AA_cent_<c>_r03_PRIMER2_nominal.root, h_flat_unfold_pt1pt2_<k>,
 // k = PRIOR_TARGET_ITERATIONS - 1): the model's x_J on the DATA's leading-jet spectrum. Reason (12-17): with base sim, a JEWEL prior less

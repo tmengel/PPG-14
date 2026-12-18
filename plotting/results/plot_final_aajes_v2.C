@@ -1,16 +1,15 @@
 #ifndef _PLOT_FINAL_AAJES_V2_C_
 #define _PLOT_FINAL_AAJES_V2_C_
-// plot_final_aajes_v2.C (full-analysis, 2026-12-17, ppg14 worker 5): final figures of the A2W_AAJES_IS nominal with the FINAL systematic
-// recipe of Tanner 12-17 ("Make a result with the "with or without term" as the prior uncertainty (no JEWEL or mirror)"; "Great write
-// that down and we will do that"): total = JES (+) JER (+) comb (+) prior update (PRIMER2_nominal vs nominal).
+// plot_final_aajes_v2.C (2026-12-17): final figures of the A2W_AAJES_IS nominal with the FINAL systematic
+// recipe (prior uncertainty = the result with vs without the prior update; no JEWEL prior, no mirrored response):
+// total = JES (+) JER (+) comb (+) prior update (PRIMER2_nominal vs nominal).
 // plot_final_aajes_v1.C reading the output of macros/analysis/unfolding/unfold_sys_v3.C; the relative-uncertainty sources are total,
-// stat., prior update, JES, JER, comb (desk03 final_plots_v4.C); added: the comparison with the preliminary alone (desk03
-// compare_prelim_v1.C; Tanner 12-17 "Please make the comparision plots between your results nad the prelim - not the "published" or
-// "12-15 nominal""). The five-result comparison of v1 is kept.
+// stat., prior update, JES, JER, comb (final_plots_v4.C); added: the comparison with the preliminary alone (compare_prelim_v1.C).
+// The five-result comparison of v1 is kept.
 // Inputs : sysfile   <run base>/sys/unfold_sys_v3.root: h_xj_cent<c> (unit area over x_J 0.28-1), g_stat_cent<c>, g_sys_cent<c>,
 //                    h_rel_{jes,jer,comb,prior_update,tot}_cent<c> in %
 //          f1215     xjSystematics.C file of the 12-15 nominal (A1_scaled; output/unfolding/comb_trend2_cnn_it2222_20261215/sys/A1_scaled_perbin_w30.root)
-//          fa2w      xjSystematics_v2.C file of A2W_JER_SUMW (candidates/a2w_jer_sumw_v1/production/unfolding/sys/NEWTREND_v2_projnone_perbin_w30.root)
+//          fa2w      xjSystematics_v2.C file of A2W_JER_SUMW (sys/NEWTREND_v2_projnone_perbin_w30.root of that run)
 //          resultsdir results/ of the repository: {september,preliminary}/final_hists/final_hists_AA_cent_<c>_r03.root,
 //                    h_final_xj_unfold_range_1_iter_1 and g_final_xj_systematics_range_1_iter_1 (30-43.2 GeV), renormalised to unit
 //                    area over 0.28-1 (they are normalised over 0.065-1; 99.6-100 % of the area is above 0.28); sys = mean of the two sides
@@ -250,7 +249,7 @@ int plot_final_aajes_v2( const std::string & sysfile, const std::string & f1215,
         }
         cv -> SaveAs( Form( "%s/xj_compare_all.pdf", outdir.c_str() ) );
     }
-    // 5. this result vs the preliminary alone (desk03 compare_prelim_v1.C)
+    // 5. this result vs the preliminary alone (compare_prelim_v1.C)
     {
         std::vector< Res > P( 4 ); bool okp = true;
         for( int c = 0; c < 4; ++c ) okp = okp && load_old( "preliminary", c, P[ c ] );
@@ -269,7 +268,7 @@ int plot_final_aajes_v2( const std::string & sysfile, const std::string & f1215,
             }
         }
         fclose( pt );
-        // sys boxes drawn as filled TBoxes (hollow TGraph "5" boxes rendered black in some bins of the PDF, desk03)
+        // sys boxes drawn as filled TBoxes (hollow TGraph "5" boxes rendered black in some bins of the PDF)
         auto fbox = [ ]( double x1, double y1, double x2, double y2, int col ) { TBox b( x1, y1, x2, y2 ); b.SetFillColor( col ); b.SetFillStyle( 1001 ); b.SetLineWidth( 0 ); b.DrawClone(); };
         auto draw_vp = [ & ]( int c, TVirtualPad * top, TVirtualPad * bot, double ts )
         {

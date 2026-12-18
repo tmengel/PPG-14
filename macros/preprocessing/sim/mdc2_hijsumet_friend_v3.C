@@ -1,19 +1,19 @@
-// mdc2_hijsumet_friend_v3.C (ppg14 lead 25, 2026-12-13): HIJING-only sum ET friends for the MDC2 jet10 / jet20 / jet30 trees (step 4b of
+// mdc2_hijsumet_friend_v3.C (2026-12-13): HIJING-only sum ET friends for the MDC2 jet10 / jet20 / jet30 trees (step 4b of
 //   the 12-13 order). v3 of mdc2_hijsumet_friend_v2.C, which had a WRONG KEY (never used for a production): v2 joined on evtseq alone,
-//   assuming evtseq unique over run 31. It is not (lead 24, 12-13): in the run-31 MB HIJING production evtseq = 200 x (segment mod 50) + i + 1,
+//   assuming evtseq unique over run 31. It is not (12-13): in the run-31 MB HIJING production evtseq = 200 x (segment mod 50) + i + 1,
 //   so it restarts every 50 segments. v3 joins on (HIJING segment, evtseq) with HIJING segment = MDC2 segment / 2 (checked on
 //   mdc2_v4_jet10_00000.root: all 1989 events match the truth vertex exactly with this key, MDC2 segment 2k -> HIJING segment k) and
 //   cross-checks every event: |truth_zvtx of T - vtx_z of the truth| < 1 mm, else the file fails. The MDC2 jet samples use HIJING segments
 //   0-14999 (MDC2 segment up to 29998), not 10,000 distinct events: the 186 segments of these not embedded in embed_v002 are
 //   lists/sim/hijsumet_v1/g4hits_mdc2_extra_segments.list (truth in mdc2_jet_hijtruth_v2/).
-//   Truth: hijing_truth_sumet_v2.C; et_truth = et_truth_vtx[1] (Tanner 12-13, "the sum eT of the particles in the towers"), the |eta_p| < 1.1
-//   value kept as et_truth_v1. Map (lead 24, map_mb_<mode>_vtx_v3.txt, PPG22 form "# MU p0 p1 p2" / "# SIGMA2 q0 q1 q2"):
-//   reco = mu(t) + sqrt(sigma2(t)) * gauss(0, 1), t clamped at 1800 GeV (lead 24). The Gaussian is seeded by (HIJING segment, evtseq),
+//   Truth: hijing_truth_sumet_v2.C; et_truth = et_truth_vtx[1] (12-13, "the sum eT of the particles in the towers"), the |eta_p| < 1.1
+//   value kept as et_truth_v1. Map (map_mb_<mode>_vtx_v3.txt, PPG22 form "# MU p0 p1 p2" / "# SIGMA2 q0 q1 q2"):
+//   reco = mu(t) + sqrt(sigma2(t)) * gauss(0, 1), t clamped at 1800 GeV. The Gaussian is seeded by (HIJING segment, evtseq),
 //   so the same HIJING event gets the same value in every sample and a rerun is identical; the unsmeared mu(t) is written as *_mean.
-//   Lead 24 (12-13): both maps give the data-footing E'_T (0.99 / 1.29 / 1.34 x the layer sums), the variable of his weight w(sum ET).
+//   12-13: both maps give the data-footing E'_T (0.99 / 1.29 / 1.34 x the layer sums), the variable of the weight w(sum ET).
 //   map_nom = map_mb_unscaled_vtx_v3.txt (E'_T, with ue_mb_mb_unscaled_weight.txt) -> sumeT_hij_dat, used by B_unscaled; map_alt =
 //   map_mb_scaled_vtx_v3.txt (reco sum E_T of the scaled towers, with ue_mb_mb_scaled_weight.txt) -> sumeT_hij_dat_alt, used by B_scaled.
-//   The two mean maps agree to 0.01 % (lead 24); the smearings are independent (different seeds). Pair each with the weight of its own set.
+//   The two mean maps agree to 0.01 %; the smearings are independent (different seeds). Pair each with the weight of its own set.
 //   Inputs : list of MDC2 tree files (mdc2_v4_jetNN_SSSSS.root, tree T), list of truth files (tree H), the two maps, output directory.
 //   Output : <outdir>/hijsumet_<input name without "mdc2_v4_">, tree "hij" in T's entry order: segment, event_id, et_truth, et_truth_v1,
 //            et_truth_vtx[3], et_truth_lay[3], vtx_z_truth, b, npart, sumeT_hij_dat, sumeT_hij_dat_alt, sumeT_hij_dat_mean, sumeT_hij_dat_alt_mean
@@ -45,7 +45,7 @@ int mdc2_hijsumet_friend_v3( const std::string & mdc2list  = "mdc2.list",
                              const std::string & map_alt   = "map_alt.txt",
                              const std::string & outdir    = "." )
 {
-    constexpr double k_tmax = 1800.0;   // lead 24: the v3 fit holds up to t = 1800 GeV; t is clamped there
+    constexpr double k_tmax = 1800.0;   // the v3 fit holds up to t = 1800 GeV; t is clamped there
     struct Map { double mu[3] { 0, 0, 0 }; double s2[3] { 0, 0, 0 }; };
     auto read_map = []( const std::string & fn, Map & m ) -> bool
     {

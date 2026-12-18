@@ -1,17 +1,17 @@
 #ifndef _PRIOR_SCHEME_SCAN_V6_C_
 #define _PRIOR_SCHEME_SCAN_V6_C_
 
-// prior_scheme_scan_v6.C (lead 25, 2026-12-14): prior_scheme_scan_v5.C for the iteration scan (CEO order 12-14, Tanner: "run the
-//          iteration scans for the variant with A1 scaled and A2w unscaled"). Changes: (1) toys only at primer N_p = nprim_ref (the
+// prior_scheme_scan_v6.C (2026-12-14): prior_scheme_scan_v5.C for the iteration scan
+//          (A1 scaled and A2w unscaled). Changes: (1) toys only at primer N_p = nprim_ref (the
 //          frozen primer count of the class), so data toys (prior re-derived) and response toys cost one chain each; the sigma grids
 //          are filled only in that row; (2) per x_J bin response-toy error h_xjsim_np<np>_nf<nf> next to the data-toy error stored as
 //          the error of h_xj_np<np>_nf<nf>; (3) truth diagonal ratio unfolded (36-43.2, 36-43.2) / (30-36, 30-36) = flat (wlo+1, wlo+1) /
 //          (wlo, wlo) vs (N_p, N_f): h_diag grid, DIAG line, and the MC truth value (PRIMER2 truth) and the prior value (truth x weights)
 //          h_diag_mc / h_diag_prior; (4) do_gen = 0 skips the generator cross test of v5. Nothing else changed.
-// prior_scheme_scan_v5.C (lead 25, 2026-12-14): prior_scheme_scan_v4.C with the third prior scheme "pt2pt1" (prior_qa::build_pt2pt1,
-//          priorPt2GivenPt1.h: PYTHIA pT1 kept, pT2 | pT1 reweighted; CEO order 12-14) and a cross test instead of the v4 stress section
-//          (CEO: "each scheme unfolds the other scheme's pseudo-data; both unfold a third truth; bias per x_J bin and on <x_J> vs
-//          iteration; refold per reco row"). scheme = xj | perbin | pt2pt1 (the scheme of the grid, toys and stored-result check).
+// prior_scheme_scan_v5.C (2026-12-14): prior_scheme_scan_v4.C with the third prior scheme "pt2pt1" (prior_qa::build_pt2pt1,
+//          priorPt2GivenPt1.h: PYTHIA pT1 kept, pT2 | pT1 reweighted) and a cross test instead of the v4 stress section
+//          (each scheme unfolds the other scheme's pseudo-data; both unfold a third truth; bias per x_J bin and on <x_J> vs
+//          iteration; refold per reco row). scheme = xj | perbin | pt2pt1 (the scheme of the grid, toys and stored-result check).
 //          New section, all at primer N_p = nprim_ref, final iterations 1..nmax, for ALL three schemes:
 //            data:  DMEAN / DCHI2 lines, h_dmean_<s>, h_dchi2_<s>, h_dxj_<s>_it<k>; refold chi2 per reco leading row (half plane,
 //                   data errors) ROWCHI2 lines and h_rowchi2_<s>; refolded reco h_refold_flat_<s>_it<k> and h_data_flat
@@ -21,9 +21,9 @@
 //                   CBIAS lines and h_cbias_<gen>_<s> (bias of <x_J> vs iteration; also noupd = primer pass alone), x_J shapes
 //                   h_cxj_<gen>_<s>_it<k>, truth h_ctrue_<gen>, CBINBIAS = unfolded / true per x_J bin at nfin_ref.
 //          ntoys = 0 skips the toys (sigma grids then 0). The v4 decomposition cases are not repeated (v4 outputs hold them).
-// prior_scheme_scan_v4.C (lead 25, 2026-12-14): prior_scheme_scan_v3.C with the stress tests decomposed (CEO 12-14: "true vs unfolded
+// prior_scheme_scan_v4.C (2026-12-14): prior_scheme_scan_v3.C with the stress tests decomposed (true vs unfolded
 //          x_J bin by bin; <x_J> bias vs iteration 1-10; the same with the prior update switched off, and with the true x_J shape as
-//          prior. This must close; if not, the bias is in the fold"). Per generator, Bayes iterations 1..nmax of:
+//          prior; this must close, otherwise the bias is in the fold). Per generator, Bayes iterations 1..nmax of:
 //            oneupd     the analysis chain: primer N_p = nprim_ref, ONE update, final N_f = 1..nmax (= a row of h_stress_bias)
 //            noupd      prior update off: the primer pass alone (MC truth prior, MC fake template)
 //            truexj     prior = the scheme-independent x_J-shape weights built from the TRUE truth (prior_qa::build_xj, as the analysis)
@@ -36,14 +36,14 @@
 //          Weights are per truth bin, so efficiency (misses) and migrations do not change; only the truth prior and the fake template do.
 //          New outputs: h_sbias_<gen>_<case> (bias of <x_J> vs iteration), h_sxj_<gen>_<case>_it<k> (x_J shapes, all k),
 //          h_stress_true_<gen>; table lines "SBIAS <gen> <case> b1 .. b_nmax". Nothing else changed.
-// prior_scheme_scan_v3.C (lead 25, 2026-12-14): prior_scheme_scan_v2.C that also writes the stress-test x_J shapes at the nominal
+// prior_scheme_scan_v3.C (2026-12-14): prior_scheme_scan_v2.C that also writes the stress-test x_J shapes at the nominal
 //          point (h_stress_true_<gen>, h_stress_unf_<gen>, unit-normalized densities of the truth leading window) so the stress tests can
 //          be shown as distributions (open points deck, slides/open_points_lead25_20261214). Nothing else changed.
-// prior_scheme_scan_v2.C (lead 25, 2026-12-14): prior_scheme_scan_v1.C with the truth leading window as arguments (win_lo, win_hi =
-//          pT bin indices of the config grid; -1 = measurement range 1 as v1), for the R23 windows (CEO order 12-14: 43.2-62.1 GeV in
+// prior_scheme_scan_v2.C (2026-12-14): prior_scheme_scan_v1.C with the truth leading window as arguments (win_lo, win_hi =
+//          pT bin indices of the config grid; -1 = measurement range 1 as v1), for the R23 windows (43.2-62.1 GeV in
 //          0-10 / 10-30 %, 36-62.1 in 30-50 %, 30-62.1 in 50-90 %, common 43.2-62.1). <x_J>, toy errors and stress biases are those of the
 //          window; the "meas" refold chi2 is over reco leading bins of the same window (v1: reco leading >= 30 GeV). Nothing else changed.
-// prior_scheme_scan_v1.C (lead 25, 2026-12-12)
+// prior_scheme_scan_v1.C (2026-12-12)
 //
 // Purpose: the one-update chain of the analysis (primer pass with the unweighted prior, ONE prior reweighting step, final unfold)
 //          on the full grid of Bayes iterations, for one prior scheme:

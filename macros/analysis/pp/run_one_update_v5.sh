@@ -1,16 +1,16 @@
 #!/bin/bash
-# run_one_update_v5.sh (2026-12-14; Tanner 12-14: the closure-deck comb fit method is the nominal): run_one_update_v4.sh (lead 24, STATPRIOR_SKIP)
+# run_one_update_v5.sh (2026-12-14; 12-14: the closure-deck comb fit method is the nominal): run_one_update_v4.sh (STATPRIOR_SKIP)
 # with the data-stage macro taken from DATASTAGE_MACRO (file name in macros/analysis/unfolding, default makeUnfoldingHists.C = v4 exactly),
 # for makeUnfoldingHists_v3.C (FLOW_A2/A3_TREND_MAX_C<c> plateau keys; comb_trend_unfold_v11.sh). Below: the header of v4.
-# run_one_update_v4.sh (lead 24, 2026-12-14): run_one_update_v3.sh with STATPRIOR_SKIP=1, which skips the prior-re-deriving toys
+# run_one_update_v4.sh (2026-12-14): run_one_update_v3.sh with STATPRIOR_SKIP=1, which skips the prior-re-deriving toys
 # (unfoldDataStatPrior_AA.C). Needed by the remedy / truth-floor study runs (comb_trend_unfold_v8.sh with FAKEOUT or FLOOR): that macro
 # rebuilds the chain without the out-of-binning fake weights and the floor reassignment, so its reproduction check fails by design.
 # Unset = v3 exactly. Below: the header of v3.
-# run_one_update_v3.sh (lead 25, 2026-12-13): run_one_update_v2.sh with the response macro taken from RESPONSE_MACRO (file name in
+# run_one_update_v3.sh (2026-12-13): run_one_update_v2.sh with the response macro taken from RESPONSE_MACRO (file name in
 # macros/analysis/unfolding, default createResponse_exclusive_v3_AA.cxx = v2 of this script exactly), for createResponse_exclusive_v4_AA.cxx
 # (FAKE_TRUTH_MODE, PRIOR_PERBIN_NORM). With a response macro other than v3 the prior variation (run_variation.sh, v2 response) is skipped,
 # so nothing in the run directory mixes two response macros. Below: the header of v2.
-# run_one_update_v2.sh (lead 25, 2026-12-12): run_one_update.sh with the response macro createResponse_exclusive_v3_AA.cxx, whose
+# run_one_update_v2.sh (2026-12-12): run_one_update.sh with the response macro createResponse_exclusive_v3_AA.cxx, whose
 # RESP_EVENT_WEIGHT switch selects the event weighting (unset / sumet = v2 exactly; cent = centrality cut on the simulation and
 # z-vertex x centrality weight instead of z-vertex x sum-ET). With RESP_EVENT_WEIGHT=cent the prior variation (run_variation.sh,
 # which calls createResponse_exclusive_v2_AA.cxx) is skipped, so nothing in the run directory mixes the two weightings.

@@ -1,4 +1,4 @@
-# targets_v2.job (ppg14 CEO, 2026-12-17): sum-E_T data target of the response weight on the 12-16 data trees with the trend rederived on them
+# targets_v2.job (2026-12-17): sum-E_T data target of the response weight on the 12-16 data trees with the trend rederived on them
 # (production/trend/newdata/trendcov_newdata.txt); one job, input 5.9 GB staged.
 Universe       = vanilla
 initialDir     = /sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1/condor/analysis

@@ -1,4 +1,4 @@
-// finebin_unfold_v1.C (ppg14 lead 26, 2026-12-15; Tanner's order of 12-15 ~02:00 via the CEO: uncertainty of the finite-binning
+// finebin_unfold_v1.C (2026-12-15: uncertainty of the finite-binning
 // (pT1, pT2) -> x_J projection). Unfolds the NOMINAL data (reco bins, combinatoric subtraction and 1 / eff unchanged) onto a truth
 // grid that is k times finer in each of pT1 and pT2, and projects to x_J on the fine grid.
 //   fine response : response_matrix_AA_cent_<c>_r03_PRIMER2_nominal.root of a run directory whose config has nbins and bbins times k

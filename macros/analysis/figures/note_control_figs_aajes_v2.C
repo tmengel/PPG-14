@@ -1,6 +1,6 @@
-// note_control_figs_aajes_v2.C (note worker, 2026-12-17; Tanner: "remake it", "make it", "What is the question?").
+// note_control_figs_aajes_v2.C (2026-12-17.
 // Control figures and numbers of the note for the nominal result A2W_AAJES_IS, read from the stored run directory
-// (full-analysis/output/unfolding/aajes_is_20261217/A1_scaled/perbin/one_update_perbin); nothing is recomputed.
+// (output/unfolding/aajes_is_20261217/A1_scaled/perbin/one_update_perbin); nothing is recomputed.
 //   control_leadpt.pdf : reconstructed leading-jet pT of the dijet pairs, data after the combinatoric subtraction
 //                        (h_data_flat_pt1pt2 of unfolding_hists_AA_cent_<c>_r03_nominal.root) against the reco projection of the
 //                        response (h_reco_flat_pt1pt2 of response_matrix_AA_cent_<c>_r03_nominal.root), sub-leading above the

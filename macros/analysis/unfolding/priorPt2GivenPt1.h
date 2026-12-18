@@ -1,7 +1,7 @@
 #ifndef _PRIOR_PT2_GIVEN_PT1_H_
 #define _PRIOR_PT2_GIVEN_PT1_H_
 
-// Third prior scheme "pt2pt1" (lead 25, 2026-12-14, Tanner's request of 12-14).
+// Third prior scheme "pt2pt1" (2026-12-14).
 //
 // Keeps the PYTHIA truth leading-jet spectrum exactly and reweights only the
 // subleading spectrum given the leading bin:

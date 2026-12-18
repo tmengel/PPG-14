@@ -1,6 +1,6 @@
 #ifndef _NOTE_PP_COMPARE_AAJES_V2_C_
 #define _NOTE_PP_COMPARE_AAJES_V2_C_
-// note_pp_compare_aajes_v2.C (2026-12-17, ppg14 CEO): the p+p reference re-unfolded with the A2W_AAJES_IS settings
+// note_pp_compare_aajes_v2.C (2026-12-17): the p+p reference re-unfolded with the A2W_AAJES_IS settings
 // (condor/analysis/pp_unfold_v2.sh: D. Lis's trees, data pT / 0.9311, his pT-dependent JER, Au+Au binning, per-bin prior, 2 iterations).
 // Inputs : cmptxt   compare.txt of fiveidx_unfold_compare_v3.C run on the three p+p runs with the labels "p+p", "JER up", "JER down"
 //                   (the x_J values, (1/N) dN/dx_J; first class line of each label)

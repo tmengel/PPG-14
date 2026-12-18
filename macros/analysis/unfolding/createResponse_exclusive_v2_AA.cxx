@@ -1,8 +1,8 @@
-// createResponse_exclusive_v2_AA.cxx (ppg14 CEO, 2026-12-17): createResponse_exclusive_AA.cxx of this candidate with
+// createResponse_exclusive_v2_AA.cxx (2026-12-17): createResponse_exclusive_AA.cxx of this candidate with
 //   (1) the in-situ JES uncertainty from file: config key JES_INSITU_SIGN = +1 / -1 scales the reco jets of the simulation by
-//       1 +- gJES_err_up/down_R03(pT) / 100 of full-analysis/output/calibrations/insitu/jes_insitu_v3.root (as full-analysis
+//       1 +- gJES_err_up/down_R03(pT) / 100 of output/calibrations/insitu/jes_insitu_v3.root (as
 //       createResponse); outputs are named posINSITU / negINSITU;
-//   (2) the direct-projection histograms of lead 26 (createResponse_exclusive_v11_AA.cxx): h_direct_truth and h_direct_response,
+//   (2) the direct-projection histograms (createResponse_exclusive_v11_AA.cxx): h_direct_truth and h_direct_response,
 //       truth flat bin split by whether the truth x_J is above the lower edge ratio of its (pT1, pT2) bin;
 //   (3) histo_opps_v2.h (512-entry arrays) so the fine-bin x3 grid runs.
 // createResponse_exclusive_AA.cxx: response matrix of the x_J unfolding from the pair trees of dijet_pair_matching.C
@@ -112,7 +112,7 @@ int createResponse_exclusive_v2_AA (
 		return 1;
 	}
 	const bool RESP_CENT_MODE = ( resp_event_weight == "cent" );
-	// DESK COPY (work-sphnxuser03, 2026-12-16): env DESK_RESP_WEIGHT=classsumet = the centrality CLASS CUT with a z-vertex x sum-ET weight
+	// 2026-12-16: env DESK_RESP_WEIGHT=classsumet = the centrality CLASS CUT with a z-vertex x sum-ET weight
 	// (no centrality weight): the weighting of response_weights_20261216 (class = MBD selection; inside the class the response is weighted in
 	// the variable that sets the UE under the jets, to the signal-like dijet target given by SUMET_SIGNAL_FILE in the data stage).
 	const bool DESK_CLASS_SUMET = gSystem->Getenv( "DESK_RESP_WEIGHT" ) && std::string( gSystem->Getenv( "DESK_RESP_WEIGHT" ) ) == "classsumet";
@@ -123,7 +123,7 @@ int createResponse_exclusive_v2_AA (
 	const double desk_sumet_wmax = gSystem->Getenv( "DESK_SUMET_WMAX" ) ? std::atof( gSystem->Getenv( "DESK_SUMET_WMAX" ) ) : -1.0;
 	if ( desk_sumet_wmax > 0 ) { std::cout << "DESK_SUMET_WMAX: sum-ET weight capped at " << desk_sumet_wmax << std::endl; }
 	std::cout << "RESP_EVENT_WEIGHT: " << ( RESP_CENT_MODE ? "cent (centrality cut, z-vertex x centrality weight)" : "sumet (no centrality cut, z-vertex x sum-ET weight)" ) << std::endl;
-	// DESK COPY (work-sphnxuser03, 2026-12-15): the A2w_unscaled event weight of createResponse_exclusive_v5_AA.cxx ("centsumet"), opt-in by
+	// 2026-12-15: the A2w_unscaled event weight of createResponse_exclusive_v5_AA.cxx ("centsumet"), opt-in by
 	// env DESK_PPG22_WEIGHT_FILE (the PPG22 min-bias / sim sum-E'_T table, 10 GeV bins, columns xlo xhi n_data n_sim w): a fixed weight
 	// w(sumeT) in every pass, PRIMER1 included, on top of the "cent" mode (class cut, z x centrality residual weights). sumeT is the pair
 	// tree's, which for the A2w filling is the HIJING-only sum E'_T. Bins with < 20 sim entries unused; outside: end bins (as v5).
@@ -242,7 +242,7 @@ int createResponse_exclusive_v2_AA (
 	int b_truth_match_idx1[2 * MAXS];
 	int b_truth_match_idx2[2 * MAXS];
 
-	// desk work-sphnxuser03 (2026-12-16): MIRRORED (all-jet) response. With DESK_ALLJET_RFILE set, the pair trees are those of
+	// 2026-12-16: MIRRORED (all-jet) response. With DESK_ALLJET_RFILE set, the pair trees are those of
 	// condor_mirror/alljet_pairs_v1.C (reco pair from ALL jets as the data, dphi_region 1 = window, 2 = sideband bins 9-26 of 32) and every row
 	// carries the data's combinatoric weight w = +1 (window) or -r(class, reco pT2 bin) (sideband; r from the file, lines "class j r"):
 	// Fill rows fill the response with w and add Miss(truth) with 1 - w (one truth entry per event), Fake rows fill the fakes with w; a truth
@@ -307,7 +307,7 @@ int createResponse_exclusive_v2_AA (
 		texcl[i]->SetBranchAddress("truth_match_idx2", &b_truth_match_idx2[i]);
 		texcl[i]->SetBranchAddress("truth_phi1", &b_truth_phi1[i]);
 		texcl[i]->SetBranchAddress("truth_phi2", &b_truth_phi2[i]);
-		// desk work-sphnxuser03 (2026-12-16): mirrored (all-jet) response, pair trees of condor_mirror/alljet_pairs_v1.C
+		// 2026-12-16: mirrored (all-jet) response, pair trees of condor_mirror/alljet_pairs_v1.C
 		if ( DESK_ALLJET )
 		{
 			if ( !texcl[i]->GetBranch("dphi_region") ) { std::cerr << "DESK_ALLJET_RFILE set but " << path << " has no dphi_region branch" << std::endl; return 1; }
@@ -1257,7 +1257,7 @@ int createResponse_exclusive_v2_AA (
 
 				if ( mbd_vertex_scale < 0 ) { mbd_vertex_scale = 0; }
 				if ( sumeT_scale < 0 ) { sumeT_scale = 0; }
-				// desk work-sphnxuser03 (12-16 evening): env DESK_SUMET_WMAX caps the sum-ET weight (diagnostic of the weight tail; unset = no cap)
+				// 12-16: env DESK_SUMET_WMAX caps the sum-ET weight (diagnostic of the weight tail; unset = no cap)
 				if ( desk_sumet_wmax > 0 && sumeT_scale > desk_sumet_wmax ) { sumeT_scale = desk_sumet_wmax; }
 				if ( centrality_scale < 0 ) { centrality_scale = 0; }
 

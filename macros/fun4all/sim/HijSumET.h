@@ -1,7 +1,7 @@
 #ifndef _HIJSUMET_H_
 #define _HIJSUMET_H_
 
-// HIJING-only sum E_T of one embedded event, for Tanner's order of 12-13 (step 4). Never the embedded reco sum E_T.
+// HIJING-only sum E_T of one embedded event (12-13, step 4). Never the embedded reco sum E_T.
 // Two SubsysReco, header-only, used by Fun4All_HijSumET_v1.C:
 //   HijStatusCopy: copies the tower status of TOWERINFO_CALIB_<layer> (after EmcalMask) onto TOWERINFO_CALIB_HIJ_<layer>,
 //     so RetowerCEMC on the HIJ EMCal towers sees the same dead / masked towers as the tree maker (AnaTreev3) did.

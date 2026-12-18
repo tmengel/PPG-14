@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HIJING-only sum E_T friends of embed_v002 / embed_v002_unscaled (step 4a of 12-13, ppg14 lead 25): macros/preprocessing/sim/hijsumet_merge_v2.C
+# HIJING-only sum E_T friends of embed_v002 / embed_v002_unscaled (step 4a of 12-13): macros/preprocessing/sim/hijsumet_merge_v2.C
 # on one group of the 2014 embedding blocks (block k of lists/sim/hijsumet_v1/jobs_all.txt, in order, goes to group k mod NGROUPS).
 # Reco parts: embed_v002_hijsumet_parts, except the 129 Jet10m (block, part) of lists/sim/hijsumet_v1/jobs_jet10m_fix.txt, which are taken
 # from embed_v002_hijsumet_parts_fix (the copies in the main directory have the octal bug: bad_parts_jet10m_octal.txt). The parts of

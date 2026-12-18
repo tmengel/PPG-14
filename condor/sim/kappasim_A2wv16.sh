@@ -3,7 +3,7 @@
 # legfix_v2/closure_half_cent<c>.pdf, analysed by macros/analysis/crosschecks/closure_half_v1.sh). Port of
 # the script that made the halves the note uses; only the paths
 # changed. Per sample:
-#   1. macros/preprocessing/matching/sim_match_calib_v2.C (= the desk's sim_match_calib_v13desk.C): calibrated pT x residual Au+Au JES
+#   1. macros/preprocessing/matching/sim_match_calib_v2.C (= the original sim_match_calib_v13desk.C): calibrated pT x residual Au+Au JES
 #      (AAJES_FILE), pT-dependent JER (JER_FILE, h_jer_smear_r03_EMfracJES_nominal), UE term of UE_TABLE at the HIJING-only sum E_T; the
 #      matched tree keeps all reco jets.
 #   2. macros/analysis/crosschecks/comb_closure_fill_v11.C twice on that tree, CC_PARITY 0 (even entries, response half) and 1 (odd entries,
@@ -14,8 +14,8 @@
 #   CC_RWDIR   run directory with centrality/ vertex/ sumeT/ reweights. The note's halves used
 #              ${N}/closure_half_A2wv16_20261217/reweight (from the A2W_AAJES run, not the final
 #              A2W_AAJES_IS; see docs/INPUTS.md)
-# Optional: CC_CONFIG (default configs/closure_half/binning_AA_ctl.config, the desk's config), CC_NEVENTS (default
-#   ${RESP_STORE}/response_sets/nom_emf_rhonf/nevents.txt, the same counts as the desk's), CC_MAXFILES (first n files, for a test), CC_SCALES (0).
+# Optional: CC_CONFIG (default configs/closure_half/binning_AA_ctl.config, the original config), CC_NEVENTS (default
+#   ${RESP_STORE}/response_sets/nom_emf_rhonf/nevents.txt, the same counts as the original run), CC_MAXFILES (first n files, for a test), CC_SCALES (0).
 # Inputs on tg01 are staged to the job scratch before ROOT reads them (small reads on tg01 are slow). Test one sample with CC_MAXFILES=1 first.
 set -euo pipefail
 log() { echo "[$(date '+%F %T')] $*"; }

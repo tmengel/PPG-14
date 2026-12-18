@@ -1,5 +1,5 @@
-// createResponse_exclusive_v3_AA.cxx (lead 25, 2026-12-12): createResponse_exclusive_v2_AA.cxx with one switch, for Tanner's
-// 12-12 study "centrality cut enabled and the centrality reweighted to match data instead of the sum eT reweighting".
+// createResponse_exclusive_v3_AA.cxx (2026-12-12): createResponse_exclusive_v2_AA.cxx with one switch:
+// centrality cut enabled and the centrality reweighted to match data instead of the sum-E_T reweighting (12-12).
 //   RESP_EVENT_WEIGHT (environment): unset or "sumet" = v2 exactly (no centrality cut on the simulation; event weight =
 //     z-vertex x sum-ET data/MC ratios);
 //   "cent" = the simulation is cut to the centrality class (all passes, primers included, so the data/MC ratios of

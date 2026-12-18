@@ -1,29 +1,29 @@
-// sim_match_calib_v2.C (full-analysis, 2026-12-17, ppg14 worker w1): truth-reco matching of the A2W_AAJES_IS response (Tanner 12-17).
-// Verbatim port of desks/work-sphnxuser03/response_weights_20261216/macros/sim_match_calib_v13desk.C (function renamed), the macro that
+// sim_match_calib_v2.C (2026-12-17): truth-reco matching of the A2W_AAJES_IS response (12-17).
+// Verbatim port of response_weights_20261216/macros/sim_match_calib_v13desk.C (function renamed), the macro that
 // made the v16aajes response sets. Per reco jet: calibrated pT (EM-fraction JES, no in-situ: simulation) x Au+Au residual JES
 // c(class, pT, f_EM) of output/calibrations/aa_residual_jes/aa_residual_jes_v1.root (same function as data_tree_v2.C), then matching,
 // ordering, the pT-dependent JER term (JERSmear_dlis_2026-12-09, at the truth pT) and the UE term looked up at the event's HIJING-only
-// sum E_T (table of lead 24). Wrapper: condor/sim/match_aajes_v1.sh. Original header below.
-// sim_match_calib_v13desk.C (desk work-sphnxuser03, 2026-12-17; Tanner "Do (a) and (b)", option (a)): v12desk plus the Au+Au EM-fraction
+// sum E_T. Wrapper: condor/sim/match_aajes_v1.sh. Original header below.
+// sim_match_calib_v13desk.C (2026-12-17, option (a)): v12desk plus the Au+Au EM-fraction
 // residual JES of l30_aa_jes_v1.C applied to the calibrated reco pT before matching, ordering and smearing: pT -> c(class, pT, EM fraction) pT,
 // the same function as condor_aajes/macros/data_tree_aajes_v1.C (bilinear in h_jes_corr_c<class>, pT frozen at 25 GeV below 25 GeV; class
 // 0-10, 10-30, 30-50, >= 50 %). New last argument aajes_file; empty = v12desk exactly.
 // --- v12desk header follows ---
-// sim_match_calib_v12desk.C (desk work-sphnxuser03, 2026-12-16 evening; Tanner: "Instead of a fixed jer use the new pT dependent JER smearing
-// from full-analysis"): v11desk + the pT-dependent resolution term of full-analysis/macros/preprocessing/matching/sim_match_calib.C:
+// sim_match_calib_v12desk.C (2026-12-16): v11desk + the pT-dependent JER smearing instead of a fixed one,
+// the resolution term of macros/preprocessing/matching/sim_match_calib.C:
 //   jer_file, jer_hist (new last arguments, both non-empty): sigma = content of the histogram at the TRUTH pT of the matched truth jet (the
 //   shift is sigma x truth pT, as in the flat mode); a reco jet without a match uses its calibrated pT; outside the axis the first / last bin
 //   (counted and printed). smear_sigma is then ignored. Empty: v11desk exactly (flat smear_sigma).
-// v11desk (desk work-sphnxuser03, 2026-12-16; Tanner: "add this"): v10 with the SUM-E_T DEPENDENT UE term looked up at the event's EXACT
+// v11desk (2026-12-16: v10 with the SUM-E_T DEPENDENT UE term looked up at the event's EXACT
 //   HIJING-only E'_T, the friend value of v10 (hij_branch, sumeT_hij_dat = 0.99 cemc + 1.29 ihcal + 1.34 ohcal on the data scale, clamped at 0).
-//   ue_table (new last argument, non-empty): a lead-24 sum-E_T table (output/ue_smearing/ue_mb_lead24_20261213/ue_mb_mb_unscaled_uesumet_core_applied.txt;
+//   ue_table (new last argument, non-empty): a sum-E_T table (output/ue_smearing/ue_mb_lead24_20261213/ue_mb_mb_unscaled_uesumet_core_applied.txt;
 //   columns sumeT s d d_err zeroed, knots every 25 GeV) replaces the four class terms: ue_s = s(x), linear between knots, x clamped to the table
 //   range. Everything else is v10 (matching, flat smearing, one truncated Gaussian per jet times kcal, same RNG sequence), so the pairs differ
 //   from a v10 filling only through the UE width. Requires hij_list (the table is defined at the HIJING-only E'_T); the class terms are ignored.
 //   root -l -b -q 'sim_match_calib_v11desk.C+("files.list","matched.root","rhonf","emf",-1,0.060,1,0,0,0,0,"hij.list","sumeT_hij_dat",1,"table.txt")'
-// v10 (ppg14 lead 25, 2026-12-14) = v3 (four centrality-class UE terms, same matching, smearing and RNG sequence, so the pairs and
+// v10 (2026-12-14) = v3 (four centrality-class UE terms, same matching, smearing and RNG sequence, so the pairs and
 //   their reco pT are IDENTICAL to a v3 filling with the same arguments) plus the HIJING-only sum E_T friend of v9, for the A2w filling
-//   (Tanner 12-14: the PPG22 min-bias / sim sum-E_T weight in addition to the z-vertex and centrality weights, looked up at the
+//   (12-14: the PPG22 min-bias / sim sum-E_T weight in addition to the z-vertex and centrality weights, looked up at the
 //   HIJING sum E_T because the response is filled with embedded events). With hij_list given, the output "sumeT" is the friend value
 //   hij_branch (clamped at 0 with hij_clamp = 1, as v9), "sumeT_emb" the embedded total (the v3 "sumeT") and "sumeT_hij_signed" the
 //   unclamped friend value. The UE term is NOT looked up at it (class term by centrality, as v3). Friend checks as v9: file count,
@@ -79,7 +79,7 @@ void sim_match_calib_v2( const char * listfile, const char * outfile, const char
     auto ue_of_x = [&]( double x ) { if ( x <= tab_x.front() ) return tab_s.front(); if ( x >= tab_x.back() ) return tab_s.back();
                                      for ( size_t q = 1; q < tab_x.size(); ++q ) if ( x < tab_x[q] ) { const double f = ( x - tab_x[q - 1] ) / ( tab_x[q] - tab_x[q - 1] ); return tab_s[q - 1] + f * ( tab_s[q] - tab_s[q - 1] ); } return tab_s.back(); };
     const bool ue_on = ue_tab || ue0 > 0 || ue1 > 0 || ue2 > 0 || ue3 > 0;
-    // v12desk: resolution term from a file (full-analysis sim_match_calib.C)
+    // v12desk: resolution term from a file (as sim_match_calib.C)
     TH1 * h_jer = nullptr; long n_jer = 0, n_jer_below = 0, n_jer_above = 0;
     if ( std::string( jer_file ) != "" )
     {

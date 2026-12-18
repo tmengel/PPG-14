@@ -1,10 +1,10 @@
 #ifndef _HIJSUMET_MERGE_V2_C_
 #define _HIJSUMET_MERGE_V2_C_
-// Friend trees of the HIJING-only sum E_T for embed_v002 and embed_v002_unscaled (Tanner's order of 12-13, step 4a; ppg14 lead 25).
-// v2 (12-13): truth from hijing_truth_sumet_v2.C. Tanner: the truth sum E_T is "the sum eT of the particles in the towers", so
-// et_truth = et_truth_vtx[1] (vertex-projected IHCal-radius tower acceptance, lead 24); the v1 value (|eta_p| < 1.1 from the origin)
+// Friend trees of the HIJING-only sum E_T for embed_v002 and embed_v002_unscaled (12-13, step 4a).
+// v2 (12-13): truth from hijing_truth_sumet_v2.C. The truth sum E_T is the sum E_T of the particles in the towers, so
+// et_truth = et_truth_vtx[1] (vertex-projected IHCal-radius tower acceptance); the v1 value (|eta_p| < 1.1 from the origin)
 // is kept as et_truth_v1, plus et_truth_vtx[3] and the generator vertex vtx_z_truth. New reco branch sumeT_hij_dat = 0.99 / 1.29 / 1.34 x
-// the raw HIJ layer sums: the data-footing E'_T on which lead 24's weight w(sum ET) and map are defined (lead 24, 12-13; sumeT_hij_sc_tot
+// the raw HIJ layer sums: the data-footing E'_T on which the weight w(sum ET) and map are defined (12-13; sumeT_hij_sc_tot
 // at 1.00 / 1.29 / 1.32 is NOT that variable). It is the same for embed_v002 and embed_v002_unscaled. Other reco branches as v1.
 // Inputs:
 //   blocklist  lines "<block>" (e.g. Jet30_c000_00); the block files are <embdir>/embed_v3_<block>.root (tree T)
@@ -42,7 +42,7 @@ int hijsumet_merge_v2( const std::string & blocklist = "blocks.txt",
                        const std::string & outdir    = "out" )
 {
     const float k_scale[3] = { 1.00, 1.29, 1.32 };
-    const float k_data[3] = { 0.99, 1.29, 1.34 };   // data-footing E'_T factors (lead 24 weight and map)
+    const float k_data[3] = { 0.99, 1.29, 1.34 };   // data-footing E'_T factors (weight and map)
     struct Truth { float et; float lay[3]; float b; int npart; float et1; float vtx[3]; float vz; };
     std::map< std::pair< int, int >, Truth > truth;
     if ( !truthlist.empty() )

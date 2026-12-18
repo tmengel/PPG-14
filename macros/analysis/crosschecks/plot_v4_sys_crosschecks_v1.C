@@ -1,6 +1,6 @@
 #ifndef _PLOT_V4_SYS_CROSSCHECKS_V1_C_
 #define _PLOT_V4_SYS_CROSSCHECKS_V1_C_
-// plot_v4_sys_crosschecks_v1.C (CEO 2026-12-17): figures of the A2W candidate for Tanner's systematics and cross checks of 12-17.
+// plot_v4_sys_crosschecks_v1.C (2026-12-17): figures of the A2W candidate for the systematics and cross checks of 12-17.
 // Inputs (all in the candidate): sys tables of xjSystematics_v2.C (proj none / direct / x3, MAIN, SAT), the projection outputs
 // (proj_direct/direct_cent<c>.root, proj_x3/finebin_cent<c>.root) and xj_means_v1.root (exclusive, inclusive, flavor).
 // Outputs in outdir: result_cent<c> (x_J with stat bars and sys boxes, three projection treatments), sysbreak_cent<c> (relative

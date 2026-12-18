@@ -73,7 +73,7 @@ void makeUnfoldingHists(
   const bool flow_sys = std::fabs(flow_v22_scale - 1.0) > 1e-6 || std::fabs(flow_v33_scale - 1.0) > 1e-6 || std::fabs(rb.get_flow_err_shift()) > 1e-6 || std::fabs(rb.get_flow_level_shift()) > 1e-6 || rb.get_flow_systematic_name() != "COMB";   /* any named combinatoric variation */
   const double flow_err_shift = rb.get_flow_err_shift();
   const double flow_level_shift = rb.get_flow_level_shift();
-  // DESK COPY (work-sphnxuser03, 2026-12-15): scale kappa of the combinatoric level for the correlated soft-pair term (route A, first
+  // 2026-12-15: scale kappa of the combinatoric level for the correlated soft-pair term (route A, first
   // prototype: one constant per class); unset = 1 = the nominal chain unchanged.
   // COMB_KAPPA_C<class> = one value, or a comma list of kappa per sub-leading bin j = 0, 1, 2, ... (bins beyond the list take the last).
   std::vector<double> comb_kappa_j;
@@ -708,7 +708,7 @@ void makeUnfoldingHists(
       if (flow_norm_mode == 1 && dphi_flow_integral > 0) par1 *= dphi_zyam_integral / dphi_flow_integral;   // level scaled to the sideband
       else par1 += integral_diff;
       if (std::fabs(flow_level_shift) > 1e-6 && dphi_zyam_integral * bin_diff > 0) par1 *= (1.0 + flow_level_shift / std::sqrt(dphi_zyam_integral * bin_diff));   // level by the sideband statistical error
-      par1 *= kappa_of(j);   // DESK COPY (work-sphnxuser03, 12-15): correlated soft-pair term as a scale of the level, env COMB_KAPPA_C<class>; 1 = nominal
+      par1 *= kappa_of(j);   // 12-15: correlated soft-pair term as a scale of the level, env COMB_KAPPA_C<class>; 1 = nominal
 
       fits_ex[i][j]->SetParameter(0,par1);
       fits_ex[i][j]->SetRange(0, TMath::Pi());
@@ -778,7 +778,7 @@ void makeUnfoldingHists(
       if (flow_norm_mode == 1 && dphi_flow_integral > 0) par1 *= dphi_zyam_integral / dphi_flow_integral;   // level scaled to the sideband
       else par1 += integral_diff;
       if (std::fabs(flow_level_shift) > 1e-6 && dphi_zyam_integral * bin_diff > 0) par1 *= (1.0 + flow_level_shift / std::sqrt(dphi_zyam_integral * bin_diff));   // level by the sideband statistical error
-      par1 *= kappa_of(j);   // DESK COPY: as for the exclusive fit
+      par1 *= kappa_of(j);   // as for the exclusive fit
       
       fits_in[i][j]->SetParameter(0,par1);
       fits_in[i][j]->SetRange(0, TMath::Pi());
@@ -885,7 +885,7 @@ void makeUnfoldingHists(
   unfoldpath += ".root";
 
   TFile *fout = new TFile(unfoldpath.Data(), "recreate");
-  // DESK COPY (work-sphnxuser03, 12-15): env CENT_SIGNAL_FILE replaces the written h_centrality (events with a leading jet >= the reco
+  // 12-15: env CENT_SIGNAL_FILE replaces the written h_centrality (events with a leading jet >= the reco
   // cut, any dphi: mostly combinatoric) by the signal-like centrality distribution h_cent_signal_c<class> (window minus kappa x flow
   // estimate, 5 % bins), which getCentralityReweighting.C then divides by the response's pair centrality.
   if (std::getenv("CENT_SIGNAL_FILE"))
@@ -897,7 +897,7 @@ void makeUnfoldingHists(
     std::cout << "CENT_SIGNAL (desk copy): h_centrality replaced from " << std::getenv("CENT_SIGNAL_FILE") << std::endl;
     fout->cd();
   }
-  // DESK COPY (work-sphnxuser03, 12-16): env SUMET_SIGNAL_FILE (+ SUMET_SIGNAL_HIST, a name pattern with %d for the class, default
+  // 12-16: env SUMET_SIGNAL_FILE (+ SUMET_SIGNAL_HIST, a name pattern with %d for the class, default
   // h_sumeT_signal_c%d) replaces the written h_sumeT (events with a leading jet, mostly combinatoric) by the signal-like dijet sum E_T of the
   // class (response_weights_20261216/data_targets_signal_v1.root, l21_response_targets_v1.C): the target of the response's sum-E_T weight.
   if (std::getenv("SUMET_SIGNAL_FILE"))

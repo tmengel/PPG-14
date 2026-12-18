@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# aajes_merge_v1.sh (full-analysis, 2026-12-17, ppg14 worker w1): merge of the 358 chunks of aajes_chunk_v1.sh (unfold input and dijet
+# aajes_merge_v1.sh (2026-12-17): merge of the 358 chunks of aajes_chunk_v1.sh (unfold input and dijet
 # ntuple), then the sub-leading jet efficiency (macros/preprocessing/efficiency/subleading_eff.C) into AAJES_OUT/efficiency. Port of
-# desks/work-sphnxuser03/condor_aajes/aajes_merge_v2.sh (cluster 1216870, made data_v2). Nothing is overwritten.
+# condor_aajes/aajes_merge_v2.sh (cluster 1216870, made data_v2). Nothing is overwritten.
 set -o pipefail
 fail() { echo "ERROR: aajes_merge_v1 $*"; exit 1; }
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

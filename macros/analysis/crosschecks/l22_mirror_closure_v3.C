@@ -1,8 +1,8 @@
-// l22_mirror_closure_v3.C (PPG-14, 2026-12-18): v2 with the figure showing the simulation-truth closure only (Tanner, 12-18: the
+// l22_mirror_closure_v3.C (PPG-14, 2026-12-18): v2 with the figure showing the simulation-truth closure only (12-18: the
 // quenched-truth closure is removed as a cross check). The calculation is unchanged, so the simulation-truth numbers are those of v2;
 // the quenched rows of the .txt are a record and are not used in the note. y range 0.5-1.8. v2 header follows.
-// v2 (2026-12-17): as v1 (candidates/a2w_jer_sumw_v1/production/closure), y range of the plot 0.3-3.2 so that the legend is clear of the points.
-// l22_mirror_closure_v2.C (desk work-sphnxuser03, 2026-12-16; Tanner: "Can you submit that test to condor"): EMBEDDED METHOD CLOSURE of the
+// v2 (2026-12-17): as v1, y range of the plot 0.3-3.2 so that the legend is clear of the points.
+// l22_mirror_closure_v2.C (2026-12-16: EMBEDDED METHOD CLOSURE of the
 // mirrored (all-jet) response, on statistically independent halves of the embedding (comb_closure_fill_v10desk, condor_kappasim/out/A1v10:
 // even entries -> response, odd entries -> pseudo-data and its truth).
 //   MIRROR  response = even (win - r_E x sb) per (reco cell, extended truth cell), r_E from the even half's own flow fit (h_etain, as l18);

@@ -1,6 +1,6 @@
 // note_flow_trend_4pad.C
-// v22 and v33 of the combinatoric shape against pT,2 in four centrality pads (layout of Tanner's reference of 2026-12-11,
-// context/note_review_20261211/v33_vs_pt2_trend_reference_tanner_20261211.png). Version 2 of note_flow_trend.C (one pad, three
+// v22 and v33 of the combinatoric shape against pT,2 in four centrality pads (layout of 2026-12-11).
+// Version 2 of note_flow_trend.C (one pad, three
 // classes; unchanged). Per pad: black points = |delta eta| > 0.8 pairs with all leading bins added (pT,1 > 25 GeV in 0-10 and
 // 10-30 %, pT,1 > 17.4 GeV in 30-50 %), open blue points = the leading bin 30-36 GeV alone (0-30 % only), red line and band = the
 // linear trend p0 + p1 pT,2 +- 1 sigma from the FLOW_A<n>_TREND_C<c> / _COV_C<c> keys of the config (what the run uses).

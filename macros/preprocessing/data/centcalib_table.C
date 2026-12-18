@@ -1,9 +1,9 @@
 #ifndef _CENTCALIB_TABLE_C_
 #define _CENTCALIB_TABLE_C_
 
-// centcalib_table.C (ppg14 lead 24, 2026-12-13). The centrality tables of the seven run-number neighbours of the nine
+// centcalib_table.C (2026-12-13). The centrality tables of the seven run-number neighbours of the nine
 // recovered runs, as an input for data_tree.C / dijet_ntuple.C (re-assignment of the class of the nine, method "nn" of
-// centcalib_derive.C: the calibration of the nearest neighbour taken as is, s = 1). CEO 12-13: rebuild the nine with the
+// centcalib_derive.C: the calibration of the nearest neighbour taken as is, s = 1). 12-13: rebuild the nine with the
 // neighbour-table centrality.
 //
 // Per neighbour, per bunch class b = 0, 1, 2 (main, -5 ns, +5 ns) and pooled (b = 3: classes 0-2 together, used for events with

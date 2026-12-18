@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # xj_projection_run_v1.sh (PPG-14, 2026-12-17): note figure xj_projection_filled_truth.pdf (and .txt): truth x_J filled per pair
 # against the x_J projected from the binned (pT1, pT2) truth, per class, from the response files of the nominal run (xj_projection_v2.C).
-# Worker 2 (12-17) ran xj_projection_v1.C on the desk copy of the run; this driver reads the stored run instead (same files).
+# xj_projection_v1.C was run (12-17) on a copy of the run; this driver reads the stored run instead (same files).
 #   macros/analysis/crosschecks/xj_projection_run_v1.sh <run base> <outdir> [sys]
 #     <run base>  name below output/unfolding, or an absolute path (the stored run ${N}/a2w_aajes_is_20261217/runs/aajes_is_20261217); read only
 #     <outdir>    new directory; gets xj_projection_<sys>.pdf/.txt and, for sys = nominal, the note names xj_projection_filled_truth.pdf/.txt

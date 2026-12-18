@@ -3,7 +3,7 @@
 # (w2_xchk_xj_v2.C), per class: JES (posJES, negJES), JER (posJER, negJER), prior (PRIORJEWD = JEWEL prior, PRIOR = half-strength
 # prior; both records), comb level and flow fits (LVLUp/Down, FIT2Up/Dn, FIT3Up), comb shape (NSB, NR20, NR04, FIT3Dn). Note figures
 # fig/aajes_is_20261217/legfix_v2/var_{jes,jer,prior,comb}_cent<c>.pdf.
-# Ported from the ppg14 working area (2026-12-17); only the paths changed (the run base is an argument instead of the desk run) and
+# Ported from the development repository (2026-12-17); only the paths changed (the run base is an argument instead of the development run) and
 # the flow-coefficient legend: W2_VN_LABEL=new (default) writes v_{2,2}, v_{3,3}; W2_VN_LABEL=old writes v_{2}^{2}, v_{3}^{3} as
 # in the note figures of 12-17. No number changes.
 #   macros/analysis/crosschecks/w2_xchk_var_v2.sh <run base> <outdir>

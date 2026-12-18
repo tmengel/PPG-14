@@ -1,6 +1,6 @@
 #ifndef _UE_MB_TERMS_C_
 #define _UE_MB_TERMS_C_
-// ue_mb_terms.C (2026-12-13, lead 24): UE smearing terms from MINIMUM-BIAS samples only (Tanner 12-13: random-cone widths only from
+// ue_mb_terms.C (2026-12-13): UE smearing terms from MINIMUM-BIAS samples only (12-13: random-cone widths only from
 // MB HIJING vs MB data, never from embedded cones). One call = one simulation type (scaled or unscaled MDC2 MB HIJING) against data_v002.
 // Inputs: rc_cones.C event trees E (one R = 0.3 rhonf random cone per event; cent, et_cemc/ihcal/ohcal, res).
 //   data x = E   = et_cemc + et_ihcal + et_ohcal                     (et_<layer> = sumeT_corr_<layer>, data centrality 0-90 %)
@@ -13,7 +13,7 @@
 //   (iii) PPG22 class term (E' weight method): every sim event enters every class c with
 //         w_c = n_data,c(x bin) / n_sim(x bin) (10 GeV bins), no sim class cut; weighted sim width vs data width of the class.
 // Also written: the event-weight functions w_c(x) and the density ratio w(x) = (n_data(x)/N_data) / (n_sim(x)/N_sim) for 0-90 %,
-// for the response weighting of lead 25. All widths come from fine histograms of the cone delta pT (0.05 GeV bins on [-80, 200) GeV;
+// for the response weighting. All widths come from fine histograms of the cone delta pT (0.05 GeV bins on [-80, 200) GeV;
 // the bin-width bias of the variance is 2e-4 GeV^2); errors from the fourth moment with the effective number of entries.
 //   root -l -b -q 'ue_mb_terms.C+("cevents_data.root", "cevents_mb_unscaled.root", "unscaled", "0.99,1.29,1.34", "<outdir>", "mb_unscaled")'
 #include <TF1.h>

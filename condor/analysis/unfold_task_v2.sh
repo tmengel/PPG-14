@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# unfold_task_v2.sh (ppg14 CEO, 2026-12-17 evening): unfold_task.sh plus the task PRIORJEWD (desk work-sphnxuser03 recipe, Tanner 12-17:
-# JEWEL medium x_J on the data leading-jet spectrum as the prior variation; target unfolding_hists_<sys>_JEWDTGT.root made beforehand by
+# unfold_task_v2.sh (2026-12-17 evening): unfold_task.sh plus the task PRIORJEWD (JEWEL medium x_J on the data leading-jet spectrum as the prior variation; target unfolding_hists_<sys>_JEWDTGT.root made beforehand by
 # macros/analysis/unfolding/makeModelTruth_v2desk.C base "data" in the run directory; config binning_priorjewd_AA.config, PRIOR_MODE 4).
 # Called by unfold_v2.sh. Otherwise unchanged. Header of unfold_task.sh:
-# unfold_task.sh (full-analysis, 2026-12-17): copy of candidates/a2w_jer_sumw_v1/condor/analysis/unfold_desk_v4.sh, the file that made the
+# unfold_task.sh (2026-12-17): copy of unfold_desk_v4.sh, the file that made the
 # stored result; called by unfold.sh. Unchanged apart from these two lines and the usage message (original header below).
-# unfold_desk_v4.sh (ppg14 CEO, 2026-12-17): unfold_desk_v3.sh + the tasks of Tanner's 12-17 request ("include the following
-# systematics in the final results ... Perform the following cross checks ..."; projection: "Do all 3", jobs approved):
+# unfold_desk_v4.sh (2026-12-17): unfold_desk_v3.sh + the systematic and cross-check tasks of 12-17:
+#
 #   posINSITU negINSITU  in-situ JES uncertainty from jes_insitu_v3.root (gJES_err_up/down_R03), a variation in the nominal run
 #                        directory with createResponse_exclusive_v2_AA.cxx / unfoldData_noempty_v2_AA.cxx and binning_<task>_AA.config
 #   PROJDIRECT           direct x_J unfolding (truth cells split at the x_J edge): v2 response primer 2 on the nominal grid in
@@ -19,7 +18,7 @@
 #   FLAVOR               reduced-sample nominal (run_one_update_v2.sh) in <trend base>/flavor/..., then QQ, QGGG, QQMIX38 at its target
 # BUNCH_SEL main / sat: the configuration copy is written file by file through a temporary name (v3 wrote in place; four classes
 # raced on it). Everything else unchanged from v3 (header below).
-# unfold_desk.sh (desk work-sphnxuser03, 2026-12-15): unfold.sh split into short jobs. Second argument TASK: "nominal" (the nominal result
+# unfold_desk.sh (2026-12-15): unfold.sh split into short jobs. Second argument TASK: "nominal" (the nominal result
 # only), or the name of ONE variation (posJES negJES posJER negJER COMB... PRIOR COMBPT2Up COMBPT2Dn COMBFLAT3), run in the run directory
 # of a finished nominal (marker logs/sys/one_update_cent<c>.done). Variations of one class can run in parallel: every file they write
 # carries the variation name. Everything else as unfold.sh (header below).
@@ -106,7 +105,7 @@ do
 done
 
 BASE="${TB}/A1_scaled/perbin"
-# v2 (ppg14 CEO, 2026-12-17): the check compares the unresolved paths; output/unfolding of the candidate is a link to tg01
+# v2 (2026-12-17): the check compares the unresolved paths; output/unfolding of the candidate is a link to tg01
 case "${BASE}" in "${DIJET_ANA}"/output/unfolding/*) ;; *) die "run base ${BASE} is not below ${DIJET_ANA}/output/unfolding" ;; esac
 RUN="${BASE}/one_update_perbin"
 mkdir -p "${BASE}"
@@ -157,7 +156,7 @@ variation()
     for f in ${links}; do ln -sfn "$(basename "${f}")_${sys}_$(link_tag "${f}")nominal.root" "${f}_${sys}_$(link_tag "${f}")${v}.root"; done
     ( root -l -q -b "${U}/${RMAC}(\"${cfg}\", 0, 10, 3, ${C}, 0, \"${UNFOLD_SIM_BASE}/${set}/exclusive\")" \
           && root -l -q -b "${U}/${UMAC}(\"${cfg}\", 10, 3, ${C}, 0, \"${AUAU_DATA_FILE}\", false)" ) > "logs/sys/${v}_cent${C}.log" 2>&1 || die "${v} cent ${C}"
-    if [ "${v}" = QPRIOR ] || [ "${v}" = PRIORJEWD ]; then grep -q "prior target: ${n} Bayes iterations" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: no prior target"   # desk 12-17: PRIOR_MODE 4
+    if [ "${v}" = QPRIOR ] || [ "${v}" = PRIORJEWD ]; then grep -q "prior target: ${n} Bayes iterations" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: no prior target"   # 12-17: PRIOR_MODE 4
     else grep -q "prior target: ${n} Bayes iterations of the unweighted-prior result" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: final pass did not take iteration ${n}"; fi
     grep -q "RESP_EVENT_WEIGHT: cent" "logs/sys/${v}_cent${C}.log" || die "${v} cent ${C}: response without the centrality weight"
     grep -q "^DESK_RESP_WEIGHT classsumet" "logs/sys/${v}_cent${C}.log" || die "logs/sys/${v}_cent${C}.log: response without the class x sum-E_T weight"
@@ -168,7 +167,7 @@ variation()
 
 # ---- v4 tasks with run directories of their own (all read the nominal run ${RUN} of this class)
 X="${DIJET_ANA}/macros/analysis/crosschecks"
-NIT=2   # Bayes iterations of the nominal result (2 / 2 / 2 / 2, Tanner 2026-12-15)
+NIT=2   # Bayes iterations of the nominal result (2 / 2 / 2 / 2, 2026-12-15)
 export ROOT_INCLUDE_PATH="${U}:${OFFLINE_MAIN}/rootmacros:${OFFLINE_MAIN}/include:${ROOT_INCLUDE_PATH}"
 
 # proj <direct | 3>: response primer 2 (PYTHIA prior, the nominal's weights) on the nominal grid with the direct histograms, or on the
@@ -317,7 +316,7 @@ case "${TASK}" in
     posJER) variation posJER posJER "${POSJER_SET}" - ;;
     negJER) variation negJER negJER "${NEGJER_SET}" - ;;
     COMBLVLUp|COMBLVLDown|COMBFIT2Up|COMBFIT2Dn|COMBFIT3Up|COMBFIT3Dn|COMBNR20|COMBNR04|COMBNSB|COMBFLAT3) variation "${TASK}" "${TASK}" "${NOMINAL_SET}" makeUnfoldingHists.C ;;
-    QPRIOR) [ -s "unfolding_hists/unfolding_hists_${sys}_QPRIORTGT.root" ] || die "no QPRIORTGT target (results_a2w_20261216/make_qprior_v1.C)"   # desk 12-17
+    QPRIOR) [ -s "unfolding_hists/unfolding_hists_${sys}_QPRIORTGT.root" ] || die "no QPRIORTGT target (results_a2w_20261216/make_qprior_v1.C)"   # 12-17
            grep -q "^PRIOR_MODE: 4" "${CFGDIR}/binning_qprior_AA.config" || die "binning_qprior_AA.config does not set PRIOR_MODE: 4"
            variation QPRIOR qprior "${NOMINAL_SET}" - ;;
     PRIORJEWD) [ -s "unfolding_hists/unfolding_hists_${sys}_JEWDTGT.root" ] || die "no JEWDTGT target (makeModelTruth_v2desk.C base data)"   # v2, 12-17

@@ -1,7 +1,7 @@
 # HIJING truth sum E_T of the 186 run-31 HIJING segments used by the MDC2 jet10 / jet20 / jet30 trees but not by the embedding
-# (lists/sim/hijsumet_v1/g4hits_mdc2_extra_segments.list; the MDC2 trees use HIJING segments 0-14999 = MDC2 segment / 2, lead 25 12-13).
+# (lists/sim/hijsumet_v1/g4hits_mdc2_extra_segments.list; the MDC2 trees use HIJING segments 0-14999 = MDC2 segment / 2, 12-13).
 # One job (condor/sim/hijsumet_truth_v2.sh, all 186 DSTs), ~10 min, 768 MB (truth v2 peak 534 MB RSS). Own output directory so that
-# truth_v2_00.root does not collide with the embedding truth. Not to be submitted from sphnxuser05 (Tanner 12-13). From the repository root:
+# truth_v2_00.root does not collide with the embedding truth. Not to be submitted from sphnxuser05 (12-13). From the repository root:
 #   O=<new directory on tg01>/mdc2_jet_hijtruth_v2; mkdir -p $O condor/logs/sim/hijsumet_truth_v2_mdc2extra
 #   condor_submit outdir=$O condor/sim/hijsumet_truth_v2_mdc2extra.job   (stored: $N/mdc2_jet_hijtruth_v2)
 Universe       = vanilla

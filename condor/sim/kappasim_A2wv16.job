@@ -1,4 +1,4 @@
-# kappasim_A2wv16.job (PPG-14, 2026-12-17): the even / odd closure halves (condor/sim/kappasim_A2wv16.sh), port of the desk's kappasim_v16.job
+# kappasim_A2wv16.job (PPG-14, 2026-12-17): the even / odd closure halves (condor/sim/kappasim_A2wv16.sh), port of the original kappasim_v16.job
 # (8 groups of about 20 min or more, 1 GB). Not submitted from here. Submit after "source setup.sh", "export CC_STORE=<new directory>
 # CC_RWDIR=<run directory with the reweights>" and "mkdir -p $DIJET_ANA/condor/logs/sim": condor_submit kappasim_A2wv16.job
 Universe       = vanilla

@@ -1,10 +1,10 @@
 #ifndef _NOTE_ITER_NPNF_V2_C_
 #define _NOTE_ITER_NPNF_V2_C_
-// note_iter_npnf_v2.C (note worker, 2026-12-15): sigma_conv and its components, and <x_J>, against the number of Bayesian iterations
+// note_iter_npnf_v2.C (2026-12-15): sigma_conv and its components, and <x_J>, against the number of Bayesian iterations
 // with the pass that updates the prior and the final pass at the same number (primer = final), the scan that fixed 2 / 2 / 2 / 2.
-// v2 (12-15, CEO): legend moved below the label stack in two columns, y maximum raised.
+// v2 (12-15): legend moved below the label stack in two columns, y maximum raised.
 // Inputs : scandir  output/unfolding/iterscan_npnf_lead26_20261215/A1_scaled_nominal; np<N>/perbin/c<c>.txt of prior_scheme_scan_v6.C
-//                   (lead 26, 12-15). From np<N> the row N_p = N, column N_f = N of the tables sigma_sim, sigma_data,
+//                   (12-15). From np<N> the row N_p = N, column N_f = N of the tables sigma_sim, sigma_data,
 //                   sigma_bin-by-bin, sigma_conv and <x_J> is read. Only N = 2, 3, 4 were run.
 // Outputs: <outdir>/iterscan_npnf_cent<c>.pdf
 // The bin-to-bin term is the change of the final pass N against N - 1 at fixed primer N (as in the scan), not chain (N, N) against

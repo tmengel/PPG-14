@@ -1,5 +1,5 @@
-// v2 (2026-12-17): as v1 (candidates/a2w_jer_sumw_v1/production/closure), y range of the plot 0.3-3.2 so that the legend is clear of the points.
-// l22_mirror_closure_v2.C (desk work-sphnxuser03, 2026-12-16; Tanner: "Can you submit that test to condor"): EMBEDDED METHOD CLOSURE of the
+// v2 (2026-12-17): as v1, y range of the plot 0.3-3.2 so that the legend is clear of the points.
+// l22_mirror_closure_v2.C (2026-12-16: EMBEDDED METHOD CLOSURE of the
 // mirrored (all-jet) response, on statistically independent halves of the embedding (comb_closure_fill_v10desk, condor_kappasim/out/A1v10:
 // even entries -> response, odd entries -> pseudo-data and its truth).
 //   MIRROR  response = even (win - r_E x sb) per (reco cell, extended truth cell), r_E from the even half's own flow fit (h_etain, as l18);

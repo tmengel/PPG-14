@@ -1,5 +1,5 @@
 # Simulation inputs of the nominal chain, one row per sample and tower scheme. scaled = nominal (response A1_scaled); unscaled = the unscaled-tower
-# record (A1_unscaled, A2_unscaled, A2w_unscaled): its payload directories exist only in the working area of the repository, not in full-analysis.
+# record (A1_unscaled, A2_unscaled, A2w_unscaled): its payload directories exist only in the development repository, not here.
 # jobs = lines of the job list (one condor job each), dsts = input DST files (embedding) or DST segments (MDC2). Paths with $ are variables of configs/paths/sim.env.
 sample	type	towers	job_list	jobs	dsts	input	truth	payloads	hijing_scale	skims	skim_files
 Jet5	embedding	scaled	lists/sim/remake_20261206/jobs_embed.txt	369	18428	/sphenix/tg/tg01/jets/tmengel/hijing_emb/Jet5/DST_EMBEDCALO_* (lists/sim/embed_dsts/Jet5.txt)	$SIM_TRUTH_REGEN/Jet5/truth_Jet5_chunk<c>.root	output/calibrations/sim/rho_v4_emb_scaled_20261211	1.00, 1.29, 1.32	$N/embed_v002/embed_v3_Jet5_*.root	369

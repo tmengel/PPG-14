@@ -1,4 +1,4 @@
-// overview_plots_lead26_v2.C (ppg14 lead 26, 2026-12-15; v2 = v1 with more head room so that no legend or label lies on the points (Tanner, 12-15), shorter legend entries; Tanner's order of 12-15 for the full analysis overview deck).
+// overview_plots_lead26_v2.C (2026-12-15; v2 = v1 with more head room so that no legend or label lies on the points (12-15), shorter legend entries).
 // Comparison figures that did not exist:
 //   xj_compare_cent<c>.pdf   final x_J (2 / 2 / 2 / 2, stat bars + sys boxes) with the September result and the preliminary result
 //   mean_compare.pdf         <x_J> against class for the three results and our p+p (same bins, x_J > 0.28, for all)

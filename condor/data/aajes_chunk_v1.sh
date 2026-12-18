@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# aajes_chunk_v1.sh (full-analysis, 2026-12-17, ppg14 worker w1): data stage of the A2W_AAJES_IS nominal for one chunk (<= 40 analysis-tree
-# segments of one run). Port of desks/work-sphnxuser03/condor_aajes/aajes_data_job_v2.sh, the script that made desk03_aaJES_20261217/data_v2
+# aajes_chunk_v1.sh (2026-12-17): data stage of the A2W_AAJES_IS nominal for one chunk (<= 40 analysis-tree
+# segments of one run). Port of condor_aajes/aajes_data_job_v2.sh, the script that made desk03_aaJES_20261217/data_v2
 # (cluster 1216869): segments staged to scratch, then macros/preprocessing/data/data_tree_v2.C (unfolding input) and
 # macros/preprocessing/efficiency/dijet_ntuple_v2.C (dijet ntuple for the SLE), both with jet pT = c(class, pT0, f_EM) x pT0, pT0 = calib / in-situ
 # (file, 0.9311). The nine late runs use the neighbour centrality table (CENT_TABLE_NINE), as perrun.sh.

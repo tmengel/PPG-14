@@ -1,8 +1,8 @@
 #ifndef _PLOT_V4_SYS_CROSSCHECKS_V2_C_
 #define _PLOT_V4_SYS_CROSSCHECKS_V2_C_
-// plot_v4_sys_crosschecks_v2.C (CEO 2026-12-17): v1 with the pT1-pT2 projection as a cross check, not in the total (Tanner 12-17:
+// plot_v4_sys_crosschecks_v2.C (2026-12-17): v1 with the pT1-pT2 projection as a cross check, not in the total (12-17:
 // "Show the finite binning as a cross check too"); result_cent<c> shows the one total, sysbreak_cent<c> has no projection lines.
-// v1 header: figures of the A2W candidate for Tanner's systematics and cross checks of 12-17.
+// v1 header: figures of the A2W candidate for the systematics and cross checks of 12-17.
 // Inputs (all in the candidate): sys tables of xjSystematics_v2.C (proj none / direct / x3, MAIN, SAT), the projection outputs
 // (proj_direct/direct_cent<c>.root, proj_x3/finebin_cent<c>.root) and xj_means_v1.root (exclusive, inclusive, flavor).
 // Outputs in outdir: result_cent<c> (x_J with stat bars and sys boxes, three projection treatments), sysbreak_cent<c> (relative

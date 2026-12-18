@@ -1,6 +1,6 @@
 #ifndef _COMB_CLOSURE_FILL_C_
 #define _COMB_CLOSURE_FILL_C_
-// Reco-level closure of the combinatoric subtraction, fill step (lead 23, 2026-12-12). One simulation sample per call.
+// Reco-level closure of the combinatoric subtraction, fill step (2026-12-12). One simulation sample per call.
 // Input: the matched tree of sim_match_calib.C made with the arguments of the nominal response (condor/sim/match.sh, set nom,
 //   JES emf, rhonf, flat JER + UE term), which keeps ALL reco jets (calibrated pT >= 5 GeV) with their truth match index. The response
 //   pair trees cannot be used: they are built from the slimmed trees (matched reco jets only), so they have no combinatoric pairs.

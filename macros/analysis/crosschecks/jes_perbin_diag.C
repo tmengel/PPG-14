@@ -1,4 +1,4 @@
-// Diagnosis of the JES term of a run directory (2026-12-12, lead 23; question: why the per-bin weighting has 11.4 % JES in 0-10 % and the
+// Diagnosis of the JES term of a run directory (2026-12-12; question: why the per-bin weighting has 11.4 % JES in 0-10 % and the
 // x_J weighting 3 %). Diagnosis only, nothing is refit.
 //   root -l -b -q 'jes_perbin_diag.C("<dir x_J weighting>,<dir per-bin weighting>", "<out dir>", "<config>", <class>)'
 // For each directory and leading window r = 0..2, relative x_J shift of posJES and negJES against nominal (histo_opps::project_xj of

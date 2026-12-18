@@ -5,12 +5,12 @@
 // below it, a dotted line marks the measured pT,2 floor (10.07 GeV), and the acceptance reads "z-dependent acceptance,
 // |eta^jet| < 0.8 at z = 0" (the acceptance of the trees) instead of |eta^jet| < 0.7. old_look = true gives the v3 pages.
 //   root -l -b -q 'fiveidx_unfold_compare_v4.C+("Exclusive (nominal)=<run dir>;Inclusive=<run dir>","<binning_AA.config>","<outdir>",2,false)'
-// fiveidx_unfold_compare_v3.C (ppg14 lead 26, 2026-12-15): fiveidx_unfold_compare_v2.C with one addition for the p+p cross check: a run
+// fiveidx_unfold_compare_v3.C (2026-12-15): fiveidx_unfold_compare_v2.C with one addition for the p+p cross check: a run
 // directory given with the suffix "@0" is read with class index 0 in every pad (the p+p run has one class only; iterations 2), and the
 // pad label then reads "Au+Au ..., <class> and p+p". Everything else as v2.
-// fiveidx_unfold_compare_v3.C (ppg14 lead 26, 2026-12-15): fiveidx_unfold_compare_v1.C with the Bayes iteration of class 0 as the fourth argument
+// fiveidx_unfold_compare_v3.C (2026-12-15): fiveidx_unfold_compare_v1.C with the Bayes iteration of class 0 as the fourth argument
 // (iter0, default 2 = the 2 / 2 / 2 / 2 of the iteration scan; 3 reproduces v1).
-// fiveidx_unfold_compare_v3.C (ppg14 lead 26, 2026-12-15; CEO order 12-15, test of the response fill proposed in the five-index study).
+// fiveidx_unfold_compare_v3.C (2026-12-15, test of the response fill proposed in the five-index study).
 // Compares up to three unfolding run directories (nominal A1_scaled per-bin result and the test runs with the converted five-index
 // pair trees), all four classes, one wide page (four pads) per quantity:
 //   xj.pdf             unfolded x_J, leading 30-43.2 GeV, (1/N) dN/dx_J at the nominal iteration (3 / 2 / 2 / 2); bars = response toys (+)

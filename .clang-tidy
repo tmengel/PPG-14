@@ -2,7 +2,7 @@
 # list all checks: clang-tidy -checks='*' -list-checks
 # run checks on the cmd line: clang-tidy -checks='bugprone-*' *.cc (followed by all our includes, look it up in our wiki
 #
-# Disabled for full-analysis (2026-12-15, docs/CLEANUP_REPORT.md; deviations from the sPHENIX list):
+# Disabled here (2026-12-15, docs/CLEANUP_REPORT.md; deviations from the sPHENIX list):
 #   bugprone-reserved-identifier: the _NAME_C_ / _NAME_H_ include guards of the code standard
 #   hicpp-vararg: ROOT Form() is the idiom (488 uses)
 #   performance-inefficient-string-concatenation: setup strings built once

@@ -544,7 +544,7 @@ int comb_closure_plots( const std::string & mode,
         return e2 > 0 ? s * s / e2 : 0.;
     };
     // enough: sideband N_eff >= neffmin; for data also when the whole histogram has N_eff >= 2 neffmin (peripheral data: the sideband is nearly
-    // empty, the shape is not). Sim needs the sideband criterion: its peripheral back-to-back peak otherwise keeps sparse bins apart (Tanner 12-14: merge)
+    // empty, the shape is not). Sim needs the sideband criterion: its peripheral back-to-back peak otherwise keeps sparse bins apart (12-14: merge)
     auto enough_stat = [ & ]( TH1D * h ) { return side_neff( h ) >= neffmin || ( !sim && h -> GetEffectiveEntries() >= 2 * neffmin ); };
     std::vector< std::vector< std::pair< int, int > > > groups( ncl );
     std::ofstream gtxt( outdir + "/groups_" + tag + ".txt" );

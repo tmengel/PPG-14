@@ -1,9 +1,7 @@
 #ifndef _UNFOLD_SYS_V3_C_
 #define _UNFOLD_SYS_V3_C_
-// unfold_sys_v3.C (full-analysis, 2026-12-17, ppg14 worker 5): the FINAL systematic recipe of the A2W_AAJES_IS nominal. Tanner 12-17:
-// "Make a result with the "with or without term" as the prior uncertainty (no JEWEL or mirror)" and, after seeing it, "Great write that
-// down and we will do that". Port of desk03 results_a2w_20261216/unfold_sys_v3.C (per-bin part unchanged, includes through
-// <dijetana/...>), in the structure of unfold_sys_v2.C (same recipe on <x_J>, final x_J with stat and sys in one file). Supersedes
+// unfold_sys_v3.C (2026-12-17): the FINAL systematic recipe of the A2W_AAJES_IS nominal. The prior
+// uncertainty is the result with vs without the prior update (no JEWEL prior, no mirrored response). Per-bin part in the structure of unfold_sys_v2.C (same recipe on <x_J>, final x_J with stat and sys in one file). Supersedes
 // unfold_sys_v2.C (JEWEL prior + mirrored response), which is kept as a record.
 //   per bin  : total = JES (+) JER (+) comb (+) prior update, symmetric, in %;
 //              JES, JER = mean of the per-side envelopes h_rel_{jes,jer}_{up,dn} of <sysfile> (xjSystematics.C on the run, +-2.6 % and
@@ -13,11 +11,10 @@
 //   <x_J>    : over x_J 0.28-1 with bin centres (the definition of xjSystematics.C); the same rules on the <x_J> shifts of the
 //              variations, recomputed here from the run (JES / JER per-side envelopes, then mean of the two sides; comb as in
 //              xjSystematics.C; prior update = |<x_J>_PRIMER2_nominal - <x_J>_nominal|). <x_J> and stat quoted = those of <sysfile>.
-//   Not in the total (Tanner 12-17): JEWEL prior, mirrored response, comb non-closure (COMBPT2), iterations, UE term, response model,
-//   projection, parton tag. Caveat (desk03 quenched-truth closure, local_tests/l33_closure_tests_v2.C): the prior-update term is a lower
-//   bound of the 2+2 bias at the x_J extremes in 0-30 % (the update closes ~15-25 % of the distance to a strongly quenched truth).
+//   Not in the total (12-17): JEWEL prior, mirrored response, comb non-closure (COMBPT2), iterations, UE term, response model,
+//   projection, parton tag.
 // Inputs: the run directory (cwd-independent), x_J projection of h_flat_unfold_pt1pt2_<BAYES_ITERATIONS - 1>, truth pT1 30-43.2 GeV.
-// Outputs <outdir>/unfold_sys_v3.txt (per bin, the desk format), unfold_sys_v3_mean.txt (<x_J> table), unfold_sys_v3.root
+// Outputs <outdir>/unfold_sys_v3.txt (per bin, the original format), unfold_sys_v3_mean.txt (<x_J> table), unfold_sys_v3.root
 // (h_rel_{jes,jer,comb,prior_update,tot,stat}_cent<c> in %, h_xj_cent<c>, g_stat_cent<c>, g_sys_cent<c> absolute, TParameter means).
 //   root -l -b -q 'unfold_sys_v3.C+("<rundir>","<config>","<sysfile>","<outdir>")'
 #include <dijetana/read_binning.h>

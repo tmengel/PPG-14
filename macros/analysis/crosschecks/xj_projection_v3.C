@@ -11,7 +11,7 @@
 // kept inside the pad: smaller text, wider box. Numbers and the .txt body are those of v1. old_look = true draws the v1 legend.
 //   root -l -b -q 'xj_projection_v2.C("<run dir>","<outdir>","nominal",0.30,false)'
 // Driver: xj_projection_run_v1.sh. v1 header follows.
-// xj_projection_v1.C (ppg14 lead 26, 2026-12-15; Tanner's order of 12-15 ~02:00: finite-binning (pT1, pT2) -> x_J projection).
+// xj_projection_v1.C (2026-12-15: finite-binning (pT1, pT2) -> x_J projection).
 // First, cheap step: the truth x_J of the simulation filled directly (pT2 / pT1 per pair, h_truth_xj) against the x_J projected
 // from the binned truth (pT1, pT2) histogram as the analysis does (histo_opps::project_xj, h_xj_truth), same events, same
 // leading window (30-43.2 GeV), per class. Both from response_matrices/response_matrix_AA_cent_<c>_r03_<sys>.root of a run

@@ -1,12 +1,12 @@
-// dijet_ntuple_v2.C (full-analysis, 2026-12-17, ppg14 worker w1): port of desks/work-sphnxuser03/condor_aajes/macros/dijet_ntuple_aajes_v2.C, the macro that made the
-// A2W_AAJES_IS data (desk03_aaJES_20261217/data_v2; Tanner 2026-12-17). Only the function name and the include guard are renamed. Jet pT =
+// dijet_ntuple_v2.C (2026-12-17): port of condor_aajes/macros/dijet_ntuple_aajes_v2.C, the macro that made the
+// A2W_AAJES_IS data (desk03_aaJES_20261217/data_v2; 2026-12-17). Only the function name and the include guard are renamed. Jet pT =
 // c(class, pT0, f_EM) x pT0 with pT0 = calibrated pT / in-situ (jes_insitu_v3.root fJES_pa_R03 = 0.9311, via configs/analysis.config);
 // c = h_jes_corr_c<class> of output/calibrations/aa_residual_jes/aa_residual_jes_v1.root. Empty aajes_file: identical to dijet_ntuple.C.
-// dijet_ntuple_aajes_v2.C (desk work-sphnxuser03, 2026-12-17; Tanner: "This should be using the in-situ value from the file - not 0.935"): copy of
-// full-analysis macros/preprocessing/efficiency/dijet_ntuple.C (in-situ from configs/analysis.config, INSITU_SOURCE file: jes_insitu_v3.root fJES_pa_R03) with the Au+Au
+// dijet_ntuple_aajes_v2.C (2026-12-17: copy of
+// macros/preprocessing/efficiency/dijet_ntuple.C (in-situ from configs/analysis.config, INSITU_SOURCE file: jes_insitu_v3.root fJES_pa_R03) with the Au+Au
 // EM-fraction residual JES of l30_aa_jes_v1.C applied after the in-situ divisor: pT = c(class, pT0, f_EM) x pT0, pT0 = in-situ(calib);
-// c bilinear in h_jes_corr_c<class>, frozen at its 25 GeV value below 25 GeV. Empty aajes_file: identical to the full-analysis macro.
-// --- full-analysis header follows ---
+// c bilinear in h_jes_corr_c<class>, frozen at its 25 GeV value below 25 GeV. Empty aajes_file: identical to that macro.
+// --- header of that macro follows ---
 // Dijet candidates and calibrated inclusive-jet histograms from the analysis-tree segments of one run.
 // Input of the sub-leading jet efficiency (subleading_eff.C) and of the combinatoric studies.
 //

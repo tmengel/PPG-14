@@ -1,7 +1,7 @@
 #ifndef _PLOT_CENTCALIB_C_
 #define _PLOT_CENTCALIB_C_
 
-// plot_centcalib.C (ppg14 lead 24, 2026-12-13). Plots of centcalib_derive.C: the MBD charge of the nine recovered runs
+// plot_centcalib.C (2026-12-13). Plots of centcalib_derive.C: the MBD charge of the nine recovered runs
 // against their run-number neighbours before and after our own scale, the centrality distributions with the official, our
 // own and the nearest neighbour's calibration, mean sum E_T versus centrality and leading-jet events and dijet pairs per MB
 // event per analysis class, the fitted scales per run and the closure of the method on the neighbours.

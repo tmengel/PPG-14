@@ -1,6 +1,6 @@
 #ifndef _COMB_CLOSURE_ANA_C_
 #define _COMB_CLOSURE_ANA_C_
-// Reco-level closure of the combinatoric subtraction, analysis step (lead 23, 2026-12-12).
+// Reco-level closure of the combinatoric subtraction, analysis step (2026-12-12).
 // Input: the per-sample outputs of comb_closure_fill.C (condor/analysis/comb_closure.job), summed with their response weights;
 //   samples named in <exclude> (comma separated basenames, default jet5: the response drops jet5 to avoid its fake pairs) are skipped.
 // Procedure = makeUnfoldingHists.C (data, nominal config), per class c and reco bin (i, j):

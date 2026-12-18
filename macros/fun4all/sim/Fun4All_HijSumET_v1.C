@@ -1,7 +1,7 @@
 #ifndef _FUN4ALL_HIJSUMET_V1_C_
 #define _FUN4ALL_HIJSUMET_V1_C_
 
-// HIJING-only reco sum E_T per embedded event from one embedded DST (Tanner's order of 12-13, step 4).
+// HIJING-only reco sum E_T per embedded event from one embedded DST (12-13, step 4).
 // Same tower state as the tree maker Fun4All_DijetTree_Embed_v2.C up to the retowering, without HijingTowerScale:
 //   EmcalMask (data run 54424, as the embed_v002 campaign) on TOWERINFO_CALIB_CEMC -> HijStatusCopy (status of the
 //   combined towers onto TOWERINFO_CALIB_HIJ_*) -> RetowerCEMC for TOWERINFO_CALIB and TOWERINFO_CALIB_HIJ with the

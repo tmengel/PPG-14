@@ -1,7 +1,7 @@
 #ifndef _CENTCALIB_SKIM_C_
 #define _CENTCALIB_SKIM_C_
 
-// centcalib_skim.C (ppg14 lead 24, 2026-12-13). Skim for our own centrality calibration of the nine recovered runs
+// centcalib_skim.C (2026-12-13). Skim for our own centrality calibration of the nine recovered runs
 // (54677 ... 54798): one flat tree "C" per input list with what is needed to re-assign the class offline and to compare
 // sum E_T and jet yields per class. Reading the analysis trees is I/O bound (~15 s per file on tg01), so they are read once.
 // Values (in-situ divisor, |z| cut, jet pT range): configs/analysis.config.

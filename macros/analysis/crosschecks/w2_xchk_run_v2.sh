@@ -2,8 +2,8 @@
 # w2_xchk_run_v2.sh: the cross checks of the A2W_AAJES_IS nominal as x_J distributions with a ratio to the nominal (w2_xchk_xj_v2.C),
 # per class: projection (direct x_J unfolding, x3 finer bins), bunch (main bunch, +-5 ns satellites), inclusive pairs, flavor (qq,
 # qg + gg, qq share 38 %). Note figures fig/aajes_is_20261217/legfix_v2/xchk_{projection,bunch,inclusive,flavor}_cent<c>.pdf.
-# Ported from the ppg14 working area (2026-12-17); only the paths changed: the run base is an argument instead of the desk run, the
-# cross-check runs are read from XCHK_STORE (default ${N}/w2_aajes_crosschecks_20261217, the w2 chain of 12-17; read only).
+# Ported from the development repository (2026-12-17); only the paths changed: the run base is an argument instead of the development run, the
+# cross-check runs are read from XCHK_STORE (default ${N}/w2_aajes_crosschecks_20261217; read only).
 #   macros/analysis/crosschecks/w2_xchk_run_v2.sh <run base> <outdir> [checks: proj bunch incl flavor]
 #     <run base>  name below output/unfolding, or an absolute path (e.g. the stored run ${FINAL_STORE}/runs/<name>); read only
 #     <outdir>    PDFs and xchk_means.txt (XCHK lines)

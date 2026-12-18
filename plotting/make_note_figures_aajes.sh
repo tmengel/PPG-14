@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# make_note_figures_aajes.sh: the note figures of the A2W_AAJES_IS nominal that worker 3 and the note worker made on 12-17 from the
-# stored run, without any unfolding. Ported from the ppg14 working area (slides/notefigs_aajes_w3_20261217/SOURCES.md and
+# make_note_figures_aajes.sh: the note figures of the A2W_AAJES_IS nominal made on 12-17 from the
+# stored run, without any unfolding. Ported from the development repository (slides/notefigs_aajes_w3_20261217/SOURCES.md and
 # macros/analysis/figures/note_comb_nc_aajes_v1.sh); only the paths changed.
 #   plotting/make_note_figures_aajes.sh <run base> <outdir> [steps]
 #     <run base>  name below output/unfolding, or an absolute path (e.g. the stored run ${FINAL_STORE}/runs/<name>); read only

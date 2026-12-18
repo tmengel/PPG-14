@@ -1,4 +1,4 @@
-// unfoldData_noempty_v2_AA.cxx (ppg14 CEO, 2026-12-17): unfoldData_noempty_AA.cxx of this candidate; JES_INSITU_SIGN = +-1 in the
+// unfoldData_noempty_v2_AA.cxx (2026-12-17): unfoldData_noempty_AA.cxx of this candidate; JES_INSITU_SIGN = +-1 in the
 // config names the outputs posINSITU / negINSITU (response from createResponse_exclusive_v2_AA.cxx).
 #include <TEnv.h>
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# HIJING truth sum E_T of the HIJING events under the 10 embedding samples (step 4a of 12-13, ppg14 lead 25; copy of mdc2_mb_truth_v1.sh, lead 24).
-# v2 (12-13, lead 24 / Tanner: truth sum E_T = "the sum eT of the particles in the towers"): hijing_truth_sumet_v2.C, adds et_truth_vtx[3] (vertex-projected tower acceptance; use [1]) and vtx_z. v1 jobs (clusters 1027840/41) removed before they started.
+# HIJING truth sum E_T of the HIJING events under the 10 embedding samples (step 4a of 12-13; copy of mdc2_mb_truth_v1.sh).
+# v2 (12-13: truth sum E_T = the sum E_T of the particles in the towers): hijing_truth_sumet_v2.C, adds et_truth_vtx[3] (vertex-projected tower acceptance; use [1]) and vtx_z. v1 jobs (clusters 1027840/41) removed before they started.
 # One job = 400 G4Hits DSTs (lines 400 x job + 1 ... of lists/sim/hijsumet_v1/g4hits_embed_segments.list = the 18329 run-31 HIJING
 # segments used by the embedding), ~3 s each (only PHHepMCGenEventMap and EventHeader are read). Join (12-13, checked beyond segment 49): HIJING segment = embedded or MDC2 tree segment / 2 and event_id = evtseq; evtseq alone repeats every 50 segments. The macro
 # macros/preprocessing/ue_smearing/hijing_truth_sumet_v2.C is compiled standalone with g++ (cling fails on a HepMC2/HepMC3 dictionary clash).

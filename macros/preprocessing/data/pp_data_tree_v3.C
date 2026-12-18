@@ -1,8 +1,8 @@
-// v3 (ppg14 CEO, 2026-12-17; Tanner approved "Run p+p with the data pT shifted by +-2.6 %"): v2 with a last argument scale (default 1) that
+// v3 (2026-12-17: v2 with a last argument scale (default 1) that
 // multiplies the data jet pT after the in-situ division, for the JES variation of the p+p reference (1.026, 0.974). Nothing else changed.
-// v2 (ppg14 CEO, 2026-12-17; Tanner: "The p+p results will need to be re-unfolded from Dans tree", "same binning"): v1 with the in-situ
+// v2 (2026-12-17: v1 with the in-situ
 // factor of the A2W_AAJES_IS nominal, pT / 0.9311 (jes_insitu_v3.root), instead of 0.935. Nothing else changed.
-// p+p cross check (ppg14 lead 26, 2026-12-15): the p+p dijet skim of D. Lis (read only, tree "ttree", R = 0.3 branches *_3)
+// p+p cross check (2026-12-15): the p+p dijet skim of D. Lis (read only, tree "ttree", R = 0.3 branches *_3)
 // -> a tree "T" in the format the Au+Au data stage (makeUnfoldingHists_v3.C and its p+p copy) reads.
 // Event selection as in his unfoldXJ.cxx / dijetfinder.cc: jet trigger (gl1_scaled bit 18 or 34), mbd_hit == 1, MBD vertex
 //   defined, timing |calib_lead_time| < 6 and |calib_lead_time - calib_delta_time| < 3. The vertex cut is left to the data stage.

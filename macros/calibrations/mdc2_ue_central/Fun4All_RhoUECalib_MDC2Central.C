@@ -1,7 +1,7 @@
 #ifndef FUN4ALL_RHOUECALIB_MDC2CENTRAL_C
 #define FUN4ALL_RHOUECALIB_MDC2CENTRAL_C
 
-// UE calibration of the MDC2 jet samples on the CENTRAL run-31 minimum-bias HIJING towers (2026-12-09, lead 9).
+// UE calibration of the MDC2 jet samples on the CENTRAL run-31 minimum-bias HIJING towers (2026-12-09).
 // Replaces the payloads made on our own pass-2 DSTs (output/calibrations/sim/rho_cand4_mdc2_scaled_20261206): those towers have
 // no CEMC_MC_RECALIB and 546 bad EMCal towers, the central jet DSTs the jet trees are made from have the recalibration and the
 // central hot map (337 towers; provenance/mdc2_remake_20261209/). Copy of jstg03 perf_final_RhoUECalib_SimMB.C (steps ue2, ue,

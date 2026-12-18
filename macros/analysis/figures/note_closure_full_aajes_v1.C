@@ -1,10 +1,10 @@
-// note_closure_full_aajes_v1.C (ppg14 worker 3, 2026-12-17): note figure closure_FULL_cent<c>.pdf for the nominal A2W_AAJES_IS.
+// note_closure_full_aajes_v1.C (2026-12-17): note figure closure_FULL_cent<c>.pdf for the nominal A2W_AAJES_IS.
 // Full closure: the simulation unfolded (2 Bayes iterations, index 1) with its own response against its truth, x_J projection of
 // the measurement region (30.0 < pT,1 < 43.2 GeV), with the ratio. Ratio 1 by construction up to the prior and the weights.
 // Closure section of crosschecks/overview_plots_lead26_v2.C (FULL only), pointed at the outputs of condor/analysis/closure_aajes_w3_v1.sh.
 // Inputs: closuredir/cent<c>/response_matrices/response_matrix_AA_cent_<c>_r03_FULL_nominal.root; binning config of the nominal.
 // Output: outdir/closure_FULL_cent<c>.pdf and outdir/closure_FULL_ratios.txt.
-// Run with macros/analysis/unfolding of full-analysis in ROOT_INCLUDE_PATH:
+// Run with macros/analysis/unfolding in ROOT_INCLUDE_PATH:
 //   root -l -b -q 'note_closure_full_aajes_v1.C("<closuredir>", "<config>", "<outdir>")'
 #ifndef _NOTE_CLOSURE_FULL_AAJES_V1_C_
 #define _NOTE_CLOSURE_FULL_AAJES_V1_C_

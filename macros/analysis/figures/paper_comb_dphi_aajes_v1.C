@@ -1,11 +1,11 @@
 #ifndef _PAPER_COMB_DPHI_AAJES_V1_C_
 #define _PAPER_COMB_DPHI_AAJES_V1_C_
-// paper_comb_dphi_aajes_v1.C (2026-12-17, ppg14 worker 4): delta-phi figures of the combinatoric subtraction for the paper draft
+// paper_comb_dphi_aajes_v1.C (2026-12-17): delta-phi figures of the combinatoric subtraction for the paper draft
 // (paper/body.tex, Fig. comb_result) remade with the final result A2W_AAJES_IS.
 // Layout and content follow the old figure (D. Lis, drawCOMBModulation_AA_v2.C, Sept. 2025): raw exclusive pairs, flow-modulated
 // background, |Delta eta| > 0.8 inclusive pairs, subtracted exclusive pairs and their variations in the signal region, signal and
 // flow-normalisation regions; pT,1 >= 25.0 GeV, pT,2 >= 8.4 GeV summed; panel tag "(a) : 0-10 %".
-// The background is that of the current method, rebuilt exactly as in full-analysis/plotting/note/note_comb_dphi.C (mode
+// The background is that of the current method, rebuilt exactly as in plotting/note/note_comb_dphi.C (mode
 // "modulation"): shape 1 + 2 v22 cos 2x + 2 v33 cos 3x with v22, v33 from the FLOW_A2/A3_TREND keys at the centre of each
 // pT,2 bin, level from the exclusive pairs in the sideband 0.8-2.5, built per (pT,1, pT,2) bin and summed. Differences to the old figure:
 //   - no "Nominal fit" of the inclusive pairs (the current method takes v22, v33 from the trends, not from a fit of these pairs);
@@ -15,7 +15,7 @@
 //   - label "#it{#bf{sPHENIX}} Internal", axis "Pairs / (pi/32)", y maximum raised so that labels and legend sit above the data
 // Inputs : histdir  <run>/A1_scaled/perbin/one_update_perbin/unfolding_hists: unfolding_hists_preload_AA_cent_<c>_r03_nominal.root
 //                   (h_dphi_exclusive_<i>_<j>, h_dphi_eta_inclusive_<i>_<j>)
-//          confdir  full-analysis/configs/unfolding_aajes_is: binning_AA.config, binning_<VAR>_AA.config
+//          confdir  configs/unfolding_aajes_is: binning_AA.config, binning_<VAR>_AA.config
 // Outputs: <outdir>/dphi_COMB_modulation_AA_cent_<c>_r03<suffix>.pdf
 //   root -l -b -q 'paper_comb_dphi_aajes_v1.C("unfolding_hists","configs/unfolding_aajes_is","out","_aajes_20261217")'
 #include <sPhenixStyle.C>

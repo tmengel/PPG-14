@@ -2,7 +2,7 @@
 # closure_half_v2.sh (PPG-14, 2026-12-18): v1 with l22_mirror_closure_v3.C (figure with the simulation-truth closure only).
 # closure_half_v1.sh (PPG-14, 2026-12-17): closure test of the full chain on independent simulation halves (l22_mirror_closure_v3.C), note
 # figures legfix_v2/closure_half_cent<c>.pdf (= <outdir>/l22_mirror_closure_cent<c>.pdf) and the numbers of l22_mirror_closure.txt.
-# The driver of the note run (w2 chain, output ${N}/w2_aajes_crosschecks_20261217/closure_half_sle_data_v2_legfix) was a command line; this
+# The driver of the note run (output ${N}/w2_aajes_crosschecks_20261217/closure_half_sle_data_v2_legfix) was a command line; this
 # script is that call with the inputs as arguments.
 #   macros/analysis/crosschecks/closure_half_v2.sh <even dir> <odd dir> <SLE file> <published sys file> <outdir>
 #     <even dir>, <odd dir>  the halves of condor/sim/kappasim_A2wv16.sh (${CC_STORE}/even, /odd). Note run:

@@ -1,4 +1,4 @@
-// Reco-level control plots of a run directory (2026-12-12, lead 23): data after combinatoric subtraction (h_data_flat_pt1pt2 of
+// Reco-level control plots of a run directory (2026-12-12): data after combinatoric subtraction (h_data_flat_pt1pt2 of
 // unfolding_hists/unfolding_hists_AA_cent_<c>_r03_nominal.root, the input of the unfolding) against the reco projection of the stitched
 // response (h_reco_flat_pt1pt2 of response_matrices/response_matrix_AA_cent_<c>_r03_nominal.root; the sub-leading efficiency is folded into
 // the response, so both are at the same level). Shapes only, each normalized to unit area in the plotted range.

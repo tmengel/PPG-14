@@ -1,8 +1,8 @@
 #ifndef _PAPER_XJ_AAJES_V2_C_
 #define _PAPER_XJ_AAJES_V2_C_
-// paper_xj_aajes_v2.C (2026-12-17, ppg14 CEO): v1 with the p+p reference given by ppfile in the same object names; used with
+// paper_xj_aajes_v2.C (2026-12-17): v1 with the p+p reference given by ppfile in the same object names; used with
 // pp_final_hists_aajes.root of note_pp_compare_aajes_v1.C (p+p re-unfolded with pp_unfold_v2.sh; boxes = JER only). Text of v1:
-// paper_xj_aajes_v2.C (2026-12-17, ppg14 worker 4): x_J figures of the paper draft (paper/body.tex, Figs. xj_result,
+// paper_xj_aajes_v2.C (2026-12-17): x_J figures of the paper draft (paper/body.tex, Figs. xj_result,
 // jewel_result, hybrid_result) remade with the final result A2W_AAJES_IS. Layout and content follow the old figures
 // (D. Lis, drawFinalUnfold_AA.C, Sept. 2025): same series, colours, markers, theory curves and legends; only the data changed.
 // Differences to the old figures:

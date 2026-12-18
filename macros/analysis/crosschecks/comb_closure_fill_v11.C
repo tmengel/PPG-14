@@ -2,15 +2,15 @@
 #define _COMB_CLOSURE_FILL_V11_C_
 // comb_closure_fill_v11.C (PPG-14, 2026-12-17): verbatim port of comb_closure_fill_v11desk.C, the fill
 // of the A2wv16 closure halves (condor/sim/kappasim_A2wv16.sh). Changed: function and guard names, and read_binning.h is found through
-// ROOT_INCLUDE_PATH (macros/analysis/pp; identical to the header the desk used). Original header below.
-// v11desk (desk work-sphnxuser03, 2026-12-16 evening): v10desk + CC_CENTMODE=3 = the 12-16 response weighting: centrality CLASS CUT x z-vertex
+// ROOT_INCLUDE_PATH (macros/analysis/pp; identical to the header of the original run). Original header below.
+// v11desk (2026-12-16 evening): v10desk + CC_CENTMODE=3 = the 12-16 response weighting: centrality CLASS CUT x z-vertex
 //   x sum-E_T reweight of the run directory (as createResponse DESK_RESP_WEIGHT=classsumet); for the A2w halves (HIJING-only sum E_T in the
 //   matched tree, reweights of the MIRROR_A2WN run). Other modes unchanged.
-// v10desk (desk work-sphnxuser03, 2026-12-16; Tanner: "Can you submit that test to condor", the embedded METHOD CLOSURE of the mirrored
+// v10desk (2026-12-16, the embedded METHOD CLOSURE of the mirrored
 //   response): v9desk with an event split, env CC_PARITY = 0 keeps the even, 1 the odd entries of the matched tree (unset: all). The even
 //   half builds the response, the odd half is the pseudo-data (statistically independent). Nothing else changes; the sample weights are
 //   those of the whole sample in both halves (shapes only are compared).
-// v9desk (desk work-sphnxuser03, 2026-12-15; Tanner: "Try it", the go / no-go of putting the correlated pairs into the response):
+// v9desk (2026-12-15, the go / no-go of putting the correlated pairs into the response):
 //   comb_closure_fill_v8.C plus a response built from ALL reco jets (the reco pair exactly as the data, unmatched legs included) with
 //   the uncorrelated part removed the way the data removes it: per class, h_resp_win_c<c> (exclusive pairs with dphi > 7pi/8) and
 //   h_resp_sb_c<c> (0.8 < dphi < 2.5), x = reco cell i * nbins + j, y = truth cell; the response is win - r x sb with r the template
@@ -36,23 +36,23 @@
 //     h_drst_sig_c<c>_<j>, h_drst_sb_c<c>_<j>: dR(l2, P) x status of the non-M12 pairs in the signal window (dphi > 7pi/8) and the
 //       sideband (0.8 < dphi < 2.5), summed over the leading bins; dR = 9.5 when there is no partner.
 //   Matching radius of the tree: 0.75 R = 0.225 (sim_match_calib_v3.C, greedy in truth pT).
-// v7 (comb worker, 2026-12-14): v6 plus an event cut against single-pair weight spikes (Tanner 12-14: "Remove the problematic single
-//   pairs and one event spike ... reinclude jet5"): an event is dropped when the leading reco jet pT,1 > CC_MAXRATIO x truth-leading pT
+// v7 (2026-12-14): v6 plus an event cut against single-pair weight spikes:
+//   an event is dropped when the leading reco jet pT,1 > CC_MAXRATIO x truth-leading pT
 //   (default 2.5; 0 = off). These are low-pT-hat events whose leading reco jet is a UE fluctuation (often unmatched or matched to a
 //   < 1 GeV truth jet); they get the large weight of a low sample and fill single pairs. The genuine jets of jet10 / jet10m have
 //   pT,1 / truth leading <= 2.1 (event dump, 4 files each). h_cut counts the events with a leading jet >= reco_lead before / after the cut;
 //   the 10 largest weights per pair after the cut are printed. CC_MAXRATIO=0: v6 exactly.
-// v6 (comb worker, 2026-12-14): v5 plus CC_CENTMODE=2 = the A2w weight of createResponse_exclusive_v5_AA.cxx (RESP_EVENT_WEIGHT=centsumet;
-//   Tanner 12-14: "Apply the ppg22 sum eT weight to your delta phi plots"): centrality cut and z-vertex x centrality residual weights as
-//   CC_CENTMODE=1, times w_PPG22( sumeT ) from the min-bias table CC_PPG22_FILE (default lead 24's ue_mb_mb_unscaled_weight.txt, column w),
+// v6 (2026-12-14): v5 plus CC_CENTMODE=2 = the A2w weight of createResponse_exclusive_v5_AA.cxx (RESP_EVENT_WEIGHT=centsumet):
+//   centrality cut and z-vertex x centrality residual weights as
+//   CC_CENTMODE=1, times w_PPG22( sumeT ) from the min-bias table CC_PPG22_FILE (default the ue_mb_mb_unscaled_weight.txt, column w),
 //   bins with >= CC_PPG22_MINSIM (20) sim entries, end bins outside, nearest used bin in a gap (same lookup as the response). The matched
 //   tree must come from sim_match_calib_v10.C with the HIJING-only sum E_T friends, so that its sumeT is the HIJING sum E_T.
 //   CC_CENTMODE unset / 1: v5 exactly.
-// v5 (comb worker, 2026-12-13): v4 plus the centrality-weight mode of the unscaled-tower response (environment CC_CENTMODE=1, as
+// v5 (2026-12-13): v4 plus the centrality-weight mode of the unscaled-tower response (environment CC_CENTMODE=1, as
 //   RESP_EVENT_WEIGHT=cent of createResponse_exclusive_v3_AA.cxx): the simulation is cut to the class by its own centrality (branch cent,
 //   class edges of the config) and the weight is sample weight x z-vertex reweight x centrality reweight (centrality/centrality_reweight_AA_cent_<c>_r03_nominal.root,
 //   h_centrality_reweight); no sum-ET weight. Without CC_CENTMODE it is v4 exactly (sum-ET mode).
-// Reco-level closure of the combinatoric subtraction, fill step v4 (comb worker, 2026-12-12): comb_closure_fill_v3.C plus an INJECTED FLOW.
+// Reco-level closure of the combinatoric subtraction, fill step v4 (2026-12-12): comb_closure_fill_v3.C plus an INJECTED FLOW.
 //   One simulation sample per call. With scale 0 the output is identical to v3 (check). For scale s > 0 the weight of every uncorrelated pair
 //   is multiplied by 1 + 2 v22 cos 2dphi + 2 v33 cos 3dphi with v22,v33 = s x (data trend of the config, FLOW_A2/A3_TREND_C<c> in pT of the
 //   sub-leading jet of the pair, clamped to 0..0.5): the eta-gap pairs (all of them, as the data fit treats them) and the exclusive pairs with
@@ -60,7 +60,7 @@
 //   applied on top of the flow the simulation already has, so the injected increment is the difference to scale 0. One pass fills all scales
 //   given in <scales> (comma separated, default 0,1,2); histograms get the suffix _s<k>, k = position in the list.
 //   (Original v3 header follows.)
-// Reco-level closure of the combinatoric subtraction, fill step (lead 23, 2026-12-12). One simulation sample per call.
+// Reco-level closure of the combinatoric subtraction, fill step (2026-12-12). One simulation sample per call.
 // Input: the matched tree of sim_match_calib_v3.C made with the nominal arguments of the FULL response sets (cand_match_v3.sh, set nom,
 //   JES emf, rhonf, sigma 0.107 + UE term), which keeps ALL reco jets (calibrated pT >= 5 GeV) with their truth match index. The response
 //   pair trees cannot be used: they are built from the slimmed trees (matched reco jets only), so they have no combinatoric pairs.

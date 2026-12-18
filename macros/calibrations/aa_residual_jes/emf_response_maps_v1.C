@@ -1,12 +1,12 @@
-// emf_response_maps_v1.C (full-analysis, 2026-12-17, ppg14 worker w1): verbatim port of desks/work-sphnxuser03/local_tests/l28_emf_maps_v1.C
+// emf_response_maps_v1.C (2026-12-17): verbatim port of local_tests/l28_emf_maps_v1.C
 // (only the function name and the include guard renamed). Response maps of the A2w simulation per class, truth-pT bin and reco EM fraction;
-// input of aa_residual_jes_v1.C. Batch: not ported; desk03 ran it with condor_prior/emfmap.job (emfmap_job.sh, one sample part per job) and
+// input of aa_residual_jes_v1.C. Batch: not ported; it was run with condor_prior/emfmap.job (emfmap_job.sh, one sample part per job) and
 // merged the parts; the merged maps are stored as output/calibrations/aa_residual_jes/emf_response_maps_merged_v1.root. Original header follows.
-// l28_emf_maps_v1.C (desk work-sphnxuser03, 2026-12-17; Tanner: "Do (a) and (b). We also have jet30 samples too"): l27 with a prefix argument
+// l28_emf_maps_v1.C (2026-12-17: l27 with a prefix argument
 // (embed_v3 or mdc2_v4 skims) and, for (b), the reco EM fraction of the matched jets per RECO calibrated-pT bin (h_emf_reco_c<c>_p<p>, same pT
 // bins), plus R vs truth pT per EM-fraction bin for the numerical inversion of (a) (h_R_c<c>_p<p>_all, as l27). Matched truth jets only (no fakes).
-// Base: l27_qg_response_v1.C (desk work-sphnxuser03, 2026-12-17; Tanner: "Please also look at the jet response for q and g tagged jets in the
-// simulation. Do we have the MC stats to derive an Au+Au emfrac dependent JES calibration and JER directly?"): jet response of the embedding
+// Base: l27_qg_response_v1.C (2026-12-17):
+// jet response of the embedding
 // (A2w: embed_v002_unscaled skims) per centrality class, truth pT bin, flavour (truth_jet_flavor: 1-6 quark, 21 gluon) and reco EM fraction.
 // Truth jets |eta| < 0.7 with truth pT in [ptlo, pthi) (the range this pT-hat sample covers), matched to the closest reco jet (rhonf, E > 0,
 // unsub E > 0) within dR < 0.225; response R = calibrated pT (rhonf_jet_calib_emfrac_pT, unsmeared) / truth pT. Output: h_R_c<c>_p<p>_<flav>

@@ -1,4 +1,4 @@
-// direct_xj_unfold_v1.C (ppg14 lead 26, 2026-12-15; CEO 04:56, Tanner's order "finite binning pt1pt2 projection to xj uncertainty").
+// direct_xj_unfold_v1.C (2026-12-15).
 // Unfolds the NOMINAL data onto the direct truth of createResponse_exclusive_v11_AA.cxx: every nominal truth cell (pT1 bin, pT2 bin)
 // split in two by the x_J bin edge that crosses it, so that x_J is read off without sharing a cell half / half between two bins.
 //   direct response : h_direct_response, h_direct_truth of response_matrix_AA_cent_<c>_r03_PRIMER2_nominal.root of a v11 run on the

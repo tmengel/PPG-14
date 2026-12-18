@@ -1,7 +1,7 @@
-// hijing_truth_sumet_v2.C (ppg14 lead 24, 2026-12-13)
-// HIJING truth sum E_T per event for the truth -> reco sum E_T map in minimum bias (Tanner's order of 12-13, step 2).
-// v2 = v1 plus the VERTEX-PROJECTED tower acceptance (Tanner 12-13: "The truth sum eT should just be the sum eT of the particles in the
-// towers. not the whole event."). v1 accepted |eta_p| < 1.1 with eta_p of the momentum, i.e. as seen from the origin; for z_vtx != 0 that
+// hijing_truth_sumet_v2.C (2026-12-13)
+// HIJING truth sum E_T per event for the truth -> reco sum E_T map in minimum bias (12-13, step 2).
+// v2 = v1 plus the VERTEX-PROJECTED tower acceptance (12-13: the truth sum E_T is the sum E_T of the particles in the
+// towers, not of the whole event). v1 accepted |eta_p| < 1.1 with eta_p of the momentum, i.e. as seen from the origin; for z_vtx != 0 that
 // is not the set of particles that point into the towers. v2 adds:
 //   vtx_z = z of the collision vertex [cm] (PHHepMCGenEvent::get_collision_vertex, cm) and
 //   et_truth_vtx[3] = sum of E/cosh(eta_p) of the particles whose straight line from the production vertex (collision vertex + HepMC
@@ -13,7 +13,7 @@
 // Output: tree "H" (seg = segment number parsed from the file name, ient = entry in the file, evtseq = EventHeader sequence,
 //         embid = embedding id of the GenEvent used, b = impact parameter [fm], npart, et_truth [GeV], et_truth_lay[3] = the same in the
 //         EMCal / IHCal acceptances below, nfs = number of particles summed).
-// Definition of the truth sum E_T (agreed with lead 25, identical in the jet samples):
+// Definition of the truth sum E_T (identical in the jet samples):
 //   the HIJING GenEvent (minimum bias: the only one, embedding id 0; embedded samples: the background HIJING event, not the PYTHIA one),
 //   final-state particles (HepMC status 1), all species except neutrinos (|pdg| 12, 14, 16), no pT or E threshold,
 //   |eta| < 1.1 with eta of the particle momentum (vertex independent), E_T = E / cosh(eta) (= E sin(theta), the reco calc_sumeT form).

@@ -1,8 +1,8 @@
 #ifndef _CENTCALIB_DERIVE_C_
 #define _CENTCALIB_DERIVE_C_
 
-// centcalib_derive.C (ppg14 lead 24, 2026-12-13). Our own centrality calibration of the nine recovered runs, from the
-// skims of centcalib_skim.C (tree C). Tanner 12-13: "Can you make your own cent calibs? Or use neighboring runs."
+// centcalib_derive.C (2026-12-13). Our own centrality calibration of the nine recovered runs, from the
+// skims of centcalib_skim.C (tree C).
 //
 // Why: the nine runs got the older, single-class CentralityScale / Centrality / CentralityVertexScale payloads in calo004
 // (divisions 1769 vs 1833 at 1 %, no classes 99-100, 10 instead of 22 vertex bins, hit cut |t| < 20 ns instead of the
@@ -16,7 +16,7 @@
 // inside 0-60 % so that the peripheral content of the run does not enter) matches the reference; then an event gets
 // p = S_z(s Q) and the class c = the smallest c with F_z(c) >= p (official convention: class c = (c-1, c] %).
 //   own : s fitted per run (nine runs, each neighbour against the other six, each run of the 118 sample)
-//   nn  : Tanner's alternative, the calibration of the nearest neighbour taken as is: its S_z and F_z, s = 1
+//   nn  : the alternative, the calibration of the nearest neighbour taken as is: its S_z and F_z, s = 1
 // Events: bunch class 0-2 (main, -5 ns, +5 ns); the analysis classes are cent in [0,10), [10,30), [30,50), [50,90) as in
 // the run validation (with class c = (c-1, c] % this is 0-9, 9-29, 29-49, 49-89 %: noted in the deck).
 // Output: histograms (charge, class distributions, sum E_T profiles, MB / leading-jet / pair counts per analysis class) and

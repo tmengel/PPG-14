@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# targets_v2.sh (ppg14 CEO, 2026-12-17): targets_v1.sh with production/weights/l21_response_targets_v2.C, which reads the flow trend of the fallback
+# targets_v2.sh (2026-12-17): targets_v1.sh with production/weights/l21_response_targets_v2.C, which reads the flow trend of the fallback
 # template from a trend file (third argument) instead of the stored trend2 constants. The sum-E_T data target of the response weight on a data input.
-# Usage: targets_v2.sh <unfold_input.root> <output.root> <trend file>; the log goes next to the output (<output>.txt, as the desk's data_targets_signal_v1.txt).
+# Usage: targets_v2.sh <unfold_input.root> <output.root> <trend file>; the log goes next to the output (<output>.txt, as the original data_targets_signal_v1.txt).
 set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 IN=${1:?Usage: targets_v2.sh <input> <output> <trend file>}; OUT=${2:?output}; TREND=${3:?trend file}

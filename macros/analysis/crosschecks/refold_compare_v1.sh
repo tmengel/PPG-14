@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # refold_compare_v1.sh (PPG-14, 2026-12-17): note figures refold_w30-36_excl_incl.pdf, refold_w36-43_excl_incl.pdf (and refold_compare.txt):
 # refolded / measured against reco pT,2 for the nominal (exclusive pairs) and the inclusive-measurement run, with fiveidx_unfold_compare_v4.C.
-# Worker 2 (12-17) ran fiveidx_unfold_compare_v3.C on the desk copy of the run; this driver reads the stored run instead (same histograms).
+# fiveidx_unfold_compare_v3.C was run (12-17) on a copy of the run; this driver reads the stored run instead (same histograms).
 #   macros/analysis/crosschecks/refold_compare_v1.sh <run base> <outdir> [inclusive run dir]
 #     <run base>  name below output/unfolding, or an absolute path (the stored run ${N}/a2w_aajes_is_20261217/runs/aajes_is_20261217); read only
 #     <outdir>    new directory; gets xj, refold_w30-36, refold_w36-43, prior_pythia, fake_frac, miss_frac .pdf, compare.txt and the two
