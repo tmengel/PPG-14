@@ -1,0 +1,16 @@
+# proj_correction_pp_v1.job: the projection unfoldings (direct, x2, x3) of the five p+p variants (proj_correction_pp_v1.sh):
+# 1 job of about 40 min. Outputs in $PROJ_OUT/pp/<method>/vars; then macros/analysis/crosschecks/proj_correction_v2.C.
+# Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis", with PP_STORE, PP_OUT and PROJ_OUT set:
+#   condor_submit proj_correction_pp_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/proj_correction_pp_v1.sh
+Arguments      = ""
+getenv         = PP_STORE, PP_OUT, PROJ_OUT
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_proj_correction_pp_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_pp_v1.out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_pp_v1.err
+Log            = /tmp/condorjob-tmengel.log
+Queue 1

@@ -1,0 +1,16 @@
+# proj_correction_stat_v1.job: toys for the statistical uncertainty of the binning-corrected result, the four Au+Au classes and
+# p+p in one job (proj_correction_stat_v1.sh): 1 job of about 25 min, below 1 GB. Outputs in $PROJ_OUT/stat_v1.
+# Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis":
+#   condor_submit proj_correction_stat_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/proj_correction_stat_v1.sh
+Arguments      = "'0 1 2 3 pp' 200 100"
+getenv         = PROJ_NOM_RUN, PROJ_OUT, PP_OUT
+request_memory = 2GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_proj_correction_stat_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_stat_v1.out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_stat_v1.err
+Log            = /tmp/condorjob-tmengel.log
+Queue

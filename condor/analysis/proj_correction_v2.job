@@ -1,0 +1,18 @@
+# proj_correction_v2.job: the projection unfoldings (direct, x2, x3) of the nominal and the 14 results of the systematic
+# uncertainty for one centrality class per job (proj_correction_v2.sh): 4 jobs of about 50 min, 2.2 GB used. Outputs in
+# $PROJ_OUT/<method>/vars; then macros/analysis/crosschecks/proj_correction_v2.C.
+# Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis":
+#   condor_submit proj_correction_v2.job            (classes="0 1 2" for a subset)
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/proj_correction_v2.sh
+Arguments      = "$(cls)"
+getenv         = PROJ_NOM_RUN, PROJ_OUT, AUAU_DATA_FILE, UNFOLD_EFF_FILE, UNFOLD_SIM_BASE
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_proj_correction_v2
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_v2_c$(cls).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_v2_c$(cls).err
+Log            = /tmp/condorjob-tmengel.log
+classes        = 0 1 2 3
+Queue cls in ($(classes))

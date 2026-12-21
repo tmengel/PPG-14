@@ -17,17 +17,25 @@ record of how the trees were made and are not part of the rerun).
 
 ## Result
 
-`<x_J>` over 0.28 < x_J < 1, truth leading jet 30-43.2 GeV, +- stat +- sys:
+`<x_J>` over 0.28 < x_J < 1, truth leading jet 30-43.2 GeV, +- stat +- sys, after the binning correction of the projection:
 
 | 0-10 % | 10-30 % | 30-50 % | 50-90 % | p+p |
 |---|---|---|---|---|
-| 0.5754 +- 0.0071 +- 0.0360 | 0.6594 +- 0.0054 +- 0.0098 | 0.7031 +- 0.0059 +- 0.0038 | 0.7298 +- 0.0081 +- 0.0074 | 0.7547 |
+| 0.5920 +- 0.0123 +- 0.0371 | 0.6762 +- 0.0095 +- 0.0097 | 0.7218 +- 0.0104 +- 0.0040 | 0.7475 +- 0.0145 +- 0.0074 | 0.7747 +- 0.0013 +0.0043 -0.0063 |
 
-p+p variations: JER up / down 0.7581 / 0.7499, JES up / down 0.7511 / 0.7567. Per-bin values and uncertainties:
-`<run base>/sys/unfold_sys_v3.txt`, `<run base>/plots/final_v2/final_values.txt`.
+Binning correction (as in PPG-08): per x_J bin, the mean of three finer unfoldings (truth grid x2, truth grid x3, direct x_J
+cells) over the projection of the (pT1, pT2) grid; one correction per result (nominal, every variation, the result without the
+prior update, in each class; p+p nominal, JES and JER up / down); systematics rebuilt from the corrected results with the same recipe.
+Statistical uncertainty from toys that include the correction (200 data toys, prior re-derived per toy in Au+Au; 100 response toys
+per method); the `<x_J>` uncertainty is the toy spread. Code: `macros/analysis/crosschecks/{finebin_unfold_v2,direct_xj_unfold_v2,
+proj_correction_stat_v1,proj_correction_v4}.C`, `condor/analysis/proj_correction_{v2,pp_v2}.job`, `proj_correction_stat_v2.job`;
+figures `plotting/results/plot_final_aajes_v4.C` (`docs/FIGURES.md`).
+
+Before the correction (steps 1-8 below; the unfolding run is the same): 0.5754 / 0.6594 / 0.7031 / 0.7298, p+p 0.7547 (p+p JER up /
+down 0.7581 / 0.7499, JES up / down 0.7511 / 0.7567). Per-bin values of that stage: `<run base>/sys/unfold_sys_v3.txt`.
 
 Refolding chi2/ndf: 16.1 / 9.3 / 1.7 / 0.7. Closure on independent halves of the simulation (2+2 iterations): within its
-statistical uncertainty in all four classes (`macros/analysis/crosschecks/closure_half_v2.sh`).
+statistical uncertainty in all four classes (`macros/analysis/crosschecks/closure_half_v2.sh`). Both are made on the projection.
 
 ## What the chain does
 
