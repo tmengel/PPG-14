@@ -1,0 +1,14 @@
+# var_shift_stat_all_v1.job: projection toys (200 data / 100 response) of the nominal and 15 variations of the chain "final_v2"
+# (var_shift_stat_all_v1.sh): 1 job, about 20 min, 1 GB (0.72 GB measured). Output final_v2_20261221/var_shift_stat_v1/<variation>.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/var_shift_stat_all_v1.sh
+Arguments      = "'nominal posJES negJES posJER negJER COMBLVLUp COMBLVLDown COMBFIT2Up COMBFIT2Dn COMBFIT3Up COMBFIT3Dn COMBSB20 COMBSB22 COMBPT2Up COMBPT2Dn INCLUSIVE'"
+getenv         = DIJET_ANA
+request_memory = 1GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_var_shift_stat
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/var_shift_stat_all_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/var_shift_stat_all_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

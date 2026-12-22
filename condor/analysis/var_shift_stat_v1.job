@@ -1,0 +1,16 @@
+# var_shift_stat_v1.job: projection toys (200 data with the prior per toy, 100 response, seed 4357) of the nominal and of every
+# variation of the chain "final_v2" (var_shift_stat_v1.sh), for the statistical uncertainty of the shift variation - nominal:
+# 16 jobs, each the four classes in sequence, about 1 min, 0.7 GB used. Outputs in final_v2_20261221/var_shift_stat_v1/<variation>.
+# Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis":   condor_submit var_shift_stat_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/var_shift_stat_v1.sh
+Arguments      = "$(VAR) '0 1 2 3' 200 100"
+getenv         = DIJET_ANA
+request_memory = 1GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_var_shift_stat_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/var_shift_stat_v1_$(CLUSTER)_$(VAR).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/var_shift_stat_v1_$(CLUSTER)_$(VAR).err
+Log            = /tmp/condorjob-tmengel.log
+Queue VAR in (nominal posJES negJES posJER negJER COMBLVLUp COMBLVLDown COMBFIT2Up COMBFIT2Dn COMBFIT3Up COMBFIT3Dn COMBSB20 COMBSB22 COMBPT2Up COMBPT2Dn INCLUSIVE)
