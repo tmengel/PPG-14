@@ -1,0 +1,13 @@
+# forward_fold_sys_v1.job: forward fold in the views of 14 variations (forward_fold_sys_v1.sh): 1 job, about 25 min, 3 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/forward_fold_sys_v1.sh
+Arguments      = "'posJES negJES posJER negJER COMBLVLUp COMBLVLDown COMBFIT2Up COMBFIT2Dn COMBFIT3Up COMBFIT3Dn COMBSB20 COMBSB22 COMBPT2Up COMBPT2Dn'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_forward_fold_sys
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/forward_fold_sys_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/forward_fold_sys_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

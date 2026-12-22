@@ -1,0 +1,12 @@
+# tree_compare_v2.job: reproduced against stored unfolding input of the final result (tree_compare_v2.sh): 1 job, 8 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/tree_compare_v2.sh
+Arguments      = "$ENV(FINAL_STORE)/data/unfold_input_rhonf_emf_div.root /sphenix/tg/tg01/jets/tmengel/ppg14/desk03_aaJES_20261217/data_v2/unfold_input_rhonf_emf_div.root $ENV(FINAL_STORE)/compare/unfold_input_compare_v2.txt"
+request_memory = 8GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_tree_compare
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/tree_compare_v2_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/tree_compare_v2_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue
