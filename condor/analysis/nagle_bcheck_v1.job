@@ -1,0 +1,16 @@
+# nagle_bcheck_v1.job: cross checks for group B of J. Nagle's final review (nagle_bcheck_v1.sh), one job per centrality class, seven
+# checks each (about 30 min). Inputs staged to scratch (data 5.6 GB, response set 1.4 GB). Submit after "source setup.sh",
+# "mkdir -p $DIJET_ANA/condor/logs/analysis" and the make_rundir.sh calls of the wrapper's header:
+#   condor_submit nagle_bcheck_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/nagle_bcheck_v1.sh
+Arguments      = "$(PROCESS)"
+request_memory = 3GB
+request_disk   = 12GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_nagle_bcheck_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/nagle_bcheck_v1_c$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/nagle_bcheck_v1_c$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue 4

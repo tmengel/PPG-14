@@ -1,0 +1,15 @@
+# final_v2_chain_v1.job: chain "final_v2" (final_v2_chain_v1.sh): 12 jobs = 4 centrality classes x 3 groups of 6 variations, about
+# 6 min per variation (measured on the review checks, 733 MB), i.e. about 36 min per job. Submit after "source setup.sh",
+# "mkdir -p $DIJET_ANA/condor/logs/analysis" and make_rundir.sh for every run directory (condor/README.md):
+#   condor_submit final_v2_chain_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_chain_v1.sh
+Arguments      = "$(cls) $(vars)"
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_chain
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_chain_v1_$(CLUSTER)_$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_chain_v1_$(CLUSTER)_$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue cls, vars from final_v2_chain_v1.txt

@@ -1,0 +1,16 @@
+# aajes_chunk_v2.job: B11 cross check (residual Au+Au JES below 25 GeV), aajes_chunk_v2.sh over the 358 chunks; both treatments
+# (unity, map) per job. About 25 min, 1 GB, 4 GB disk each. Output ${B11_OUT}/<low>/{unfold_input,dijetnt}. Then aajes_merge_v2.job.
+# Submit after "source setup.sh", "export B11_OUT=<new tg01 directory>" and "mkdir -p $DIJET_ANA/condor/logs/data_b11".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/data
+Executable     = $ENV(DIJET_ANA)/condor/data/aajes_chunk_v2.sh
+Arguments      = "$(grp) $(run) $(chunk)"
+getenv         = B11_OUT, B11_LOW
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+request_disk   = 4GB
+batch_name     = ppg14_b11_chunk
+Output         = $ENV(DIJET_ANA)/condor/logs/data_b11/aajes_$(grp)_$(run)_$(chunk).out
+Error          = $ENV(DIJET_ANA)/condor/logs/data_b11/aajes_$(grp)_$(run)_$(chunk).err
+Log            = /tmp/condorjob-tmengel.log
+Queue grp, run, chunk from $ENV(DIJET_ANA)/condor/lists/data/aajes_chunks_v1/chunk_list.txt

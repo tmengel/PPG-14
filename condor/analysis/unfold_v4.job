@@ -1,0 +1,26 @@
+# unfold_v4.job: unfold_v3.job that also passes FINAL_STORE of the submitting shell to the job (v3 passed only RUN_NAME, so a job
+# always used the default store of setup.sh; and its "run_name = final" line overrode a run_name given on the command line). Unfolding tasks of the final result (unfold_v3.sh), one job per line of $(list) = "profile class task". 3 GB requested
+# (730 MB used). Order (each list after the one before has finished):
+#   list_aajes_is_c0.txt            class 0 nominal; writes the static inputs of the run directory (about 12 min)
+#   list_aajes_is_c123.txt          classes 1-3 nominal (about 12 min each)
+#   list_aajes_is_sys_grouped.txt   the 17 variations of each class in one job per class (4 jobs, 20-40 min each)
+# list_aajes_is_sys.txt is the same as one job per variation (68 jobs of 40 s - 3 min; the grouped list is preferred).
+# list_aajes_is_priorjewd.txt: JEWEL-shaped prior, a record, not part of the result.
+# Submit after "export FINAL_STORE=<store>; source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis":
+#   condor_submit list=list_aajes_is_c0.txt unfold_v4.job          (run_name=<name> for another run directory; default final)
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/unfold_v3.sh
+Arguments      = "$(profile) $(cls) $(task)"
+Environment    = "RUN_NAME=$(run_name)"
+getenv         = FINAL_STORE
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_fa_unfold_v3
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/v4_$(run_name)_$(profile)_c$(cls)_$(task).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/v4_$(run_name)_$(profile)_c$(cls)_$(task).err
+Log            = /tmp/condorjob-tmengel.log
+if !defined run_name
+    run_name = final
+endif
+Queue profile, cls, task from $(list)

@@ -1,0 +1,14 @@
+# final_v2_selection_v1.job: event-selection cross checks TDCOFF and SEPTSEL of the chain "final_v2" (final_v2_selection_v1.sh):
+# 2 jobs, each the four classes in sequence, about 30 min, 3 GB. Run directories prepared with make_rundir.sh before submitting.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_selection_v1.sh
+Arguments      = "$(VAR) '0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_selection
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_selection_v1_$(CLUSTER)_$(VAR).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_selection_v1_$(CLUSTER)_$(VAR).err
+Log            = /tmp/condorjob-tmengel.log
+Queue VAR in (TDCOFF SEPTSEL)

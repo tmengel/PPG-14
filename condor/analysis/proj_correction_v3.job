@@ -1,0 +1,15 @@
+# proj_correction_v3.job: projection-correction inputs of the chain "final_v2" (proj_correction_v3.sh), 4 jobs = one per class,
+# about 50 min, 2.2 GB measured (v2). Submit after final_v2_chain_v1.job is complete, "source setup.sh" and
+# "mkdir -p $DIJET_ANA/condor/logs/analysis":   condor_submit proj_correction_v3.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/proj_correction_v3.sh
+Arguments      = "$(cls)"
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_proj_correction_v3
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_v3_$(CLUSTER)_c$(cls).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_v3_$(CLUSTER)_c$(cls).err
+Log            = /tmp/condorjob-tmengel.log
+classes        = 0 1 2 3
+Queue cls in ($(classes))

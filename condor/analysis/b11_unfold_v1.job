@@ -1,0 +1,14 @@
+# b11_unfold_v1.job: B11 cross check, b11_unfold_v1.sh: 4 jobs (one per class), each the nominal chain for the two treatments,
+# about 12 min, 3 GB. Submit after aajes_merge_v2.job, "export B11_BASE=...", make_rundir.sh for ${B11_BASE}/<low>/runs/nominal.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/b11_unfold_v1.sh
+Arguments      = "$(cls)"
+getenv         = B11_BASE, B11_LOW
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_b11_unfold
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/b11_unfold_v1_$(CLUSTER)_$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/b11_unfold_v1_$(CLUSTER)_$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue cls in (0 1 2 3)

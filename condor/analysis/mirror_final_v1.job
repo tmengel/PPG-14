@@ -1,0 +1,19 @@
+# mirror_final_v1.job: all-jet (mirrored) pair trees of the final response recipe A2W_AAJES_IS (mirror_final_v1.sh), 8 groups of the set nom
+# (the sample groups of condor/sim/match_aajes_groups_v1.txt; jerUp / jerDn would be 8 more lines each). Length as the 12-16 desk mirror
+# jobs of the same groups: 10-80 min. Memory: 523 MB max RSS measured on 2 files per sample (12-21); inputs staged to the job's scratch.
+# Output ${MIRROR_STORE:-/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/mirror_v1}/response_sets/nom_emf_rhonf/exclusive.
+# Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis": condor_submit mirror_final_v1.job
+# Then, interactively: mirror_final_chain_v1.sh prepare; then condor_submit mirror_final_chain_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/mirror_final_v1.sh
+Arguments      = "$(set) $(samples)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+priority       = 10
+request_memory = 1GB
+request_disk   = 30GB
+batch_name     = ppg14_mirror_final_match
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/mirror_final_v1_$(gtag).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/mirror_final_v1_$(gtag).err
+Log            = /tmp/condorjob-tmengel.log
+Queue set, gtag, samples from $ENV(DIJET_ANA)/condor/analysis/mirror_final_groups_v1.txt

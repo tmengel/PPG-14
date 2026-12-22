@@ -1,0 +1,17 @@
+# mirror_final_chain_v1.job: unfolding with the mirrored response (mirror_final_chain_v1.sh), ONE job that runs the 4 centrality classes one
+# after the other (data stage + passes 1, 2, 0 each). Measured 12-21 on the 12-16 trees: class 3 in 3.5 min, 958 MB max RSS; the job is
+# about 15-25 min. Submit after mirror_final_v1.job has finished, "mirror_final_chain_v1.sh prepare" has been run once interactively,
+# "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis":
+#   condor_submit mirror_final_chain_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/mirror_final_chain_v1.sh
+Arguments      = "$(cls)"
+request_memory = 2GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+priority       = 10
+batch_name     = ppg14_mirror_final_chain
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/mirror_final_chain_v1_$(CLUSTER)_$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/mirror_final_chain_v1_$(CLUSTER)_$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue cls from mirror_final_chain_v1.txt

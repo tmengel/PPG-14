@@ -1,0 +1,15 @@
+# final_v2_priorjewd_v1.job: cross check PRIORJEWD of the chain "final_v2" (final_v2_priorjewd_v1.sh): 1 job, the four classes in
+# sequence, about 12 min, 3 GB. Submit after the nominal of final_v2_chain_v1.job is complete and "source setup.sh":
+#   condor_submit final_v2_priorjewd_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_priorjewd_v1.sh
+Arguments      = "'0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_priorjewd
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_priorjewd_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_priorjewd_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

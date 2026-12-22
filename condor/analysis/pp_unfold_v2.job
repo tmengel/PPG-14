@@ -1,0 +1,20 @@
+# pp_unfold_v2.job: pp_unfold.job that also passes FINAL_STORE, PP_STORE and PP_OUT of the submitting shell to the job.
+# p+p reference (condor/analysis/pp_unfold.sh): the five variants nominal, jerup, jerdown, jesup, jesdown in one job, in this order
+# (jes* use the nominal response). 1 job, 4 cores; measured on the 12-17 run 29 + 17 min, peak 1 GB.
+# Outputs ${FINAL_STORE}/pp/<variant>, ${DIJET_ANA}/output/unfolding/pp/<variant>.
+#   export FINAL_STORE=<store>; source setup.sh; mkdir -p $DIJET_ANA/condor/logs/analysis
+#   condor_submit $DIJET_ANA/condor/analysis/pp_unfold_v2.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)
+Executable     = $ENV(DIJET_ANA)/condor/analysis/pp_unfold.sh
+environment    = "DIJET_ANA=$ENV(DIJET_ANA)"
+getenv         = FINAL_STORE, PP_STORE, PP_OUT
+Arguments      = "nominal jerup jerdown jesup jesdown"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+request_cpus   = 4
+batch_name     = ppg14_pp
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/pp_unfold_v2_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/pp_unfold_v2_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue 1

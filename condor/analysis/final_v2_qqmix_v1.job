@@ -1,0 +1,14 @@
+# final_v2_qqmix_v1.job: QQMIX38 of the chain "final_v2" with its own prior update (final_v2_qqmix_v1.sh): 1 job, the four
+# classes in sequence, about 30 min, 3 GB. Submit after "source setup.sh":   condor_submit final_v2_qqmix_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_qqmix_v1.sh
+Arguments      = "'0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_qqmix
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_qqmix_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_qqmix_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

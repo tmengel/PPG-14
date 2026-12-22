@@ -1,0 +1,19 @@
+# proj_correction_stat_v3.job: toys for the statistical uncertainty of the binning-corrected result of the chain "final_v2", the
+# four Au+Au classes in one job (proj_correction_stat_v1.sh; p+p is unchanged and not rerun): 1 job of about 25 min, 8 GB.
+# Outputs in $PROJ_OUT/stat_v1. Submit after final_v2_chain_v1.job is complete, "source setup.sh" and
+# "mkdir -p $DIJET_ANA/condor/logs/analysis":
+#   B=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221
+#   PROJ_NOM_RUN=$B/views/nominal PROJ_OUT=$B/proj_correction_v3 condor_submit proj_correction_stat_v3.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/proj_correction_stat_v1.sh
+Arguments      = "'0 1 2 3' 200 100"
+getenv         = PROJ_NOM_RUN, PROJ_OUT, PP_OUT
+request_memory = 8GB
+priority       = 10
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_proj_correction_stat_v3
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_stat_v3_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/proj_correction_stat_v3_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

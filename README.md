@@ -71,8 +71,9 @@ statistical uncertainty in all four classes (`macros/analysis/crosschecks/closur
 ## How to rerun
 
 On an SDCC sPHENIX node. Every step refuses to overwrite an existing output; a remake goes to a new `FINAL_STORE`
-(`export FINAL_STORE=<new directory on tg01>` before `source setup.sh`). The default
-`/sphenix/tg/tg01/jets/tmengel/ppg14/PPG-14_final_20261217` is the store of the verification rerun (state in `docs/REPRODUCTION.md`).
+(`export FINAL_STORE=<new directory on tg01>` before `source setup.sh`). Set it always: the default of `setup.sh`
+(`/sphenix/tg/tg01/jets/tmengel/ppg14/PPG-14_final_20261217`) is reserved for the full verification rerun, which has not been run, so that
+directory does not exist (state in `docs/REPRODUCTION.md`). The job files pass `FINAL_STORE` of the submitting shell to the jobs.
 
 ```
 git clone git@github.com:tmengel/PPG-14.git && cd PPG-14
@@ -86,10 +87,10 @@ mkdir -p condor/logs/{data,sim,analysis}
 | 1. Data pass | `cd condor/data && condor_submit aajes_chunk_v1.job` | 358, about 12 min, 1 GB | `$FINAL_STORE/data/{unfold_input,dijetnt}` |
 | 2. Merge, efficiency | `condor_submit aajes_merge_v1.job` (after all of step 1) | 1, about 30 min, 2 GB | `$FINAL_STORE/data/unfold_input_rhonf_emf_div.root`, `efficiency/` |
 | 3. Response trees | `cd condor/sim && condor_submit match_aajes_v1.job` (independent of 1-2) | 24, 600 MB, 30 GB disk | `$FINAL_STORE/response_sets/{nom,jerUp,jerDn}_emf_rhonf` |
-| 4. Unfolding, class 0 | `cd condor/analysis && condor_submit list=list_aajes_is_c0.txt unfold_v3.job` (after 2 and 3) | 1, about 12 min, 3 GB requested | run directory `output/unfolding/final` -> `$FINAL_STORE/runs/final` |
-| 5. Classes 1-3 | `condor_submit list=list_aajes_is_c123.txt unfold_v3.job` (after 4) | 3, about 12 min | same |
-| 6. Variations | `condor_submit list=list_aajes_is_sys_grouped.txt unfold_v3.job` (after 5) | 4, 20-40 min | same |
-| 7. p+p | `condor_submit pp_unfold.job` (independent) | 1, 4 cores, about 45 min, 2 GB | `output/unfolding/pp/<variant>`, `$FINAL_STORE/pp` |
+| 4. Unfolding, class 0 | `cd condor/analysis && condor_submit list=list_aajes_is_c0.txt unfold_v4.job` (after 2 and 3) | 1, about 12 min, 3 GB requested | run directory `output/unfolding/final` -> `$FINAL_STORE/runs/final` |
+| 5. Classes 1-3 | `condor_submit list=list_aajes_is_c123.txt unfold_v4.job` (after 4) | 3, about 12 min | same |
+| 6. Variations | `condor_submit list=list_aajes_is_sys_grouped.txt unfold_v4.job` (after 5) | 4, 20-40 min | same |
+| 7. p+p | `condor_submit pp_unfold_v2.job` (independent) | 1, 4 cores, about 45 min, 2 GB | `output/unfolding/pp/<variant>`, `$FINAL_STORE/pp` |
 | 8. Tables, result figures | `plotting/make_results_aajes_v2.sh results final` | interactive, 1-2 min | `output/unfolding/final/sys/unfold_sys_v3{.txt,_mean.txt,.root}`, `plots/final_v2/` |
 | 9. Paper figures, p+p comparison | `plotting/make_paper_figures.sh final output/unfolding/pp <outdir>` | interactive, 2 min | `<outdir>/{paper,pp}` |
 
