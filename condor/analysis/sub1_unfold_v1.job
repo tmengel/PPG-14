@@ -1,0 +1,15 @@
+# sub1_unfold_v1.job: sub1 cross check, sub1_unfold_v1.sh: 4 jobs (one per class), the final_v2 nominal chain, about 12 min, 3 GB.
+# Submit after aajes_merge_sub1_v1.job and match_sub1_v1.job, with FINAL_STORE exported and make_rundir.sh run for
+# ${FINAL_STORE}/unfold/runs/nominal (docs/SUB1_CROSSCHECK.md).
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/sub1_unfold_v1.sh
+Arguments      = "$(cls)"
+getenv         = FINAL_STORE, N, JET_COLL, SUB1_CFGDIR, SUB1_UNFOLD_BASE
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_sub1_unfold
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/sub1_unfold_v1_$(CLUSTER)_$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/sub1_unfold_v1_$(CLUSTER)_$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue cls in (0 1 2 3)

@@ -1,0 +1,36 @@
+# emfmap_sub1_v1.job (2026-12-22): emfmap_sub1_v1.sh over the samples of the stored rhonf maps (desk03 emfmap.job): the A2w embedding
+# samples (one part each) and MDC2 jet10 / jet20 / jet30 (3 parts each), 18 jobs, about 10-20 min, 1 GB, 6 GB disk.
+# Output ${FINAL_STORE}/calibrations/aa_residual_jes/emfmap_${JET_COLL}. Then aajes_fit_sub1_v1.sh.
+# Submit after "export FINAL_STORE=<new store> JET_COLL=sub1; source setup.sh; mkdir -p $DIJET_ANA/condor/logs/sim".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/emfmap_sub1_v1.sh
+Arguments      = "$(dir) $(pfx) $(smp) $(lo) $(hi) $(part) $(np)"
+getenv         = FINAL_STORE, N, JET_COLL
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+request_disk   = 6GB
+batch_name     = ppg14_sub1_emfmap
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/emfmap_sub1_$(smp)_$(part).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/emfmap_sub1_$(smp)_$(part).err
+Log            = /tmp/condorjob-tmengel.log
+Queue dir, pfx, smp, lo, hi, part, np from (
+  embed_v002_unscaled, embed_v3, Jet10, 10, 16, 0, 1
+  embed_v002_unscaled, embed_v3, Jet10m, 10, 16, 0, 1
+  embed_v002_unscaled, embed_v3, Jet10n, 10, 16, 0, 1
+  embed_v002_unscaled, embed_v3, Jet15, 16, 21, 0, 1
+  embed_v002_unscaled, embed_v3, Jet15n, 16, 21, 0, 1
+  embed_v002_unscaled, embed_v3, Jet20, 21, 30, 0, 1
+  embed_v002_unscaled, embed_v3, Jet30, 30, 40, 0, 1
+  embed_v002_unscaled, embed_v3, Jet40, 40, 50, 0, 1
+  embed_v002_unscaled, embed_v3, Jet50, 50, 70, 0, 1
+  mdc2_v003_unscaled, mdc2_v4, jet10, 10, 21, 0, 3
+  mdc2_v003_unscaled, mdc2_v4, jet10, 10, 21, 1, 3
+  mdc2_v003_unscaled, mdc2_v4, jet10, 10, 21, 2, 3
+  mdc2_v003_unscaled, mdc2_v4, jet20, 21, 30, 0, 3
+  mdc2_v003_unscaled, mdc2_v4, jet20, 21, 30, 1, 3
+  mdc2_v003_unscaled, mdc2_v4, jet20, 21, 30, 2, 3
+  mdc2_v003_unscaled, mdc2_v4, jet30, 30, 70, 0, 3
+  mdc2_v003_unscaled, mdc2_v4, jet30, 30, 70, 1, 3
+  mdc2_v003_unscaled, mdc2_v4, jet30, 30, 70, 2, 3
+)

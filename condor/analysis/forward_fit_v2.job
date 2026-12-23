@@ -1,0 +1,13 @@
+# forward_fit_v2.job: forward-fold fit with smooth truth models in the views of the nominal and 14 variations (forward_fit_v2.sh): 1 job, about 15-20 min (estimated from 11-19 s per class), 0.55 GB measured.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/forward_fit_v2.sh
+Arguments      = "'nominal posJES negJES posJER negJER COMBLVLUp COMBLVLDown COMBFIT2Up COMBFIT2Dn COMBFIT3Up COMBFIT3Dn COMBSB20 COMBSB22 COMBPT2Up COMBPT2Dn'"
+getenv         = DIJET_ANA
+request_memory = 1GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_forward_fit
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/forward_fit_v2_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/forward_fit_v2_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue
