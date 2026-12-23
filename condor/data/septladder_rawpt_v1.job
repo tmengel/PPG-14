@@ -1,0 +1,16 @@
+# septladder_rawpt_v1.job (2026-12-22): September ladder (docs/SEPT_LADDER.md), E6 data stage: one job, about 10 min (17.9 s per 300k of
+# 10.9M entries measured), 2 GB (663 MB measured at 300k), 14 GB disk (output about 5.3 GB plus the macro's .tmp).
+# Submit after "export FINAL_STORE=<sub1 store> SEPTLADDER_STORE=<ladder store>; source setup.sh; mkdir -p $DIJET_ANA/condor/logs/data".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/data
+Executable     = $ENV(DIJET_ANA)/condor/data/septladder_rawpt_v1.sh
+Arguments      = ""
+getenv         = FINAL_STORE, SEPTLADDER_STORE, N
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+request_disk   = 14GB
+batch_name     = ppg14_septladder_rawpt
+Output         = $ENV(DIJET_ANA)/condor/logs/data/septladder_rawpt_v1.out
+Error          = $ENV(DIJET_ANA)/condor/logs/data/septladder_rawpt_v1.err
+Log            = /tmp/condorjob-tmengel.log
+Queue

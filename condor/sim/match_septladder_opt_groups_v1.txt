@@ -1,0 +1,13 @@
+noue nueA Jet5
+noue nueB Jet10m+Jet30
+noue nueC Jet10n+Jet50
+noue nueD Jet10+Jet15+Jet20
+noue nueE Jet15n+Jet40
+nojer njA Jet5
+nojer njB Jet10m+Jet30
+nojer njC Jet10n+Jet50
+nojer njD Jet10+Jet15+Jet20
+nojer njE Jet15n+Jet40
+nojer njF jet10
+nojer njG jet20
+nojer njH jet30

@@ -1,0 +1,14 @@
+# septladder_unfold_all_v1.job: the unfolding-only steps of the September ladder (docs/SEPT_LADDER.md), one job per step with the four
+# classes in sequence: 10 jobs, about 20 min, 3 GB. Run "septladder_unfold_v1.sh <step> prepare" for every step before submitting.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/septladder_unfold_all_v1.sh
+Arguments      = "$(step)"
+getenv         = FINAL_STORE, SEPTLADDER_STORE, N, DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_septladder
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/septladder_unfold_all_v1_$(step)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/septladder_unfold_all_v1_$(step)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue step in (L1_veto L2_comb L3_eff0 L4_floor L5_samples L5b_stitch S10_comb S11a_eff0 S2_floor S1_floorsamples)

@@ -1,0 +1,26 @@
+# September ladder (docs/SEPT_LADDER.md): one row per unfolding run of septladder_unfold_v1.sh.
+# step            config dir         data  eff   sim  response set
+# Tokens: D0 / E0 = sub1 data and efficiency of final_v2_sub1_20261222 (read only); D8 / E8 = data stage without residual JES and in-situ
+# (SEPTLADDER_STORE/data_noaajes); D9 = D0 with jet_pT := jet_raw_pT (SEPTLADDER_STORE/data_raw); E11 = the September efficiency file,
+# staged to SEPTLADDER_STORE/data_septeff; S0 = response sets of final_v2_sub1_20261222 (read only); SL = SEPTLADDER_STORE/response_sets.
+# --- ladder, cumulative (L0 = the existing sub1 nominal, final_v2_sub1_20261222/unfold/runs/nominal)
+L1_veto           L1_veto            D0    E0    S0   nom_emf_sub1
+L2_comb           L2_comb            D0    E0    S0   nom_emf_sub1
+L3_eff0           L3_eff0            D0    E0    S0   nom_emf_sub1
+L4_floor          L4_floor           D0    E0    S0   nom_emf_sub1
+L5_samples        L5_samples         D0    E0    S0   nom_emf_sub1
+L6_noue           L5_samples         D0    E0    SL   noue
+L7_nojer          L5_samples         D0    E0    SL   noue_nojer
+L8_noaajes        L5_samples         D8    E8    SL   noue_nojer_noaajes
+L9_raw            L5_samples         D9    E8    SL   noue_nojer_noaajes_raw
+L10_septeff       L5_samples         D9    E11   SL   noue_nojer_noaajes_raw
+# --- optional on top of L5: the September stitching defaults (E1b)
+L5b_stitch        L5b_stitch         D0    E0    S0   nom_emf_sub1
+# --- single elements on step 0
+S10_comb          S10_comb           D0    E0    S0   nom_emf_sub1
+S11a_eff0         S11a_eff0          D0    E0    S0   nom_emf_sub1
+S2_floor          S2_floor           D0    E0    S0   nom_emf_sub1
+S1_floorsamples   S1_floorsamples    D0    E0    S0   nom_emf_sub1
+# --- optional singles that need all 13 samples matched (match groups nomA-nomH into the set)
+S3_noue           L0                 D0    E0    SL   noue
+S4_nojer          L0                 D0    E0    SL   nojer
