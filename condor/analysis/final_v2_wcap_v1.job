@@ -1,0 +1,14 @@
+# final_v2_wcap_v1.job: nominal chain with capped event weights of the response (final_v2_wcap_v1.sh): 2 jobs (caps 3 and 1.5),
+# four classes each, about 30 min, 3 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_wcap_v1.sh
+Arguments      = "$(wmax) '0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_wcap
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_wcap_v1_$(wmax)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_wcap_v1_$(wmax)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue wmax in (3 1.5)

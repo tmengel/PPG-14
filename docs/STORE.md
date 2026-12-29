@@ -51,7 +51,7 @@ Final inputs outside N: `../desk03_aaJES_20261217/data_v2` (data stage of the pu
 | Directory | Content |
 |---|---|
 | `fa_insitu_v3_20261216` | data stage of 12-16 (per-jet in-situ; per run, merged); source of the response-weight targets |
-| `candidate_v002`, `candidate_v002_nine_cnn` | per-run data passes (118 runs; nine runs with the neighbour-table centrality) merged into `candidate_v002_127cnn` |
+| `candidate_v002`, `candidate_v002_nine_cnn` | per-run data passes (118 runs; nine runs with the neighbor-table centrality) merged into `candidate_v002_127cnn` |
 | `fill_lead25_20261213` | response sets of the schemes A1 / A2 / A2w / B (scaled, unscaled); A1_scaled was the nominal of 12-15 |
 | `embed_v002`, `mdc2_v003` | embedding and MDC2 trees with scaled HIJING towers (A1_scaled, B_scaled) |
 | `mdc2_v003_hijsumet` | sum-E_T friends of the scaled MDC2 trees |
@@ -86,4 +86,8 @@ Final inputs outside N: `../desk03_aaJES_20261217/data_v2` (data stage of the pu
 |---|---|
 | `desk03_aaJES_20261217` | data stage of the published result (`data_v2`: unfolding input, dijet ntuple, sub-leading efficiency) |
 | `sim_scaling` | MDC2 HIJING calorimeter trees and the tower scaling study |
+| `final_v2_20261221` | final_v2 runs and all inputs of the recipe v9-v14 post-processing (`docs/INPUTS.md`, section 6; own `README.md`) |
+| `final_v2_overlayclosure_mix_20261229`, `final_v2_overlayeff_20261229`, `final_v2_ppmbdeff_v2_20261229` | embedded-data closure (mixed scale), sub-leading efficiency, p+p MBD efficiency of recipe v14 |
+| `PPG-14_final_20261217` | R37 reproduction pass (`FINAL_STORE`) |
+| other `final_v2_*_202612*` | studies and cross checks of 12-22 to 12-29 (not read by the published result) |
 | `remake_20261206`, `mbskim_v001`, `rho_calib`, `data`, `organized`, `working` | earlier productions (September result, 12-06 remake, rho calibration); not read by the final chain |

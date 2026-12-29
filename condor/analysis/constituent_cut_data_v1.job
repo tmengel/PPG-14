@@ -1,0 +1,27 @@
+# constituent_cut_data_v1.job (PPG-14, 2026-12-29): data and minimum-bias HIJING fills of the constituent-cut feasibility look
+# (condor/analysis/constituent_cut_data_v1.sh). Data: every 30th anatree_v5 file (320 files), 8 jobs of 40 files (about 20 min each);
+# minimum-bias HIJING: all 100 mbtree_v1 files in one job. Submit after "source setup.sh", "export CC_STORE=<new directory>"
+# and "mkdir -p $DIJET_ANA/condor/logs/analysis".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/constituent_cut_data_v1.sh
+getenv         = CC_STORE
+Arguments      = "$(mode) $(job) $(njobs) $(stride)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1000MB
+request_disk   = 5GB
+batch_name     = constituent_cut_data_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/constituent_cut_data_v1_$(mode)_$(job).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/constituent_cut_data_v1_$(mode)_$(job).err
+Log            = /tmp/condorjob-tmengel.log
+Queue mode, job, njobs, stride from (
+  data, 0, 8, 30
+  data, 1, 8, 30
+  data, 2, 8, 30
+  data, 3, 8, 30
+  data, 4, 8, 30
+  data, 5, 8, 30
+  data, 6, 8, 30
+  data, 7, 8, 30
+  mb, 0, 1, 1
+)

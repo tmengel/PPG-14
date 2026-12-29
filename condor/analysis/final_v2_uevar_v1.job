@@ -1,0 +1,15 @@
+# final_v2_uevar_v1.job: nominal chain with the response of a varied underlying-event term (final_v2_uevar_v1.sh): 3 jobs, four
+# classes each, about 30 min, 3 GB. Submit after the 24 jobs of condor/sim/match_uevar_v1.job are done and the run directories exist
+# (make_rundir.sh <store>/<variant>/unfold/runs/nominal <efficiency file>).
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_uevar_v1.sh
+Arguments      = "$(name) '0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_uevar
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_uevar_v1_$(name)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_uevar_v1_$(name)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue name in (UEOFF UEUP UEDN)

@@ -1,0 +1,24 @@
+# match_ueinsitu_v1.job (2026-12-28): response trees with the UE term at the in-situ scale (match_uevar_v1.sh, table
+# output/calibrations/ue_term/uevar_v1/ue_term_UEINSITU.txt): 8 sample groups, 6-25 min, 600 MB, 30 GB disk.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/match_uevar_v1.sh
+Arguments      = "UEINSITU $(samples)"
+getenv         = N
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 600MB
+request_disk   = 30GB
+batch_name     = ppg14_match_ueinsitu
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/match_ueinsitu_$(gtag)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/match_ueinsitu_$(gtag)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue gtag, samples from (
+  A, Jet5
+  B, Jet10m+Jet30
+  C, Jet10n+Jet50
+  D, Jet10+Jet15+Jet20
+  E, Jet15n+Jet40
+  F, jet10
+  G, jet20
+  H, jet30
+)

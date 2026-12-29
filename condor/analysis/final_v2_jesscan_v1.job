@@ -1,0 +1,14 @@
+# final_v2_jesscan_v1.job: JES variations with shifts of 5 and 8 % of the chain "final_v2"
+# (final_v2_jesscan_v1.sh): 2 jobs, classes 0 and 1, about 30 min, 3 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_jesscan_v1.sh
+Arguments      = "$(name)"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_jesscan
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_jesscan_v1_$(name)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_jesscan_v1_$(name)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue name in (JES05 JES08)

@@ -1,0 +1,16 @@
+# match_uevar_v1.job (2026-12-23): response trees with a varied underlying-event term (match_uevar_v1.sh): 3 variants x 8 sample
+# groups = 24 jobs of 6-25 min (the groups of match_aajes_v1.job), 600 MB, 30 GB disk (inputs staged to scratch).
+# Submit after "source setup.sh": condor_submit match_uevar_v1.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/match_uevar_v1.sh
+Arguments      = "$(variant) $(samples)"
+getenv         = N
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 600MB
+request_disk   = 30GB
+batch_name     = ppg14_match_uevar
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/match_uevar_$(gtag)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/match_uevar_$(gtag)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue variant, gtag, samples from $ENV(DIJET_ANA)/condor/sim/match_uevar_groups_v1.txt

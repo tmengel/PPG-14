@@ -1,0 +1,16 @@
+# final_v2_floor_v1.job (2026-12-29): nominal chain with the response made with the truth floor of the pair matching at 7 GeV
+# (condor/sim/match_floor_v1.job; wrapper final_v2_uevar_v1.sh with UEVAR_STORE = final_v2_truthfloor_20261229): 1 job, four classes,
+# about 30 min, 3 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_uevar_v1.sh
+Arguments      = "$(name) '0 1 2 3'"
+getenv         = DIJET_ANA
+environment    = "UEVAR_STORE=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_truthfloor_20261229"
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_uevar
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_floor_v1_$(name)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_floor_v1_$(name)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue name in (FLOOR7)

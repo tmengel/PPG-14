@@ -1,0 +1,24 @@
+# match_floor_v1.job (2026-12-29): response trees with the truth floor of the pair matching at 7 GeV (match_floor_v1.sh): 8 sample groups,
+# 6-25 min, 600 MB, 30 GB disk. Store final_v2_truthfloor_20261229/FLOOR7.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/match_floor_v1.sh
+Arguments      = "$(samples)"
+getenv         = N
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 600MB
+request_disk   = 30GB
+batch_name     = ppg14_match_floor
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/match_floor_v1_$(gtag)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/match_floor_v1_$(gtag)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue gtag, samples from (
+  A, Jet5
+  B, Jet10m+Jet30
+  C, Jet10n+Jet50
+  D, Jet10+Jet15+Jet20
+  E, Jet15n+Jet40
+  F, jet10
+  G, jet20
+  H, jet30
+)

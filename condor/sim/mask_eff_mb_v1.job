@@ -1,0 +1,15 @@
+# mask_eff_mb_v1.job (PPG-14, 2026-12-28): Poisson sub-leading efficiency of the simulation from the 100 MDC2 minimum-bias HIJING trees
+# (condor/sim/mask_eff_mb_v1.sh), one job of about 20 minutes. Submit after "source setup.sh", "export CC_STORE=<new directory>" and
+# "mkdir -p $DIJET_ANA/condor/logs/sim".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/mask_eff_mb_v1.sh
+getenv         = CC_STORE
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 2GB
+request_disk   = 5GB
+batch_name     = mask_eff_mb_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/mask_eff_mb_v1.out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/mask_eff_mb_v1.err
+Log            = /tmp/condorjob-tmengel.log
+Queue

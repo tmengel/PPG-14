@@ -1,0 +1,14 @@
+# response_diag_list_v1.job (2026-12-28): refold comparison with simulation errors (300 forward toys) for existing variation runs of
+# final_v2: one job, 12 runs, about 20-30 min, 4 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/response_diag_list_v1.sh
+Arguments      = "300 'posJES=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/posJES=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_posJES_AA.config negJES=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/negJES=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_negJES_AA.config posJER=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/posJER=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_posJER_AA.config negJER=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/negJER=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_negJER_AA.config COMBLVLUp=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/COMBLVLUp=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_COMBLVLUp_AA.config COMBLVLDown=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/COMBLVLDown=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_COMBLVLDown_AA.config COMBSB20=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/COMBSB20=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_COMBSB20_AA.config FLAVNOM=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/FLAVNOM=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_FLAVNOM_AA.config FLAVQQ=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/FLAVQQ=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_FLAVQQ_AA.config FLAVQGGG=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/views/FLAVQGGG=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_FLAVQGGG_AA.config UEOFF=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_uevar_20261223/UEOFF/unfold/runs/nominal=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_AA.config UEUP=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_uevar_20261223/UEUP/unfold/runs/nominal=/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_AA.config'"
+environment    = "RDL_OUT=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_respdiag_20261228"
+request_memory = 4GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_respdiag_list
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/response_diag_list_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/response_diag_list_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

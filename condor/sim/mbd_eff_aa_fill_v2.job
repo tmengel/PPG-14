@@ -1,0 +1,39 @@
+# mbd_eff_aa_fill_v2.job (PPG-14, 2026-12-29): fills of the Au+Au MBD-efficiency study (condor/sim/mbd_eff_aa_fill_v2.sh, macro
+# macros/analysis/crosschecks/mbd_eff_aa_fill_v2.C) on all 2014 embedding trees, about 100 files (5-8 GB staged) per job, 20 jobs.
+# v2: wrapper v2 (every file name pattern; v1 globbed _c* and failed for Jet5 / Jet10n / Jet10m / Jet15n) and macro v2 (HIJING truth vertex).
+# Memory: the local test (2 files) peaked well below 0.5 GB -> 1 GB. Submit after "source setup.sh", from the repository root:
+#   O=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_mbdeff_20261229/fill_v2; mkdir -p $O $DIJET_ANA/condor/logs/sim
+#   condor_submit outdir=$O condor/sim/mbd_eff_aa_fill_v2.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/mbd_eff_aa_fill_v2.sh
+Arguments      = "$(sample) $(part) $(nparts) $(outdir)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+request_disk   = 12GB
+batch_name     = mbd_eff_aa_fill_v2
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/mbd_eff_aa_fill_v2_$(sample)_$(part).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/mbd_eff_aa_fill_v2_$(sample)_$(part).err
+Log            = /tmp/condorjob-tmengel.log
+Queue sample, part, nparts from (
+  Jet5, 0, 4
+  Jet5, 1, 4
+  Jet5, 2, 4
+  Jet5, 3, 4
+  Jet10, 0, 1
+  Jet10n, 0, 3
+  Jet10n, 1, 3
+  Jet10n, 2, 3
+  Jet10m, 0, 4
+  Jet10m, 1, 4
+  Jet10m, 2, 4
+  Jet10m, 3, 4
+  Jet15, 0, 1
+  Jet15n, 0, 3
+  Jet15n, 1, 3
+  Jet15n, 2, 3
+  Jet20, 0, 1
+  Jet30, 0, 1
+  Jet40, 0, 1
+  Jet50, 0, 1
+)

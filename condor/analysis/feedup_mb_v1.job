@@ -1,0 +1,13 @@
+# feedup_mb_v1.job: random-cone tails and inclusive MB jets, data vs MB HIJING (+ response UE term and JER), one job,
+# about 20-40 min, 3 GB (feedup_mb_v1.sh).
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/feedup_mb_v1.sh
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_feedup_mb
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/feedup_mb_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/feedup_mb_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

@@ -1,0 +1,25 @@
+# mask_eff_sim_v1.job (PPG-14, 2026-12-28): fills of the sub-leading masking study (condor/sim/mask_eff_sim_v1.sh, macro mask_eff_fill_v1.C) on the final_v2 response;
+# grouping and memory of comb_closure_sim_v2.job (8 groups, 1 GB). Submit after "source setup.sh",
+# "export CC_STORE=<new directory> CC_RWDIR=<run directory with the reweights>" and "mkdir -p $DIJET_ANA/condor/logs/sim".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/mask_eff_sim_v1.sh
+getenv         = CC_STORE, CC_RWDIR, CC_MAXRATIO, N
+Arguments      = "$(samples)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+request_disk   = 30GB
+batch_name     = mask_eff_sim_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/mask_eff_sim_v1_$(group).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/mask_eff_sim_v1_$(group).err
+Log            = /tmp/condorjob-tmengel.log
+Queue group, samples from (
+  A, Jet5
+  B, Jet10m+Jet30
+  C, Jet10n+Jet50
+  D, Jet10+Jet15+Jet20
+  E, Jet15n+Jet40
+  F, jet10
+  G, jet20
+  H, jet30
+)

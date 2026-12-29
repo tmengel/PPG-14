@@ -1,0 +1,396 @@
+#ifndef _PAPER_COMB_DPHI_AAJES_V2_C_
+#define _PAPER_COMB_DPHI_AAJES_V2_C_
+// paper_comb_dphi_aajes_v2.C (2026-12-29): Fig. 1 of the paper (delta-phi of the combinatoric subtraction) as ONE canvas with three
+// pads (0-10, 10-30, 30-50 %), on T. Mengel's comments of 12-29. Histograms and background identical to paper_comb_dphi_aajes_v1.C
+// (copied unchanged up to the drawing); changes are in the drawing only:
+//   - one 1500 x 700 px canvas, pixel fonts (43) so every text has the same printed size at \linewidth
+//   - label stack (sPHENIX Internal, system, jets, pT cuts) only in panel (a); bold "(a) 0-10%" at the bottom left of each panel
+//   - legend only in panel (c); y axis "Counts" (the histograms are counts per bin, not divided by the bin width)
+//   - prints the largest |variation - nominal| of the subtracted pairs in the signal window (the dotted lines lie under the points)
+// Inputs : as v1. Output: <outdir>/dphi_comb_three_panel<suffix>.pdf
+//   root -l -b -q 'paper_comb_dphi_aajes_v2.C+("unfolding_hists","configs/unfolding_aajes_is","out","_v2")'
+#include <sPhenixStyle.C>
+
+#include <TCanvas.h>
+#include <TEnv.h>
+#include <TFile.h>
+#include <TH1D.h>
+#include <TLatex.h>
+#include <TLegend.h>
+#include <TMath.h>
+#include <TPad.h>
+#include <TSystem.h>
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <iostream>
+#include <string>
+#include <vector>
+
+int paper_comb_dphi_aajes_v2( const std::string & histdir, const std::string & confdir, const std::string & outdir,
+                              const std::string & suffix = "_v2", const std::string & classes = "012" )
+{
+    SetsPhenixStyle();
+    TH1::AddDirectory( kFALSE );   // clones must survive the Close() of the input file
+    gSystem -> Exec( ( "mkdir -p " + outdir ).c_str() );
+
+    const int k_ncent = 4;
+    const double k_pi = TMath::Pi();
+    const double k_side_lo = 0.8, k_side_hi = 2.5;   // level region of makeUnfoldingHists.C (read_binning.h)
+    const char * k_cent[ k_ncent ] = { "0 - 10 %", "10 - 30 %", "30 - 50 %", "50 - 90 %" };
+    const char * k_pan[ k_ncent ] = { "(a)", "(b)", "(c)", "(d)" };
+    const std::vector< std::string > k_vars = { "COMBFIT2Up", "COMBFIT2Dn", "COMBFIT3Up", "COMBFIT3Dn", "COMBLVLUp", "COMBLVLDown" };
+
+    struct Conf
+    {
+        bool ok { false };
+        int nb { 15 };
+        double ptmin { 7 }, alpha { 1.19951 }, dcut { 7 * TMath::Pi() / 8 }, low_fit { 0 }, high_fit { 2.5 };
+        double err_shift { 0 }, lvl_shift { 0 };
+        int err_which { 0 };
+        double a2[ 4 ][ 2 ] {}, a3[ 4 ][ 2 ] {}, c2[ 4 ][ 3 ] {}, c3[ 4 ][ 3 ] {};
+        bool a2_on[ 4 ] {}, a3_on[ 4 ] {};
+    };
+    auto read_conf = [ & ]( const std::string & name ) -> Conf
+    {
+        Conf c;
+        const std::string path = confdir + "/" + name;
+        if ( gSystem -> AccessPathName( path.c_str() ) )
+        {
+            std::cout << "paper_comb_dphi_aajes_v2 - missing config " << path << std::endl;
+            return c;
+        }
+        TEnv e( path.c_str() );
+        if ( std::string( e.GetValue( "COMB_EXTERNAL", "" ) ).size() > 0 )
+        {
+            std::cout << "paper_comb_dphi_aajes_v2 - " << path << " uses COMB_EXTERNAL (constrained fit), not supported here" << std::endl;
+            return c;
+        }
+        c.ok = true;
+        c.nb = e.GetValue( "nbins", 15 );
+        c.ptmin = e.GetValue( "minimum", 7.0 );
+        c.alpha = e.GetValue( "alpha", 1.19951 );
+        c.dcut = e.GetValue( "dphi_top", 1.0 ) * k_pi / e.GetValue( "dphi_bottom", 2.0 );
+        c.low_fit = e.GetValue( "FLOW_FIT_LOW", 0.0 );
+        c.high_fit = e.GetValue( "FLOW_FIT_HIGH", 2.5 );
+        c.err_shift = e.GetValue( "FLOW_ERR_SHIFT", 0.0 );
+        c.err_which = e.GetValue( "FLOW_ERR_WHICH", 0 );
+        c.lvl_shift = e.GetValue( "FLOW_LEVEL_SHIFT", 0.0 );
+        for ( int k = 0; k < k_ncent; ++k )
+        {
+            const std::string t2 = e.GetValue( Form( "FLOW_A2_TREND_C%d", k ), "" ), t3 = e.GetValue( Form( "FLOW_A3_TREND_C%d", k ), "" );
+            c.a2_on[ k ] = !t2.empty() && sscanf( t2.c_str(), "%lf:%lf", &c.a2[ k ][ 0 ], &c.a2[ k ][ 1 ] ) == 2;
+            c.a3_on[ k ] = !t3.empty() && sscanf( t3.c_str(), "%lf:%lf", &c.a3[ k ][ 0 ], &c.a3[ k ][ 1 ] ) == 2;
+            const std::string v2 = e.GetValue( Form( "FLOW_A2_TREND_COV_C%d", k ), "" ), v3 = e.GetValue( Form( "FLOW_A3_TREND_COV_C%d", k ), "" );
+            if ( !v2.empty() ) sscanf( v2.c_str(), "%lf:%lf:%lf", &c.c2[ k ][ 0 ], &c.c2[ k ][ 1 ], &c.c2[ k ][ 2 ] );
+            if ( !v3.empty() ) sscanf( v3.c_str(), "%lf:%lf:%lf", &c.c3[ k ][ 0 ], &c.c3[ k ][ 1 ], &c.c3[ k ][ 2 ] );
+        }
+        return c;
+    };
+    const Conf nom = read_conf( "binning_AA.config" );
+    if ( !nom.ok ) return 1;
+    std::vector< Conf > var_conf;
+    for ( const auto & v : k_vars ) var_conf.push_back( read_conf( "binning_" + v + "_AA.config" ) );
+    std::vector< double > ptb( nom.nb + 1 );
+    for ( int i = 0; i <= nom.nb; ++i ) ptb[ i ] = nom.ptmin * std::pow( nom.alpha, i );
+
+    auto shape_int = []( double v2, double v3, double a, double b )
+    {
+        return ( b - a ) + v2 * ( std::sin( 2 * b ) - std::sin( 2 * a ) ) + 2.0 / 3.0 * v3 * ( std::sin( 3 * b ) - std::sin( 3 * a ) );
+    };
+    // background of one (pT,1, pT,2) bin; identical to make_bkg of note_comb_dphi.C without the constrained-fit branch
+    auto make_bkg = [ & ]( const Conf & cf, int c, int j, TH1D * h, TH1D * g, TH1D * out ) -> bool
+    {
+        out -> Reset();
+        const int b_lo = g -> FindBin( cf.low_fit ), b_hi = g -> FindBin( cf.high_fit );
+        const double ncounts = g -> Integral( b_lo, b_hi );
+        const double ptc = 0.5 * ( ptb[ j ] + ptb[ j + 1 ] );
+        double v2 = 0, v3 = 0;
+        if ( ncounts >= b_hi - b_lo )
+        {
+            if ( cf.a2_on[ c ] ) v2 = std::min( 0.5, std::max( 0.0, cf.a2[ c ][ 0 ] + cf.a2[ c ][ 1 ] * ptc ) );
+            if ( cf.a3_on[ c ] ) v3 = std::min( 0.5, std::max( 0.0, cf.a3[ c ][ 0 ] + cf.a3[ c ][ 1 ] * ptc ) );
+        }
+        const double e2 = std::sqrt( std::max( 0.0, cf.c2[ c ][ 0 ] + 2 * ptc * cf.c2[ c ][ 1 ] + ptc * ptc * cf.c2[ c ][ 2 ] ) );
+        const double e3 = std::sqrt( std::max( 0.0, cf.c3[ c ][ 0 ] + 2 * ptc * cf.c3[ c ][ 1 ] + ptc * ptc * cf.c3[ c ][ 2 ] ) );
+        if ( std::fabs( cf.err_shift ) > 1e-6 )
+        {
+            const double v2n = v2, v3n = v3;
+            if ( cf.err_which != 3 ) v2 = std::min( 0.5, std::max( 0.0, v2n + cf.err_shift * e2 ) );
+            if ( cf.err_which == 0 ) v3 = std::min( 0.5, std::max( 0.0, v3n - cf.err_shift * e3 ) );
+            if ( cf.err_which == 3 ) v3 = std::min( 0.5, std::max( 0.0, v3n + cf.err_shift * e3 ) );
+        }
+        const int s0 = h -> FindBin( k_side_lo ), s1 = h -> FindBin( k_side_hi );
+        const double side_sum = h -> Integral( s0, s1 ), side_mean = side_sum / ( s1 - s0 + 1 );
+        const double shape_side = shape_int( v2, v3, k_side_lo, k_side_hi ) / ( k_side_hi - k_side_lo );
+        if ( !( shape_side > 0 ) ) return false;
+        double level = side_mean / shape_side;
+        if ( std::fabs( cf.lvl_shift ) > 1e-6 && side_sum > 0 ) level *= 1.0 + cf.lvl_shift / std::sqrt( side_sum );
+        const double bw = h -> GetBinWidth( 1 );
+        for ( int k = 1; k <= out -> GetNbinsX(); ++k )
+        {
+            const double a = out -> GetBinLowEdge( k ), b = a + out -> GetBinWidth( k );
+            out -> SetBinContent( k, level * shape_int( v2, v3, a, b ) / bw );
+        }
+        return true;
+    };
+    auto subtract = [ k_pi ]( TH1D * raw, TH1D * bkg, const char * name, double lo )
+    {
+        auto * s = static_cast< TH1D * >( raw -> Clone( name ) );
+        s -> Add( bkg, -1 );
+        for ( int k = 1; k <= s -> GetNbinsX(); ++k )
+        {
+            if ( s -> GetBinCenter( k ) < lo )
+            {
+                s -> SetBinContent( k, 0 );
+                s -> SetBinError( k, 0 );
+            }
+        }
+        s -> GetXaxis() -> SetRangeUser( lo, k_pi );
+        return s;
+    };
+    auto region = []( TH1D * raw, const char * name, double lo, double hi )
+    {
+        auto * r = static_cast< TH1D * >( raw -> Clone( name ) );
+        for ( int k = 1; k <= r -> GetNbinsX(); ++k )
+        {
+            const double x = r -> GetBinCenter( k );
+            if ( x < lo || x > hi ) r -> SetBinContent( k, 0 );
+            r -> SetBinError( k, 0 );
+        }
+        return r;
+    };
+
+
+    const int k_lead_lo = 7, k_sub_lo = 1;   // pT,1 >= ptb[7] = 25.0 GeV, pT,2 >= ptb[1] = 8.4 GeV, as the old figure
+    const char * k_cent_short[ k_ncent ] = { "0-10%", "10-30%", "30-50%", "50-90%" };
+    (void) k_cent;
+
+    // canvas geometry: equal frame widths, left margin only on the first pad
+    std::vector< int > cls;
+    for ( int c = 0; c < k_ncent; ++c ) if ( classes.find( std::to_string( c ) ) != std::string::npos ) cls.push_back( c );
+    const int npan = cls.size();
+    if ( npan == 0 ) return 1;
+    const int k_w = 1500, k_h = 760;
+    const double k_l = 0.078, k_li = 0.048, k_r = 0.008, k_b = 0.14, k_t = 0.065;   // canvas fractions; k_li = y labels of inner pads
+    const double fw = ( 1.0 - k_l - ( npan - 1 ) * k_li - k_r ) / npan;
+    const int k_tag = 36, k_txt = 30, k_leg = 26, k_lab = 32, k_tit = 36, k_pl = 34;   // pixel font sizes
+    auto * cv = new TCanvas( "c_dphi_comb_three", "", k_w, k_h );
+
+    int n_written = 0;
+    for ( int ip = 0; ip < npan; ++ip )
+    {
+        const int c = cls[ ip ];
+        const std::string infile = histdir + Form( "/unfolding_hists_preload_AA_cent_%d_r03_nominal.root", c );
+        auto * f = TFile::Open( infile.c_str() );
+        if ( !f || f -> IsZombie() )
+        {
+            std::cout << "paper_comb_dphi_aajes_v2 - cannot open " << infile << std::endl;
+            return 1;
+        }
+        TH1D * h_ex = nullptr, * h_gap = nullptr, * h_b = nullptr;
+        std::vector< TH1D * > h_bv( k_vars.size(), nullptr );
+        for ( int i = k_lead_lo; i < nom.nb; ++i )
+        {
+            for ( int j = k_sub_lo; j <= i; ++j )
+            {
+                auto * h = dynamic_cast< TH1D * >( f -> Get( Form( "h_dphi_exclusive_%d_%d", i, j ) ) );
+                auto * g = dynamic_cast< TH1D * >( f -> Get( Form( "h_dphi_eta_inclusive_%d_%d", i, j ) ) );
+                if ( !h || !g ) continue;
+                if ( !h_ex )
+                {
+                    h_ex = static_cast< TH1D * >( h -> Clone( Form( "h_ex_%d", c ) ) );
+                    h_ex -> Reset();
+                    h_ex -> SetDirectory( nullptr );
+                    h_gap = static_cast< TH1D * >( h_ex -> Clone( Form( "h_gap_%d", c ) ) );
+                    h_b = static_cast< TH1D * >( h_ex -> Clone( Form( "h_b_%d", c ) ) );
+                    for ( size_t v = 0; v < k_vars.size(); ++v ) h_bv[ v ] = static_cast< TH1D * >( h_ex -> Clone( Form( "h_bv_%d_%zu", c, v ) ) );
+                }
+                h_ex -> Add( h );
+                h_gap -> Add( g );
+                auto * tmp = static_cast< TH1D * >( h_ex -> Clone( "tmp_b" ) );
+                if ( make_bkg( nom, c, j, h, g, tmp ) ) h_b -> Add( tmp );
+                for ( size_t v = 0; v < k_vars.size(); ++v )
+                {
+                    if ( var_conf[ v ].ok && make_bkg( var_conf[ v ], c, j, h, g, tmp ) ) h_bv[ v ] -> Add( tmp );
+                }
+                delete tmp;
+            }
+        }
+        f -> Close();
+        if ( !h_ex || h_ex -> Integral() <= 0 )
+        {
+            std::cout << "paper_comb_dphi_aajes_v2 - no exclusive pairs for class " << c << std::endl;
+            continue;
+        }
+        const int s0 = h_ex -> FindBin( k_side_lo ), s1 = h_ex -> FindBin( k_side_hi );
+        if ( h_gap -> Integral( s0, s1 ) > 0 ) h_gap -> Scale( h_ex -> Integral( s0, s1 ) / h_gap -> Integral( s0, s1 ) );
+
+        auto * h_sub = subtract( h_ex, h_b, Form( "h_sub_%d", c ), nom.dcut );
+        std::vector< TH1D * > h_subv( k_vars.size(), nullptr );
+        for ( size_t v = 0; v < k_vars.size(); ++v ) if ( var_conf[ v ].ok ) h_subv[ v ] = subtract( h_ex, h_bv[ v ], Form( "h_subv_%d_%zu", c, v ), nom.dcut );
+        auto * h_norm = region( h_ex, Form( "h_norm_%d", c ), k_side_lo, k_side_hi );
+        auto * h_sig = region( h_ex, Form( "h_sig_%d", c ), nom.dcut, k_pi + 1e-6 );
+
+        // styles of v1
+        h_norm -> SetFillColorAlpha( kYellow, 0.28 );
+        h_norm -> SetLineColor( kOrange + 7 );
+        h_norm -> SetLineStyle( 3 );
+        h_sig -> SetFillColorAlpha( kGreen + 1, 0.22 );
+        h_sig -> SetLineColor( kGreen + 3 );
+        h_sig -> SetLineStyle( 3 );
+        h_b -> SetLineColor( kGray + 2 );
+        h_b -> SetLineWidth( 2 );
+        h_b -> SetLineStyle( 7 );
+        h_gap -> SetMarkerStyle( 21 );
+        h_gap -> SetMarkerSize( 1.0 );
+        h_gap -> SetMarkerColor( kCyan + 2 );
+        h_gap -> SetLineColor( kCyan + 2 );
+        h_ex -> SetMarkerStyle( 20 );
+        h_ex -> SetMarkerSize( 1.1 );
+        h_ex -> SetMarkerColor( kBlack );
+        h_ex -> SetLineColor( kBlack );
+        h_ex -> SetLineWidth( 2 );
+        h_sub -> SetMarkerStyle( 22 );
+        h_sub -> SetMarkerSize( 1.3 );
+        h_sub -> SetMarkerColor( kRed + 1 );
+        h_sub -> SetLineColor( kRed + 1 );
+        h_sub -> SetLineWidth( 2 );
+        const int vcol[ 3 ] = { kBlue + 1, kMagenta + 2, kOrange + 7 };
+        const int vsty[ 3 ] = { 2, 3, 9 };
+        for ( size_t v = 0; v < k_vars.size(); ++v )
+        {
+            if ( !h_subv[ v ] ) continue;
+            h_subv[ v ] -> SetLineColor( vcol[ v / 2 ] );
+            h_subv[ v ] -> SetLineStyle( vsty[ v / 2 ] );
+            h_subv[ v ] -> SetLineWidth( 2 );
+        }
+
+        // label stack (a) and legend (c) take the top part of the frame: data stay below k_dfrac of the y range
+        const double k_dfrac = 0.45;
+        double ymax = 0;
+        for ( int k = 1; k <= h_ex -> GetNbinsX(); ++k ) ymax = std::max( { ymax, h_ex -> GetBinContent( k ) + h_ex -> GetBinError( k ), h_gap -> GetBinContent( k ) + h_gap -> GetBinError( k ), h_b -> GetBinContent( k ) } );
+        double ymin = 0;
+        for ( size_t v = 0; v < k_vars.size(); ++v ) if ( h_subv[ v ] ) ymin = std::min( ymin, h_subv[ v ] -> GetMinimum() );
+        ymin = std::min( ymin, h_sub -> GetMinimum() - h_sub -> GetBinError( h_sub -> GetMinimumBin() ) );
+        ymin = ymin < 0 ? 1.15 * ymin : 0.0;
+        ymax = ymax / k_dfrac;
+        ymin = std::min( ymin, -0.09 * ymax );   // room below zero for the panel label under the low-delta-phi points
+
+        // pad ip
+        const double x0 = ip == 0 ? 0.0 : k_l + ip * fw + ( ip - 1 ) * k_li;
+        const double x1 = ip == npan - 1 ? 1.0 : k_l + ( ip + 1 ) * fw + ip * k_li;
+        cv -> cd();
+        auto * pad = new TPad( Form( "p_%d", ip ), "", x0, 0.0, x1, 1.0 );
+        const double pw = x1 - x0;
+        pad -> SetLeftMargin( ( ip == 0 ? k_l : k_li ) / pw );
+        pad -> SetRightMargin( ip == npan - 1 ? k_r / pw : 0.0 );
+        pad -> SetBottomMargin( k_b );
+        pad -> SetTopMargin( k_t );
+        pad -> SetFillStyle( 4000 );
+        pad -> Draw();
+        pad -> cd();
+
+        // the x range stops short of pi on inner pads so that the tick label "3" of one pad does not touch the "0" of the next
+        auto * fr = pad -> DrawFrame( 0, ymin, k_pi, ymax );
+        auto * xa = fr -> GetXaxis();
+        auto * ya = fr -> GetYaxis();
+        xa -> SetTitle( "#Delta#phi [rad]" );
+        ya -> SetTitle( ip == 0 ? "Counts" : "" );
+        for ( auto * a : { xa, ya } )
+        {
+            a -> SetLabelFont( 43 );
+            a -> SetTitleFont( 43 );
+            a -> SetLabelSize( k_lab );
+            a -> SetTitleSize( k_tit );
+        }
+        xa -> SetNdivisions( 505 );
+        xa -> SetTitleOffset( 1.25 );
+        xa -> SetLabelOffset( 0.012 );
+        ya -> SetNdivisions( 505 );
+        ya -> SetMaxDigits( 3 );
+        ya -> SetTitleOffset( 1.55 );
+        ya -> SetLabelOffset( 0.008 );
+        ya -> SetTickLength( 0.02 );
+        xa -> SetTickLength( 0.025 );
+        h_norm -> Draw( "hist same" );
+        h_sig -> Draw( "hist same" );
+        h_b -> Draw( "hist same ][" );
+        h_gap -> Draw( "PE same" );
+        for ( size_t v = 0; v < k_vars.size(); ++v ) if ( h_subv[ v ] ) h_subv[ v ] -> Draw( "hist same ][" );
+        h_sub -> Draw( "PE same" );
+        h_ex -> Draw( "PE same" );
+
+        const double lm = pad -> GetLeftMargin();
+        TLatex l;
+        l.SetNDC();
+        l.SetTextFont( 43 );
+        if ( ip == 0 )
+        {
+            const double lx = lm + 0.035, ly = 0.87, dy = 0.058;
+            l.SetTextSize( k_tag );
+            l.DrawLatex( lx, ly, "#it{#bf{sPHENIX}} Internal" );
+            l.SetTextSize( k_txt );
+            l.DrawLatex( lx, ly - 1 * dy, "Au+Au #sqrt{s_{NN}} = 200 GeV" );
+            l.DrawLatex( lx, ly - 2 * dy, "anti-k_{t} R = 0.3" );
+            l.DrawLatex( lx, ly - 3 * dy, Form( "p_{T,1} #geq %.1f GeV", ptb[ k_lead_lo ] ) );
+            l.DrawLatex( lx, ly - 4 * dy, Form( "p_{T,2} #geq %.1f GeV", ptb[ k_sub_lo ] ) );
+        }
+        l.SetTextFont( 63 );   // bold, pixel size
+        l.SetTextSize( k_pl );
+        l.DrawLatex( lm + 0.035, k_b + 0.022, Form( "%s %s", k_pan[ c ], k_cent_short[ c ] ) );
+
+        if ( ip == npan - 1 )
+        {
+            const double lx0 = lm + 0.03;
+            auto * lg = new TLegend( lx0, 0.575, 0.99, 0.925 );
+            lg -> SetBorderSize( 0 );
+            lg -> SetFillStyle( 0 );
+            lg -> SetTextFont( 43 );
+            lg -> SetTextSize( k_leg );
+            lg -> SetMargin( 0.16 );
+            lg -> AddEntry( h_ex, "Raw exclusive pairs", "PE" );
+            lg -> AddEntry( h_b, "Flow-modulated background", "L" );
+            lg -> AddEntry( h_gap, "Inclusive pairs, |#Delta#eta| > 0.8", "PE" );
+            lg -> AddEntry( h_sub, "Subtracted exclusive pairs", "PE" );
+            if ( h_subv[ 0 ] ) lg -> AddEntry( h_subv[ 0 ], "v_{2,2} #pm 1#sigma", "L" );
+            if ( h_subv[ 2 ] ) lg -> AddEntry( h_subv[ 2 ], "v_{3,3} #pm 1#sigma", "L" );
+            if ( h_subv[ 4 ] ) lg -> AddEntry( h_subv[ 4 ], "Level #pm 1#sigma", "L" );
+            lg -> AddEntry( h_sig, "Signal region", "F" );
+            lg -> AddEntry( h_norm, "Flow normalization region", "F" );
+            lg -> Draw();
+        }
+        pad -> RedrawAxis();
+
+        const int w0 = h_ex -> FindBin( nom.dcut ), wn = h_ex -> GetNbinsX();
+        std::cout << "  class " << c << ": window pairs " << h_ex -> Integral( w0, wn ) << ", background " << h_b -> Integral( w0, wn ) << std::endl;
+        for ( size_t v = 0; v < k_vars.size(); ++v )
+        {
+            if ( !h_subv[ v ] ) continue;
+            double dmax = 0, dmax_err = 0;
+            for ( int k = w0; k <= wn; ++k )
+            {
+                const double d = std::fabs( h_subv[ v ] -> GetBinContent( k ) - h_sub -> GetBinContent( k ) );
+                if ( d > dmax )
+                {
+                    dmax = d;
+                    dmax_err = h_sub -> GetBinError( k );
+                }
+            }
+            std::cout << "    " << k_vars[ v ] << ": max |var - nom| in window " << dmax << " (stat error of that bin " << dmax_err << ")" << std::endl;
+        }
+        ++n_written;
+    }
+    if ( n_written == 0 )
+    {
+        std::cout << "paper_comb_dphi_aajes_v2 - nothing written" << std::endl;
+        return 1;
+    }
+    const std::string out = outdir + Form( "/dphi_comb_three_panel%s.pdf", suffix.c_str() );
+    cv -> SaveAs( out.c_str() );
+    std::cout << "Wrote " << out << std::endl;
+    return 0;
+}
+
+#endif

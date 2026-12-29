@@ -1,0 +1,13 @@
+# unf_structure_v1.job: unf_structure_v1.sh for 0-10, 10-30, 30-50 % (one class per job), 3 jobs, nrep 20, about 10-20 min each, 1 GB (0.55 GB measured).
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/unf_structure_v1.sh
+Arguments      = "$(PROCESS) 20"
+getenv         = DIJET_ANA
+request_memory = 1GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_unf_structure_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/unf_structure_v1_$(CLUSTER)_$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/unf_structure_v1_$(CLUSTER)_$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue 3

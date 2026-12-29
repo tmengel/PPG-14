@@ -1,0 +1,14 @@
+# feedup_lead20_v1.job: data stage of final_v2 with the reco leading region from 20.85 GeV (feed-up study), one job, four classes,
+# about 15 min, 3 GB (feedup_lead20_v1.sh).
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/feedup_lead20_v1.sh
+Arguments      = "'0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_feedup_lead20
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/feedup_lead20_v1_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/feedup_lead20_v1_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

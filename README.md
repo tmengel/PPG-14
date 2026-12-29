@@ -17,31 +17,69 @@ record of how the trees were made and are not part of the rerun).
 
 ## Result
 
-`<x_J>` over 0.28 < x_J < 1, truth leading jet 30-43.2 GeV, +- stat +- sys, after the binning correction of the projection:
+Published result: **"final_v2" with the systematic recipe v14 (2026-12-29 evening)**. `<x_J>` over 0.28 < x_J < 1, truth leading
+jet 30-43.2 GeV, sub-leading above 10.1 GeV, +- stat +- sys, after the binning correction of the projection:
 
 | 0-10 % | 10-30 % | 30-50 % | 50-90 % | p+p |
 |---|---|---|---|---|
-| 0.5920 +- 0.0123 +- 0.0371 | 0.6762 +- 0.0095 +- 0.0097 | 0.7218 +- 0.0104 +- 0.0040 | 0.7475 +- 0.0145 +- 0.0074 | 0.7747 +- 0.0013 +0.0043 -0.0063 |
+| 0.5732 +- 0.0135 +- 0.0536 | 0.6713 +- 0.0098 +- 0.0454 | 0.7226 +- 0.0104 +- 0.0105 | 0.7476 +- 0.0145 +- 0.0108 | 0.7737 +- 0.0013 +0.0078 -0.0090 |
 
-Binning correction (as in PPG-08): per x_J bin, the mean of three finer unfoldings (truth grid x2, truth grid x3, direct x_J
-cells) over the projection of the (pT1, pT2) grid; one correction per result (nominal, every variation, the result without the
-prior update, in each class; p+p nominal, JES and JER up / down); systematics rebuilt from the corrected results with the same recipe.
-Statistical uncertainty from toys that include the correction (200 data toys, prior re-derived per toy in Au+Au; 100 response toys
-per method); the `<x_J>` uncertainty is the toy spread. Code: `macros/analysis/crosschecks/{finebin_unfold_v2,direct_xj_unfold_v2,
-proj_correction_stat_v1,proj_correction_v4}.C`, `condor/analysis/proj_correction_{v2,pp_v2}.job`, `proj_correction_stat_v2.job`;
-figures `plotting/results/plot_final_aajes_v4.C` (`docs/FIGURES.md`).
+Parts of the Au+Au systematic uncertainty on `<x_J>`:
 
-Before the correction (steps 1-8 below; the unfolding run is the same): 0.5754 / 0.6594 / 0.7031 / 0.7298, p+p 0.7547 (p+p JER up /
-down 0.7581 / 0.7499, JES up / down 0.7511 / 0.7567). Per-bin values of that stage: `<run base>/sys/unfold_sys_v3.txt`.
+| Class | JES | JER | comb | unfolding | method | efficiency |
+|---|---|---|---|---|---|---|
+| 0-10 % | 0.0228 | 0.0073 | 0.0219 | 0.0411 | 0.0020 | 0.0115 |
+| 10-30 % | 0.0166 | 0.0134 | 0.0155 | 0.0363 | 0.0020 | 0.0063 |
+| 30-50 % | 0.0076 | 0.0044 | 0.0036 | 0.0037 | 0.0020 | 0.0005 |
+| 50-90 % | 0.0068 | 0.0049 | 0.0010 | 0.0064 | 0.0021 | 0 |
 
-Refolding chi2/ndf: 16.1 / 9.3 / 1.7 / 0.7. Closure on independent halves of the simulation (2+2 iterations): within its
-statistical uncertainty in all four classes (`macros/analysis/crosschecks/closure_half_v2.sh`). Both are made on the projection.
+p+p is corrected for the MBD efficiency of the triggered dijets (`pp_mbd_eff_v2`; 0.7747 before, shift -0.0011 +- 0.0004).
+`<x_J>`(Au+Au) - `<x_J>`(p+p): -0.2004 / -0.1024 / -0.0510 / -0.0261 (JES and JER correlated between the two systems;
+`sys_corr_update_v1.txt` of the publication). The tables and figures of the publication are in the analysis working directory,
+`ppg14/results/final` (`README.md` there has the history of the recipes, `PUBLISHED.txt` the md5 sums and sources); the v13
+publication is `ppg14/archive/results/final_v2_v13_20261229/`.
+
+The chain "final_v2" (after the review of 2026-12-21): `condor/analysis/final_v2_chain_v7.sh` with `configs/unfolding_final_v2/`
+(per-pair sub-leading efficiency, flow trend refitted on the final data, every variation with its own prior update, Bayes 2 / 2).
+Binning correction: per x_J bin, the mean of three finer unfoldings (truth grid x2, truth grid x3, direct x_J cells) over the
+projection of the (pT1, pT2) grid, one correction per result. Statistical uncertainty from toys that include the correction
+(200 data toys with the prior re-derived per toy in Au+Au, 100 response toys per method).
+
+Systematic recipe v14, in quadrature per x_J bin: JES (larger of the +-2.6 % shifts (+) residual Au+Au correction set to unity below
+25 GeV) (+) JER (+) combinatoric (level, v22, v33, sideband range (+) non-closure of the subtraction on PYTHIA jets embedded into
+minimum-bias Au+Au data, with the matched jets at 1.37 and the other jets at 1.55 times the raw pT: runs `OVLMIXUP` / `OVLMIXDN`)
+(+) unfolding = max(prior update, closure on a reweighted truth, iterations) (+) spread of the three binning-correction methods
+(+) sub-leading efficiency = larger of the runs `EFFK` / `EFFKOWN`, in which the efficiency correction is divided by the ratio
+kappa of the true to the Poisson efficiency measured on PYTHIA embedded into minimum-bias data (replaces the inclusive-selection term
+of v11-v13). Each variation run is the full chain with its own prior update; the term is |variation / nominal - 1| (larger of up and
+down) after the nominal binning correction.
+
+Code: `macros/analysis/crosschecks/proj_correction_v{9,11,12,13,14}.C`, `sys_signed_cov_v2.C`, `sys_corr_update_v1.C`,
+`overlay_closure_{fill_v2,ana_v3}.C`, `make_ovl_configs_v1.py`, `overlay_eff_ana_v2.C`, `pp_mbd_eff_v2.C`, `pp_mbd_apply_v1.C`,
+`configs/unfolding_ncorr_v1/{OVLMIXUP,OVLMIXDN,EFFK,EFFKOWN}`; figures `plotting/results/plot_final_aajes_v7.C`,
+`macros/analysis/figures/{make_paper_model_curves_v2,paper_xj_aajes_v2,paper_f123_drafts_v12,paper_dxj_vs_raa_v6,note_pp_compare_projcorr_v2}.C`
+(`docs/FIGURES.md`). Everything after the unfolding runs, from the stored runs to the published tables and figures, is one script:
+`macros/analysis/make_final_v2_v14.sh <new directory>` (2026-12-29: tables and ROOT files identical to `ppg14/results/final`, 30
+figures pixel-identical; `docs/REPRODUCTION.md`, section "final_v2").
+
+Known limits of the central classes (studies of 2026-12-23 to 12-29, cross checks only; `docs/FIGURES.md`, section "Studies after
+2026-12-22"): the refolded result does not describe the reconstructed data in 0-10 % and 10-30 % (chi2 / ndf 2508 / 41 and 665 / 43 with
+data errors, 204 and 115 with the statistical errors of the simulation; 64 / 37 and 25 / 33 in 30-50 % and 50-90 %), and in 0-10 % the
+result at two iterations depends strongly on the prior.
+
+**Which sections describe what.** "What the chain does" and "How to rerun" below describe the chain of 2026-12-17 (`unfold_v3.sh`,
+`configs/unfolding_aajes_is`, step 8 with `unfold_sys_v3.C`); the expected output of step 8 is that result, not the published one.
+The published result changes the unfolding stage and everything after it: `configs/unfolding_final_v2/` (per-pair efficiency, refitted
+trends `trendcov_aajes127.txt`, sideband-range variations), `condor/analysis/final_v2_chain_v1.{sh,job}` for the nominal and the
+variations (later runs `final_v2_chain_v7.sh`), the runs of the binning correction, toys, iterations, closure and B11, and the
+post-processing v9 -> v14. The commands are in `docs/REPRODUCTION.md`, section "final_v2"; the stores in `docs/INPUTS.md`, section 6.
+The data pass and the response trees (steps 1-3) are the same in both.
 
 ## What the chain does
 
 | Item | Choice | Where it is set |
 |---|---|---|
-| Data | 127 runs; nine late runs with the centrality table of a neighbouring run; main and +-5 ns bunches | `lists/data/aajes_chunks_v1/`, `configs/paths/data.env` |
+| Data | 127 runs; nine late runs with the centrality table of a neighboring run; main and +-5 ns bunches | `lists/data/aajes_chunks_v1/`, `configs/paths/data.env` |
 | Jets | anti-kT R = 0.3, release ana.589, CDB calo004 (MDC2 for simulation), EM-fraction-dependent JES | `setup.sh`, `macros/fun4all` |
 | Data jet pT | c(class, pT0, f_EM) x pT0, pT0 = calibrated pT / 0.9311 (in-situ factor; divided, never multiplied) | `macros/preprocessing/data/data_tree_v2.C`, `condor/data/aajes_chunk_v1.sh` |
 | Residual Au+Au JES c | from the response maps of the unscaled-tower simulation; the same c on the simulation's reco pT | `macros/calibrations/aa_residual_jes/`, `output/calibrations/aa_residual_jes/` |
@@ -51,7 +89,7 @@ statistical uncertainty in all four classes (`macros/analysis/crosschecks/closur
 | Sub-leading jet efficiency | from the same data | `condor/data/aajes_merge_v1.sh` |
 | Unfolding | 2D Bayes in (pT,1, pT,2), per-bin prior updated once, 2 iterations in every class, reco underflow 25-30 GeV, truth floor 8.4 GeV | `macros/analysis/run_one_update_v2.sh`, `configs/unfolding_aajes_is/binning_AA.config` |
 | Statistical error | 100 response toys (+) 200 data toys, prior re-derived in every data toy (`unfoldDataStatPrior_AA.C`); p+p: prior fixed | `macros/analysis/unfolding/xjSystematics.C` |
-| Systematics | JES +-2.6 % (+) JER up / down (+) combinatoric (largest of three sideband / normalisation choices, level, v22 fit, v33 fit) (+) prior update (result without the update vs nominal); symmetric, quadrature, per x_J bin | `macros/analysis/unfolding/unfold_sys_v3.C` |
+| Systematics | JES +-2.6 % (+) JER up / down (+) combinatoric (largest of three sideband / normalization choices, level, v22 fit, v33 fit) (+) prior update (result without the update vs nominal); symmetric, quadrature, per x_J bin | `macros/analysis/unfolding/unfold_sys_v3.C` |
 | p+p reference | D. Lis's p+p trees through the same unfolding code and binning; data pT / 0.9311; JER and JES +-2.6 % variations | `condor/analysis/pp_unfold.sh`, `macros/analysis/pp/` |
 
 ## Layout
@@ -76,7 +114,7 @@ On an SDCC sPHENIX node. Every step refuses to overwrite an existing output; a r
 directory does not exist (state in `docs/REPRODUCTION.md`). The job files pass `FINAL_STORE` of the submitting shell to the jobs.
 
 ```
-git clone git@github.com:tmengel/PPG-14.git && cd PPG-14
+gh repo clone tmengel/PPG-14 && cd PPG-14
 source setup.sh            # release, CDB tag, paths; prints the configuration
 ./build.sh                 # once: local packages into install/ana.589 (about 10 min)
 mkdir -p condor/logs/{data,sim,analysis}

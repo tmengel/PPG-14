@@ -1,0 +1,22 @@
+# overlay_eff_fill_v2.job (2026-12-29): overlay_eff_fill_v2.sh (per-sample truth window) on the three PPG-04 overlay samples, all 76 files
+# per job, at the raw scales 1.37 and 1.55 = 6 jobs of 2-10 min (v1 jobs measured 1-9 min, peak below 1 GB).
+# Outputs: /sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_overlayeff_20261229/w2/s<tag>/fill/<Sample>/part_0.root
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/overlay_eff_fill_v2.sh
+Arguments      = "$(sample) 0 76"
+environment    = "OVL_SCALE=$(scale) OVL_STORE=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_overlayeff_20261229/w2/s$(tag)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+batch_name     = ppg14_overlay_eff_w2
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/overlay_eff_fill_v2_s$(tag)_$(sample)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/overlay_eff_fill_v2_s$(tag)_$(sample)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue sample, scale, tag from (
+  Jet10 1.37 137
+  Jet20 1.37 137
+  Jet30 1.37 137
+  Jet10 1.55 155
+  Jet20 1.55 155
+  Jet30 1.55 155
+)

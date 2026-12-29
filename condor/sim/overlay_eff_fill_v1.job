@@ -1,0 +1,23 @@
+# overlay_eff_fill_v1.job (2026-12-29): overlay_eff_fill_v1.sh on the PPG-04 overlay trees (3 samples x 2 parts of 38 files) and the
+# minimum-bias data trees (MB, 2 parts of 38 files) = 8 jobs. Measured interactively: overlay 20000 events in 6-20 s and 580 MB;
+# minimum bias 45895 events in 27 s and 350 MB, i.e. about 5-15 min per job.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/overlay_eff_fill_v1.sh
+Arguments      = "$(sample) $(part)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+batch_name     = ppg14_overlay_eff
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/overlay_eff_fill_$(sample)_$(part)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/overlay_eff_fill_$(sample)_$(part)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue sample, part from (
+  Jet10 0
+  Jet10 1
+  Jet20 0
+  Jet20 1
+  Jet30 0
+  Jet30 1
+  MB 0
+  MB 1
+)

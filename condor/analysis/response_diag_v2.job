@@ -1,0 +1,13 @@
+# response_diag_v2.job: exact refold and simulation-statistics errors of the refold (response_diag_v2.sh): 1 job, about 35 min, 2 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/response_diag_v2.sh
+Arguments      = "1000"
+getenv         = DIJET_ANA
+request_memory = 5GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_response_diag_v2
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/response_diag_v2_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/response_diag_v2_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

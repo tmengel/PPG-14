@@ -1,0 +1,16 @@
+# mask_eff_data_v1.job (PPG-14, 2026-12-28): data side of the masking-efficiency study, 8 groups of about 45 chunks (about 20 minutes
+# each; condor/analysis/mask_eff_data_v1.sh). Submit after "source setup.sh", "export CC_STORE=<directory>" and
+# "mkdir -p $DIJET_ANA/condor/logs/analysis".
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/mask_eff_data_v1.sh
+Arguments      = "$(PROCESS) 8"
+getenv         = CC_STORE
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+request_disk   = 20GB
+batch_name     = mask_eff_data_v1
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/mask_eff_data_v1_$(PROCESS).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/mask_eff_data_v1_$(PROCESS).err
+Log            = /tmp/condorjob-tmengel.log
+Queue 8

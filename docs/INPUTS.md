@@ -9,7 +9,7 @@ this chain. Variables are those of `configs/paths/*.env`.
 |---|---|---|---|
 | `N/data_v002` | `DATA_TREES_MAIN` | analysis trees `anatree_v5_<run>_<chunk>.root` of the 118 runs with CDB centrality, 9,581 files | `condor/data/make_trees.sh` (`macros/fun4all/data`) from DST_CALOFITTING `ana588_pcdb004_v001`, ana.589, calo004 |
 | `N/data_v002_nine` | `DATA_TREES_NINE` | the same for the nine late runs, 2,132 files | same |
-| `N/centcalib_lead24_20261213/tables/centcalib_tables_nn_v1.root` | `CENT_TABLE_NINE` | centrality table of the nine runs (table of a neighbouring run) | `macros/preprocessing/data/centcalib_*.C` |
+| `N/centcalib_lead24_20261213/tables/centcalib_tables_nn_v1.root` | `CENT_TABLE_NINE` | centrality table of the nine runs (table of a neighboring run) | `macros/preprocessing/data/centcalib_*.C` |
 | `N/embed_v002_unscaled` | `EMBED_DIR` | PYTHIA8 + HIJING embedding trees, unscaled HIJING towers, 2,014 files | `condor/sim/make_embed_trees.sh` with the payloads `output/calibrations/sim/rho_v4_emb_unscaled_20261211` |
 | `N/embed_v002_hijsumet` | `HIJ_EMB` | friend trees: HIJING-only sum E_T per event, 2,014 files | `condor/sim/hijsumet_v1.job` (HIJING-only tower sums from the embedding DSTs, `macros/fun4all/sim/Fun4All_HijSumET_v1.C`), `hijsumet_merge_v2.job`; see "Friend trees" below |
 | `N/mdc2_v003_unscaled` | `MDC2_DIR` | MDC2 jet10 / jet20 / jet30 trees, unscaled towers, 4,500 files | `condor/sim/make_mdc2_trees.sh` with `output/calibrations/sim/rho_v4_mdc2_central_unscaled_20261211` |
@@ -87,3 +87,27 @@ Inputs of the half closure of the note (`N/closure_half_A2wv16_20261217`):
 |---|---|---|
 | Even / odd simulation halves of the note's half closure (`N/closure_half_A2wv16_20261217/{even,odd}`) | 29 MB + 29 MB | `closure_half_v2.sh` (1st, 2nd argument); remade by `condor/sim/kappasim_A2wv16.sh` |
 | `centrality/ vertex/ sumeT/` reweights the halves used (`N/closure_half_A2wv16_20261217/reweight`; from an earlier run, A2W_AAJES, not the final A2W_AAJES_IS) | 5 MB | `kappasim_A2wv16.sh` (`CC_RWDIR`); for a remake with the final weights use `S/A1_scaled/perbin/one_update_perbin` |
+
+## 6. Stores of the published result final_v2, recipe v14 (2026-12-29)
+
+`S` = `/sphenix/tg/tg01/jets/tmengel/ppg14`, `F2` = `S/final_v2_20261221` (its `README.md` lists every subdirectory). Read only.
+Section 3 is the store of the 12-17 result; the data stage and the response trees there are also the inputs of final_v2.
+
+| Store | Content | Made by | Read by |
+|---|---|---|---|
+| `F2/runs/<variation>` | final_v2 unfolding runs (nominal and every variation, own prior update each) | `condor/analysis/final_v2_chain_v1.{sh,job}` (later runs `final_v2_chain_v7.sh`), `configs/unfolding_final_v2/` | `proj_correction_v3..v14.C` |
+| `F2/views/{all,nominal}/unfolding_hists` | link views of the runs | `final_v2_chain_v1.sh` | `proj_correction_v11.C`, `v13.C` |
+| `F2/proj_correction_v3` (+ `stat_v1`) | finer unfoldings of the binning correction and their toys | `condor/analysis/proj_correction_v3.job`, `proj_correction_stat_v1.C` | `proj_correction_v9.C` |
+| `F2/iterscan_npnf`, `F2/iterscan_npnf_pp` | iteration scans, Au+Au and p+p | `macros/analysis/crosschecks/iterscan_npnf_run_all_v2.sh` | `proj_correction_v9.C` |
+| `F2/closure_reweighted` | closure on the reweighted truth (perbindata) | `macros/analysis/crosschecks/closure_reweighted_run_v1.sh` | `proj_correction_v9.C` |
+| `F2/b11_jes_low_v1/unity` | JES unity below 25 GeV | `condor/analysis/b11_unfold_v1.{sh,job}` | `proj_correction_v9.C` |
+| `F2/noeff_v1` | run without the efficiency correction (size limit of the v11-v13 inclusive term) | `condor/analysis/final_v2_noeff_v1.{sh,job}` | `proj_correction_v11.C` |
+| `F2/ncorr_v1/{OVLMIXUP,OVLMIXDN,EFFK,EFFKOWN}` | variation runs of recipe v14 (`configs/unfolding_ncorr_v1/`); `OVLUP`, `OVLDN` = v13 | `condor/analysis/final_v2_ncorr_v{4,5,6,7}.job` | `proj_correction_v13.C`, `v14.C` |
+| `S/final_v2_overlayclosure_mix_20261229/fill` | PYTHIA embedded into minimum-bias data, mixed jet scale, fill output | `overlay_closure_fill_v2.C` | `overlay_closure_ana_v3.C` -> `make_ovl_configs_v1.py` |
+| `S/final_v2_overlayeff_20261229/{fill,s155,w2}` | embedded-data sample of the sub-leading efficiency | `condor/sim/overlay_eff_fill_{v2,s155_v1}.job`, `overlay_eff_ana_v2.C` | EFFK / EFFKOWN keys (by hand, section of `configs/unfolding_ncorr_v1/README.md`) |
+| `S/final_v2_ppmbdeff_v2_20261229/pp_mbd_eff_v2.{root,txt}` | p+p MBD efficiency of the dijets | `pp_mbd_eff_v2.C` | `pp_mbd_apply_v1.C` |
+| `S/PPG-14_final_20261217` | R37: full reproduction pass of the 12-17 chain from this repository (`FINAL_STORE`) | README steps 1-7 | comparisons in `docs/REPRODUCTION.md` |
+
+Outside the stores, in the analysis working directory (`/sphenix/user/tmengel/ppg14`, not in this repository): the outputs of
+`proj_correction_v9..v13.C`, `sys_signed_cov_v2.root` and the v9 p+p file, under `slides/nagle_review_ceo_20261221/plots/final_v2/`
+and `slides/pp_aajes_ceo_20261217/plots/jes_v2/`; `make_final_v2_v14.sh` reads them there (`docs/REPRODUCTION.md`, section "final_v2").

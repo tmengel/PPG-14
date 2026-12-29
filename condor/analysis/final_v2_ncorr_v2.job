@@ -1,0 +1,14 @@
+# final_v2_ncorr_v2.job: cross check MASKK (simulated masking over-correction taken out of the 0-10 % data yield) of the chain "final_v2"
+# (final_v2_ncorr_v1.sh): 1 job, classes 0 and 1 (class 1 has no factors: control), about 15 min, 3 GB.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/final_v2_ncorr_v1.sh
+Arguments      = "$(name) '0 1'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_final_v2_ncorr
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_ncorr_v2_$(name)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/final_v2_ncorr_v2_$(name)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue name in (MASKK)

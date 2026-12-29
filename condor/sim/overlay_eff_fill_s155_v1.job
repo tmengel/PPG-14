@@ -1,0 +1,22 @@
+# overlay_eff_fill_s155_v1.job (2026-12-29): overlay_eff_fill_v1.sh with the reco scale 1.55 instead of 1.37 (raw x 1.55 is the scale at
+# which the chain formula on minimum-bias data jets reproduces the data probability file in 0-10 / 10-30 %: fitted s_eff = 1.545 / 1.560,
+# overlay_eff_ana_v1.txt of the 1.37 pass). Signal and background jets are scaled alike, so the true efficiency is measured with a
+# background spectrum matched to the data at the analysis scale. One job per sample with all 76 files (the 1.37 pass took 2-4 min per
+# 38 files); output store final_v2_overlayeff_20261229/s155/fill/<Sample>/part_0.root.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/overlay_eff_fill_v1.sh
+Arguments      = "$(sample) 0 76"
+environment    = "OVL_SCALE=1.55 OVL_STORE=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_overlayeff_20261229/s155"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 1GB
+batch_name     = ppg14_overlay_eff_s155
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/overlay_eff_fill_s155_$(sample)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/overlay_eff_fill_s155_$(sample)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue sample from (
+  Jet10
+  Jet20
+  Jet30
+  MB
+)

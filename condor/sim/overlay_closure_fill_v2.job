@@ -1,0 +1,44 @@
+# overlay_closure_fill_v2.job (2026-12-29; submit with -append 'environment = "OVL_SCALE=<s> OVL_SCALE_BKG=<b> OVL_STORE=<new dir>"' and tag=<name>): closure fill on the PPG-04 overlay trees (overlay_closure_fill_v2.sh): 3 samples x 10 parts
+# of 8 files (76 files per sample) = 30 jobs of about 15-20 min, 600 MB. Trees are read in place (measured: 6000 events in 30 s).
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/sim
+Executable     = $ENV(DIJET_ANA)/condor/sim/overlay_closure_fill_v2.sh
+Arguments      = "$(sample) $(part)"
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+request_memory = 600MB
+batch_name     = ppg14_overlay_closure
+Output         = $ENV(DIJET_ANA)/condor/logs/sim/overlay_closure_fill_v2_$(tag)_$(sample)_$(part)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/sim/overlay_closure_fill_v2_$(tag)_$(sample)_$(part)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue sample, part from (
+  Jet10 0
+  Jet10 1
+  Jet10 2
+  Jet10 3
+  Jet10 4
+  Jet10 5
+  Jet10 6
+  Jet10 7
+  Jet10 8
+  Jet10 9
+  Jet20 0
+  Jet20 1
+  Jet20 2
+  Jet20 3
+  Jet20 4
+  Jet20 5
+  Jet20 6
+  Jet20 7
+  Jet20 8
+  Jet20 9
+  Jet30 0
+  Jet30 1
+  Jet30 2
+  Jet30 3
+  Jet30 4
+  Jet30 5
+  Jet30 6
+  Jet30 7
+  Jet30 8
+  Jet30 9
+)
