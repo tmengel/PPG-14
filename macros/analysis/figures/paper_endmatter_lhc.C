@@ -7,8 +7,11 @@
 //   (make_hepdata_points.py, hepdata/README.md). The read-off file lhc_dxj_raa.txt is kept as a record.
 // Output: <outdir>/endmatter_lhc_dxj_raa.pdf
 // Choices: his legend had an X-SCAPE entry with nothing drawn for it; it is left out. Style (2026-12-29): his outlined boxes and
-//   light scan band; Hybrid-C shades and JEWEL red of the body figure (Fig. 5); details at "style" below. Layout (2026-12-29, round P,
-//   shown beside Fig. 5 as panel (b)): y range, label stack, legend position, order and wording and the selection block as in Fig. 5.
+//   light scan band; Hybrid-C shades and JEWEL red of the body figure (Fig. 4); details at "style" below. Layout (2026-12-29, round P,
+//   shown beside Fig. 4 as panel (b) of Fig. 6); round Q: canvas, frame, label stack with the jet selection inside the frame and the
+//   two-column legend above the frame ("anti-k_t R = 0.4"). Round Q second pass (Fig. 6 b, matched to Fig. 4 = paper_dxj_vs_raa.C
+//   "inside"): all text 28 px, y -0.32 to +0.125, tags in two columns above the zero line, legend in one column inside the frame at
+//   the lower right with the data entry on two rows.
 //   The data box: x = CMS R_AA (p+p-yield-weighted over 14.4-28.8 GeV)
 //   with all its uncertainties; y = ATLAS Delta<x_J> with stat (+) the tilt of each system's x_J systematic (header of the points file).
 //   root -l -b -q 'paper_endmatter_lhc.C+("paper_endmatter_points/lhc_dxj_raa_hepdata.txt","plots/paper")'
@@ -66,7 +69,7 @@ int paper_endmatter_lhc( const std::string & points,
     // ---- style (2026-12-29, Tanner: J. Nagle's colors and style choices where they agree with the body figures)
     //   his: boxes filled and outlined in the same color, Hybrid-C coupling scan as a light filled band with edge lines,
     //        legend order Data / 0.404 / 0.60 / 0 to 0.60 / JEWEL and its wording, y range, data source line.
-    //   body (Fig. 5 of the Letter): Hybrid-C 0.404 and 0.60 in the body shades (0.60 the lighter one), JEWEL red,
+    //   body (Fig. 4 of the Letter): Hybrid-C 0.404 and 0.60 in the body shades (0.60 the lighter one), JEWEL red,
     //        data box gray without outline with a black marker, dashed gray zero line, sPHENIX label stack, axis titles.
     const int k_font = 43, k_sz = 28; const double k_alpha = 0.45, k_malpha = 0.55;
     const int k_c404 = TColor::GetColor( 0, 102, 204 ), k_c60 = TColor::GetColor( 102, 153, 255 );   // body Hybrid-C shades
@@ -98,8 +101,13 @@ int paper_endmatter_lhc( const std::string & points,
         return g;
     };
 
-    auto * cv = new TCanvas( "c_lhc_dxj_raa", "", 750, 625 );
-    cv -> SetLeftMargin( 0.17 ); cv -> SetRightMargin( 0.03 ); cv -> SetTopMargin( 0.03 ); cv -> SetBottomMargin( 0.15 );
+    // canvas and frame of Fig. 4 (paper_dxj_vs_raa.C, legend "inside"): 600 x 506 px frame, legend inside it
+    const double fl = 127.5, fb = 94, fw = 600, fh = 506, cw = fl + fw + 22, ch = fb + fh + 19;
+    const double k_ylo = -0.32, k_yhi = 0.125;
+    auto * cv = new TCanvas( "c_lhc_dxj_raa", "", int( cw ), int( ch ) );
+    cv -> SetLeftMargin( fl / cw ); cv -> SetRightMargin( 1 - ( fl + fw ) / cw ); cv -> SetBottomMargin( fb / ch ); cv -> SetTopMargin( 1 - ( fb + fh ) / ch );
+    auto px = [ & ]( double x ) { return x / cw; };   // canvas px -> NDC
+    auto py = [ & ]( double y ) { return y / ch; };
     cv -> SetFrameLineWidth( 2 );
     auto * fr = new TH1D( "h_frame_lhc", ";R_{AA}^{h} (14 < p_{T}^{h} < 29 GeV);#Delta#LTx_{J}#GT", 10, 0.0, 1.0 );
     fr -> SetDirectory( nullptr );
@@ -109,7 +117,7 @@ int paper_endmatter_lhc( const std::string & points,
         a -> SetNdivisions( 505 );
     }
     fr -> GetXaxis() -> SetTitleOffset( 1.3 ); fr -> GetYaxis() -> SetTitleOffset( 1.55 );
-    fr -> SetMinimum( -0.30 ); fr -> SetMaximum( 0.30 ); fr -> Draw( "AXIS" );
+    fr -> SetMinimum( k_ylo ); fr -> SetMaximum( k_yhi ); fr -> Draw( "AXIS" );
     TLine zero; zero.SetLineStyle( 2 ); zero.SetLineColor( kGray + 2 ); zero.SetLineWidth( 4 ); zero.DrawLine( 0, 0, 1, 0 );
 
     // Hybrid-C band over kappa_sc 0 to 0.60: upper edge, then the lower edge backwards; edge lines on top (his style)
@@ -137,37 +145,32 @@ int paper_endmatter_lhc( const std::string & points,
     g_dat -> SetMarkerStyle( 20 ); g_dat -> SetMarkerSize( 1.3 ); g_dat -> SetMarkerColor( kBlack ); g_dat -> Draw( "P SAME" );
     gPad -> RedrawAxis();
 
-    // layout of the body figure (Fig. 5, paper_dxj_vs_raa.C): tag and system at the top left, the selection as a left-aligned block in
-    // the lower right, one legend above the zero line with the data entry on its own row and two columns below it
-    // (left: calculations with one entry, right: the Hybrid-C entries, in the order and wording of Fig. 5)
-    text( 0.205, 0.94, "#it{#bf{sPHENIX}} Internal" );
+    // layout of Fig. 4 (paper_dxj_vs_raa.C "inside"): tags in two columns at the top of the frame, all 28 px, 38 px rows
     {
-        auto small = [ & ]( double x, double y, const char * t, int align, int size = 25 )
-        {
-            TLatex l; l.SetNDC(); l.SetTextFont( k_font ); l.SetTextSize( size ); l.SetTextAlign( align ); l.DrawLatex( x, y, t );
-        };
-        small( 0.205, 0.878, "Pb+Pb #sqrt{s_{NN}} = 5.02 TeV, 0-10%", 13 );
-        const double xl = 0.475, yt = 0.33, dt = 0.066;
-        small( xl, yt, "R = 0.4 anti-k_{t}", 13 );
-        small( xl, yt - 1 * dt, "158 < p_{T,1} < 178 GeV", 13 );
+        const double yt = py( fb + fh - 18 ), d38 = py( 38 ), xl = px( fl + 18 ), xr = px( fl + fw - 18 );
+        text( xl, yt, "#it{#bf{sPHENIX}} Internal" );
+        text( xl, yt - d38, "Pb+Pb#kern[0.25]{#sqrt{s_{NN}}} = 5.02 TeV" );
+        text( xl, yt - 2 * d38, "0-10%, anti-k_{t} R = 0.4" );
+        text( xr, yt, "158 < p_{T,1} < 178 GeV", 33 );
     }
+    // legend: one column inside the frame at the lower right, 28 px text, 36 px rows; data entry on two rows (fill box plus a
+    // label-less marker overlay), then JEWEL, then the Hybrid-C entries
     {
-        const double x1 = 0.19, x2 = 0.955, dy = 0.052, y2 = 0.815 - dy, y1 = y2 - 3 * dy;
+        const int n = 6; const double r36 = 36;
+        const double x1 = px( fl + 0.43 * fw ), x2 = px( fl + fw - 6 ), y1 = py( fb + 6 ), y2 = py( fb + 6 + n * r36 );
         auto * f = handle( kGray + 1, k_alpha, false );
         auto * band_h = handle( k_cband, 0.80, true ); band_h -> SetLineWidth( 2 );
-        auto * ld = legend( x1, y2, x2, y2 + dy ); ld -> SetMargin( 0.065 ); ld -> SetTextSize( 22 );
-        ld -> AddEntry( f, "ATLAS #Delta#LTx_{J}#GT, CMS h^{#pm} R_{AA}", "F" );
-        auto * ov = legend( x1, y2, x2, y2 + dy ); ov -> SetMargin( 0.065 ); ov -> SetTextSize( 22 );
-        ov -> AddEntry( g_dat, " ", "P" );
-        auto * lg = legend( x1, y1, x2, y2 ); lg -> SetMargin( 0.13 ); lg -> SetTextSize( 22 ); lg -> SetNColumns( 2 ); lg -> SetColumnSeparation( 0.0 );
+        auto * lg = legend( x1, y1, x2, y2 ); lg -> SetMargin( 0.17 );
+        auto * ov = legend( x1, y1, x2, y2 ); ov -> SetMargin( 0.17 );
         auto blank = [ & ]( TLegend * l ) { l -> AddEntry( static_cast< TObject * >( nullptr ), " ", "" ); };
-        lg -> AddEntry( handle( k_cjew, k_alpha, true ), "JEWEL", "F" );
-        lg -> AddEntry( band_h, "Hybrid-C, #kappa_{sc} = 0 - 0.60", "F" );
-        blank( lg );
-        lg -> AddEntry( handle( k_c404, k_malpha, true ), "Hybrid-C, #kappa_{sc} = 0.404", "F" );
-        blank( lg );
-        lg -> AddEntry( handle( k_c60, k_malpha, true ), "Hybrid-C, #kappa_{sc} = 0.60", "F" );
-        ld -> Draw(); ov -> Draw(); lg -> Draw();
+        lg -> AddEntry( f, "ATLAS#kern[-0.5]{ }#Delta#LTx_{J}#GT,", "F" ); ov -> AddEntry( g_dat, " ", "P" );
+        lg -> AddEntry( static_cast< TObject * >( nullptr ), "CMS h^{#pm}#kern[-0.5]{ }R_{AA}", "" ); blank( ov );
+        lg -> AddEntry( handle( k_cjew, k_alpha, true ), "JEWEL", "F" ); blank( ov );
+        lg -> AddEntry( handle( k_c404, k_malpha, true ), "Hybrid-C,#kern[-0.5]{ }#kappa_{sc} = 0.404", "F" ); blank( ov );
+        lg -> AddEntry( handle( k_c60, k_malpha, true ), "Hybrid-C,#kern[-0.5]{ }#kappa_{sc} = 0.60", "F" ); blank( ov );
+        lg -> AddEntry( band_h, "Hybrid-C,#kern[-0.5]{ }#kappa_{sc} = 0-0.60", "F" ); blank( ov );
+        lg -> Draw(); ov -> Draw();
+        std::cout << "legend top at Delta<x_J> = " << k_ylo + ( 6 + n * r36 ) / fh * ( k_yhi - k_ylo ) << ", left edge at R_AA = 0.43" << std::endl;
     }
     const std::string out = outdir + "/endmatter_lhc_dxj_raa.pdf";
     cv -> SaveAs( out.c_str() );

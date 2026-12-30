@@ -27,7 +27,7 @@
 #              statistical uncertainty that sys_binning_correction.C takes from STORE/proj_correction_v3/stat_v1)
 #              PP_PRIOR_PER_TOY=0 (record: p+p statistical uncertainty with the prior fixed, as published before 12-29 night)
 #              EFF_OWN_RUN (default EFFKOWN, the run of the published result; EFFKOWNGEN = the same variation with the config written
-#              by systematics/make_variation_configs.py, four more entries of 0.0099: no total changes, the 50-90 % efficiency part
+#              by systematics/make_variation_configs.py, three more entries of 0.0099: no total changes, the 50-90 % efficiency part
 #              on <x_J> becomes 0.0001; not the published tables)
 # Check against the published result: scripts/compare_results.sh <output directory> <published directory>.
 set -euo pipefail

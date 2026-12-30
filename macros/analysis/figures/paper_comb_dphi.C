@@ -7,6 +7,12 @@
 //   - background = one step line with a filled +-1 sigma band; no variation curves, no subtracted pairs
 //   - 10-30 % and 30-50 %: y range starts above zero (fraction of the smallest point) and the headroom is reduced, so the sideband and
 //     the flow modulation fill the panel; all points stay inside the frame
+// Round Q second pass (2026-12-29, End Matter Fig. 5; T. Mengel: "move the panel labels to the top right", "make signal and normalization
+//   region lightly shaded yellow and sPHENIX blue in the signal region", region legend moved left so it does not cover the shading):
+//   - bold panel labels "(a) Au+Au 0-10%" at the top right of every frame, right-aligned; label stack of (a) from the top left
+//   - signal region light sPHENIX blue (0, 114, 188) at alpha 0.20, normalization region light yellow; legend swatches match
+//   - region legend of (c) at the left below the panel-label row (over the trough, clear of the signal shading), signal entry with Delta phi >= 7 pi / 8
+//   - text metrics as paper_comb_dphi_two_panel.C: stack from 0.95 of the frame, 1.18 x 28 px rows, y title offset 2.1
 // Inputs : histdir = <final_v2 store>/views/nominal/unfolding_hists, confdir = PPG-14 configs/unfolding_final_v2
 // Output : <outdir>/dphi_comb<suffix>.pdf (crop afterwards: pdfcrop --margins 2)
 //   root -l -b -q 'paper_comb_dphi.C+("<histdir>","<confdir>","<outdir>","")'
@@ -46,6 +52,7 @@
 
 #include <TBox.h>
 #include <TCanvas.h>
+#include <TColor.h>
 #include <TEnv.h>
 #include <TFile.h>
 #include <TH1D.h>
@@ -183,7 +190,7 @@ int paper_comb_dphi( const std::string & histdir, const std::string & confdir, c
     const int k_w = 700, k_h = 1500;
     const double k_l = 0.17, k_r = 0.03, k_b = 0.065, k_t = 0.012;   // pad left / right margins; canvas fractions of the bottom of the last and the top of the first pad
     const double fh = ( 1.0 - k_t - k_b ) / npan;                     // frame height of every pad (canvas fraction)
-    const double k_dfrac_a = 0.45, k_dfrac_bc = 0.78, k_zoom_lo = 0.75, k_leg_x = 0.555, k_leg_a_top = 0.72, k_leg_c_x = 0.33, k_leg_c_top = 0.82;   // headroom (a), (b, c); lower edge of (b, c) as a fraction of the smallest point; legend x
+    const double k_dfrac_a = 0.45, k_dfrac_bc = 0.78, k_zoom_lo = 0.75, k_leg_x = 0.555, k_leg_a_top = 0.95;   // headroom (a), (b, c); lower edge of (b, c) as a fraction of the smallest point; legend x
     const int k_lab = 28, k_tit = 28;   // pixel font sizes of the axes; texts use the same 28 px through font 42 (rsz below)
     // ROOT writes this tall canvas onto its default PDF page with white space at the right and bottom: crop the file afterwards with
     // pdfcrop (TeX Live): pdfcrop --margins 2 dphi_comb_vertical<suffix>.pdf dphi_comb_vertical<suffix>.pdf
@@ -322,7 +329,7 @@ int paper_comb_dphi( const std::string & histdir, const std::string & confdir, c
         xa -> SetTitleOffset( 1.15 );
         xa -> SetLabelOffset( 0.012 );
         ya -> SetNdivisions( 505 );
-        ya -> SetTitleOffset( 2.3 );
+        ya -> SetTitleOffset( 2.1 );
         ya -> SetLabelOffset( 0.006 );
         if ( ip == 0 ) ya -> ChangeLabel( 1, -1, 0 );   // no "0" at the corner: it collides with the x label "0"
 
@@ -332,7 +339,7 @@ int paper_comb_dphi( const std::string & histdir, const std::string & confdir, c
         b_norm -> SetLineWidth( 0 );
         b_norm -> Draw();
         auto * b_sig = new TBox( nom.dcut, ymin, k_pi, ymax );
-        b_sig -> SetFillColorAlpha( kGreen + 1, 0.20 );
+        b_sig -> SetFillColorAlpha( TColor::GetColor( 0, 114, 188 ), 0.20 );   // sPHENIX blue
         b_sig -> SetLineWidth( 0 );
         b_sig -> Draw();
         g_band -> Draw( "2 same" );
@@ -348,24 +355,27 @@ int paper_comb_dphi( const std::string & histdir, const std::string & confdir, c
         l.SetTextSize( rsz );
         if ( ip == 0 )
         {
-            const double lx = lm + 0.035;
-            l.DrawLatex( lx, fy( 0.90 - 1 * dyf ), "#it{#bf{sPHENIX}} Internal" );
-            l.DrawLatex( lx, fy( 0.90 - 2 * dyf ), "Au+Au #sqrt{s_{NN}} = 200 GeV" );
-            l.DrawLatex( lx, fy( 0.90 - 3 * dyf ), "anti-k_{t} R = 0.3" );
-            l.DrawLatex( lx, fy( 0.90 - 4 * dyf ), Form( "p_{T,1} #kern[-0.6]{#geq} %.0f GeV", ptb[ k_lead_lo ] ) );
-            l.DrawLatex( lx, fy( 0.90 - 5 * dyf ), Form( "p_{T,2} #kern[-0.6]{#geq} %.1f GeV", ptb[ k_sub_lo ] ) );
+            const double lx = lm + 0.03;
+            l.DrawLatex( lx, fy( 0.95 - 1 * dyf ), "#it{#bf{sPHENIX}} Internal" );
+            l.DrawLatex( lx, fy( 0.95 - 2 * dyf ), "#sqrt{s_{NN}} = 200 GeV" );
+            l.DrawLatex( lx, fy( 0.95 - 3 * dyf ), "anti-k_{t} R = 0.3" );
+            l.DrawLatex( lx, fy( 0.95 - 4 * dyf ), Form( "p_{T,1} #kern[-0.6]{#geq} %.0f GeV", ptb[ k_lead_lo ] ) );
+            l.DrawLatex( lx, fy( 0.95 - 5 * dyf ), Form( "p_{T,2} #kern[-0.6]{#geq} %.1f GeV", ptb[ k_sub_lo ] ) );
         }
-        l.SetTextFont( 62 );   // bold
-        l.DrawLatex( lm + 0.035, fy( 0.90 ), Form( "%s %s", k_pan[ c ], k_cent_short[ c ] ) );
+        l.SetTextFont( 62 );   // bold panel label, top right, right-aligned
+        l.SetTextAlign( 31 );
+        l.DrawLatex( 1.0 - k_r - 0.03, fy( 0.95 - dyf ), Form( "%s Au+Au %s", k_pan[ c ], k_cent_short[ c ] ) );
+        l.SetTextAlign( 11 );
 
-        // legends: points and background in (a), right of and below the label stack (the right half of (a) is free above the away
-        // side); the two regions in (c), above the trough; (b) carries only its panel label, so (b) and (c) can be zoomed
+        // legends: points and background in (a), right of the label stack below the panel label (the right half of (a) is free above
+        // the away side); the two regions in (c) at the top left, above the trough; (b) carries only its panel label, so (b) and (c) can be zoomed
         if ( ip == 0 || ip == npan - 1 )
         {
             const bool first = ( ip == 0 );
             const int nent = first ? 3 : 2;
-            const double ytop = first ? k_leg_a_top : k_leg_c_top, x0 = first ? k_leg_x : k_leg_c_x;
-            auto * lg = new TLegend( x0, fy( ytop - nent * dyf * 1.05 ), first ? 0.97 : 0.85, fy( ytop ) );
+            const double ytop = k_leg_a_top - 1.15 * dyf,   // both below the panel-label row
+                         x0 = first ? k_leg_x : lm + 0.02;
+            auto * lg = new TLegend( x0, fy( ytop - nent * dyf * 1.05 ), first ? 0.97 : 0.80, fy( ytop ) );
             lg -> SetBorderSize( 0 );
             lg -> SetFillStyle( 0 );
             lg -> SetTextFont( 42 );
@@ -380,7 +390,7 @@ int paper_comb_dphi( const std::string & histdir, const std::string & confdir, c
             else
             {
                 lg -> AddEntry( b_norm, "Normalization region", "F" );
-                lg -> AddEntry( b_sig, "Signal region", "F" );
+                lg -> AddEntry( b_sig, "Signal region,#kern[-0.6]{ }#Delta#phi#kern[0.3]{#geq} 7#pi/8", "F" );
             }
             lg -> Draw();
         }

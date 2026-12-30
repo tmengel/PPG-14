@@ -1,21 +1,23 @@
-// paper_xj_five_panel.C: alternative to paper Fig. 2 in the layout of J. Nagle's Fig. 2 of the draft of 2026-12-23.
-//   Five columns (2026-12-29 layout): (a) Au+Au 0-10 %, (b) 10-30 %, (c) 30-50 %, (d) 50-90 %, (e) p+p, with bold panel tags.
+// paper_xj_five_panel.C: alternative to paper Fig. 2 in the layout of J. Nagle's Fig. 2 of the draft of 2026-12-23 (supplement Fig. 12).
+//   Five columns: (a) Au+Au 0-10 %, (b) 10-30 %, (c) 30-50 %, (d) 50-90 %, (e) p+p.
 //   Top row   : p+p panel = p+p data (closed black, grey boxes) with the models WITHOUT a medium (vacuum, center +- stat as a band);
-//               Au+Au panels = Au+Au data (closed black, grey boxes) with the models WITH a medium (bands as in our Fig. 3:
-//               envelope of the variants with the midpoint as center, or center +- stat for a single variant). p+p is not repeated.
+//               Au+Au panels = Au+Au data with the models WITH a medium (envelope of the variants, or center +- stat for a single
+//               variant). p+p is not repeated.
 //   Bottom row: p+p panel = model vacuum / p+p data (stat of model and data in quadrature); Au+Au panels = Au+Au / p+p data, stat
 //               bars, boxes with JES and JER correlated between the systems (h_ratio_tot_corr_cent<c> of <corrfile>), plus each model as
 //               medium / its own vacuum (same envelope logic as make_paper_model_curves.C).
-// Model curves are straight segments between the bin centers (no smoothing). Au+Au panels: band fill with its two edges drawn as
-// lines (J. Nagle's style); p+p panel: center line with the stat band. Ratio axis 0.2-12 (log).
+// Models (2026-12-29 round Q): Hybrid-C kappa_sc = 0.404, X-SCAPE, JEWEL (kappa_sc = 0.60 left out: too few events per bin, see M).
+// Bands: straight segments between the bin centers (no smoothing; as J. Nagle's Fig. 2), fill alpha 0.40, plus thin (width 1) edge
+// lines; in the p+p panel a thin center line with the stat band.
 // Models are computed here from <modelfile> with the same keys and band logic as make_paper_model_curves.C; if <curvefile> is given
 // the medium / vacuum bands are compared with its g_ratio_<k>_c<c> and the largest difference is printed (must be < 1e-4).
-// Vacuum shown in the p+p panel: Hybrid-C h_hybridc_vacuum_all_direct (its per-class vacuums are used for the ratios), X-SCAPE
+// Vacuum shown in the p+p panel: Hybrid-C h_hybridc[_k060]_vacuum_all_direct (its per-class vacuums are used for the ratios), X-SCAPE
 // h_xscape_vacuum_direct, JEWEL h_jewel_vacuum_direct. Every model histogram is normalized to unit area over x_J 0.28-1.
-// Systematic boxes are half the bin width, centered on the bin (as J. Nagle's Fig. 2). Labels: panel (a) sPHENIX Internal, jet and pT
-// selection; panel (b) collision energy and Delta phi; one legend (Data, models) in panel (e); ratio labels at the upper right; one
-// x_J title at the right end. The top-row y range is set so the label stack of panel (a) clears the 0-10 % data (printed).
-// Canvas 1800 x 950 with 28-px text: printed 17 cm wide the text is about 7.5 pt.
+// Systematic boxes are half the bin width, centered on the bin (as J. Nagle's Fig. 2).
+// Text: one size (30 px font 43 at 1600 px = 28 px of body Figs. 2 / 3 at 1500 px), 40-px line spacing; bold panel tags at the bottom
+// left of the ratio pads; the label text is spread over the panels, at most two lines each at the top left: (a) sPHENIX Internal,
+// (b) energy and jet definition, (c) pT,1 and pT,2, (d) Delta phi, (e) the legend; ratio labels at the upper right of every ratio
+// pad; one y title per row. Top-row y max: the smallest value that keeps the text clear of the data (round Q); ratio row 0.1-12. Canvas 1600 x 1050.
 // Inputs : aafile     unfold_sys_v3_projcorr.root (h_xj_cent<c>, g_stat_cent<c>, g_sys_cent<c>, mean_cent<c>)
 //          ppfile     pp_final_hists_aajes_projcorr.root (h_final_xj_pp_unfold_range_1_iter_1, g_final_xj_pp_systematics_range_1_iter_1, mean_pp)
 //          modelfile  models_nagle_<date>.root (h_<model>_<variant>_<class>_direct, h_<model>_vacuum[_<class>]_direct)
@@ -183,8 +185,10 @@ int paper_xj_five_panel( const std::string & aafile,
         Band vrat;                // vacuum / p+p data
         Band med[ 4 ], rat[ 4 ];  // medium band and medium / own vacuum per class
     };
+    // Hybrid-C kappa_sc = 0.60 is not shown (round Q, 12-29): its per-bin statistics are poor (0-10 % lowest bin: tc145_wake 2.03 +- 0.18
+    // against 0.90-1.05 for its three siblings, 8-18 % stat per bin in 0-10 %), so its envelope is driven by one fluctuating variant.
     std::vector< Mdl > M = {
-        { "hybridc", "Hybrid-C", kAzure + 2, "h_hybridc_vacuum_all_direct",
+        { "hybridc", "Hybrid-C,#kern[-0.5]{ }#kappa_{sc}=0.404", kAzure + 2, "h_hybridc_vacuum_all_direct",
           { "h_hybridc_vacuum_0_10_direct", "h_hybridc_vacuum_10_30_direct", "h_hybridc_vacuum_30_50_direct", "h_hybridc_vacuum_50_90_direct" },
           { "h_hybridc_tc145_nowake_%s_direct", "h_hybridc_tc145_wake_%s_direct", "h_hybridc_tc170_nowake_%s_direct", "h_hybridc_tc170_wake_%s_direct" },
           { }, { }, { }, { } },
@@ -294,33 +298,59 @@ int paper_xj_five_panel( const std::string & aafile,
     fclose( txt );
 
     // ================= drawing =================
-    // Panels (a)-(d) Au+Au 0-10 ... 50-90 %, (e) p+p; one font (43, bold tags 63), one text size, left edges of every text block on
-    // the same frame fraction. Panel (a) carries the label stack, (b) the collision energy and Delta phi, (e) the only legend.
-    const int k_font = 43, k_bold = 63, k_sz = 28, k_asz = 28;
-    const double k_alpha = 0.45, k_malpha = 0.35, k_dy = 0.058, k_bw = 0.25;   // k_bw: box half-width in units of the bin width
-    const double kl = 0.072, kr = 0.012, B = 0.115, T = 0.02, yr = B + 0.36 * ( 1 - B - T );
-    const double k_xlo = 0.25, k_xhi = 1.03, k_rlo = 0.2, k_rhi = 12;
-    const double k_tx = 0.05, k_ty = 0.965;                                     // tag position (frame fractions)
+    // One text size for everything (tags, selection, legend, axis labels and titles): 30 px at a 1600-px canvas = 28 px at body Figs.
+    // 2 / 3 (1500 px), so the printed size is the same at the full text width. Font 43, bold tags 63, line spacing k_lpx.
+    const int k_font = 43, k_bold = 63, k_sz = 30, k_cw = 1600, k_ch = 1050;
+    const double k_lpx = 40;
+    const double k_alpha = 0.45, k_malpha = 0.40, k_bw = 0.25;                  // k_bw: box half-width in units of the bin width
+    const double kl = 0.078, kr = 0.012, B = 0.105, T = 0.015, yr = B + 0.36 * ( 1 - B - T );
+    const double k_xlo = 0.25, k_xhi = 1.03, k_rlo = 0.1, k_rhi = 12;   // ratio boxes reach 0.13 and 9.8 (0-10 %)
+    const double k_tx = 0.05;                                                   // left edge of the text blocks (frame fraction)
     const int k_np = 5;
     const int k_cls[ k_np ] = { 0, 1, 2, 3, -1 };                               // panel -> class (-1 = p+p)
-    const char * k_tag[ k_np ] = { "(a) Au+Au 0-10%", "(b) Au+Au 10-30%", "(c) Au+Au 30-50%", "(d) Au+Au 50-90%", "(e) p+p #sqrt{s} = 200 GeV" };
-    // y range of the top row: the label stack of panel (a) (tag + 4 lines) must stay above the 0-10 % data, boxes and model bands
+    const char * k_tag[ k_np ] = { "(a) Au+Au 0-10%", "(b) Au+Au 10-30%", "(c) Au+Au 30-50%", "(d) Au+Au 50-90%", "(e) p+p" };
+    // Delta phi: the Symbol-font glyphs print smaller than font 43, so they are scaled up to the same height (one string in all paper macros)
+    const std::vector< std::string > k_lines[ k_np ] = {
+        { "#it{#bf{sPHENIX}} Internal" },
+        { "#sqrt{s_{NN}} = 200 GeV", "anti-k_{t} R = 0.3" },
+        { "30 < p_{T,1} < 43.2 GeV", "p_{T,2} > 10.1 GeV" },
+        { "#scale[1.15]{#Delta#phi}#kern[0.5]{#scale[1.1]{#geq}} 7#scale[1.15]{#pi}/8" },
+        { } };
+    // top-row geometry: frame height in pixels, line spacing as a frame fraction, first line top-aligned 0.6 line below the frame top
     const double tm_top = T / ( 1 - yr );
-    const double f_stack = ( ( 1 - tm_top ) * k_ty - 4.85 * k_dy ) / ( 1 - tm_top );   // frame fraction of the bottom of the stack
-    double ymax_a = 0, ymax_all = 0;
-    for ( int m = 0; m < k_nb; ++m )
+    const double fh_px = ( 1 - yr ) * k_ch * ( 1 - tm_top );
+    const double k_dyf = k_lpx / fh_px;
+    const double k_ty = 1 - 0.6 * k_dyf;
+    const int n_leg = 1 + M.size();                                        // Data and one row per model
+    // y range of the top row (round Q, Tanner: "tighten the y axis now that the text is spread out"): the smallest maximum that keeps
+    // every point, box and band at least k_gap (frame fraction) below the text above it. A panel's text bottom is the last line's
+    // center plus 0.7 line; in (e) only the first two legend rows (Data, Hybrid-C) reach past x_J = 0.6, so the bins right of 0.6 are
+    // tested against those two rows (checked on the PNG). The per-panel maxima, the binding panel and the text bottoms are printed.
+    const double k_gap = 0.03;
+    auto tbot = [ & ]( int nl ) { return k_ty - ( nl - 1 + 0.7 ) * k_dyf; };
+    std::vector< double > ymax_p( k_np, 0 );
+    double k_ytop = 0; int k_bind = -1;
+    for ( int i = 0; i < k_np; ++i )
+        for ( int m = 0; m < k_nb; ++m )
+        {
+            const int c = k_cls[ i ];
+            double y = c < 0 ? pp.y[ m ] + std::max( pp.sh[ m ], pp.st[ m ] ) : aa[ c ].y[ m ] + std::max( aa[ c ].sh[ m ], aa[ c ].st[ m ] );
+            for ( const auto & d : M ) y = std::max( y, c < 0 ? d.vacb.hi[ m ] : d.med[ c ].hi[ m ] );
+            ymax_p[ i ] = std::max( ymax_p[ i ], y );
+            const int nl = i == k_np - 1 ? ( xc[ m ] > 0.6 ? 2 : n_leg ) : int( k_lines[ i ].size() );
+            const double need = y / ( tbot( nl ) - k_gap );
+            if ( need > k_ytop ) { k_ytop = need; k_bind = i; }
+        }
+    std::cout << "paper_xj_five_panel - y max " << k_ytop << " (set by panel " << k_bind << ")" << std::endl;
+    for ( int i = 0; i < k_np; ++i )
     {
-        ymax_a = std::max( ymax_a, aa[ 0 ].y[ m ] + std::max( aa[ 0 ].sh[ m ], aa[ 0 ].st[ m ] ) );
-        for ( const auto & d : M ) ymax_a = std::max( ymax_a, d.med[ 0 ].hi[ m ] );
-        for ( int c = 0; c < 4; ++c ) ymax_all = std::max( ymax_all, aa[ c ].y[ m ] + std::max( aa[ c ].sh[ m ], aa[ c ].st[ m ] ) );
-        ymax_all = std::max( ymax_all, pp.y[ m ] + std::max( pp.sh[ m ], pp.st[ m ] ) );
+        const int nl = i == k_np - 1 ? n_leg : k_lines[ i ].size();
+        std::cout << "paper_xj_five_panel - panel " << i << ": highest box / band " << ymax_p[ i ] << ", text bottom at y "
+                  << tbot( nl ) * k_ytop << std::endl;
     }
-    const double k_ytop = std::max( 1.12 * ymax_all, ymax_a / ( f_stack - 0.05 ) );
-    std::cout << "paper_xj_five_panel - top-row y max " << k_ytop << " (0-10 % highest point " << ymax_a << ", label stack bottom at "
-              << f_stack * k_ytop << ")" << std::endl;
-    auto text = [ & ]( double x, double y, const char * s, int sz, int align = 13, int font = 43 )
+    auto text = [ & ]( double x, double y, const char * s, int align = 13, int font = 43 )
     {
-        TLatex l; l.SetNDC(); l.SetTextFont( font ); l.SetTextSize( sz ); l.SetTextAlign( align ); l.DrawLatex( x, y, s );
+        TLatex l; l.SetNDC(); l.SetTextFont( font ); l.SetTextSize( k_sz ); l.SetTextAlign( align ); l.DrawLatex( x, y, s );
     };
     auto fbox = [ ]( double x1, double y1, double x2, double y2, int col, double alpha )
     {
@@ -331,9 +361,9 @@ int paper_xj_five_panel( const std::string & aafile,
         if ( x2 <= x1 || y2 <= y1 ) return;
         auto * b = new TBox( x1, y1, x2, y2 ); b -> SetFillColorAlpha( col, alpha ); b -> SetLineWidth( 0 ); b -> Draw();
     };
-    auto style_axis = [ & ]( TAxis * a, int lab, int tit, double off, int ndiv )
+    auto style_axis = [ & ]( TAxis * a, bool lab, bool tit, double off, int ndiv )
     {
-        a -> SetLabelFont( k_font ); a -> SetLabelSize( lab ); a -> SetTitleFont( k_font ); a -> SetTitleSize( tit );
+        a -> SetLabelFont( k_font ); a -> SetLabelSize( lab ? k_sz : 0 ); a -> SetTitleFont( k_font ); a -> SetTitleSize( tit ? k_sz : 0 );
         a -> SetTitleOffset( off ); a -> SetNdivisions( ndiv );
     };
     auto make_pad = [ & ]( const char * n, int i, double y0, double y1, double bm, double tm ) -> TPad *
@@ -347,22 +377,19 @@ int paper_xj_five_panel( const std::string & aafile,
     };
     auto fx = [ ]( double f ) { return gPad -> GetLeftMargin() + f * ( 1 - gPad -> GetLeftMargin() - gPad -> GetRightMargin() ); };
     auto fy = [ ]( double f ) { return gPad -> GetBottomMargin() + f * ( 1 - gPad -> GetBottomMargin() - gPad -> GetTopMargin() ); };
-    // model band: straight segments between the bin centers (as J. Nagle's Fig. 2; no smoothing). edges = true draws the two band
-    // edges as lines (variant envelopes, his style); edges = false draws the center line (a single calculation with its stat band)
+    // model band: straight segments between the bin centers (no smoothing); edges = true draws the two band edges as thin lines
+    // (variant envelopes), edges = false the center line
     auto draw_band = [ & ]( const Band & b, int col, bool edges )
     {
         auto * g = new TGraph( 2 * k_nb );
         for ( int m = 0; m < k_nb; ++m ) { g -> SetPoint( m, xc[ m ], b.lo[ m ] ); g -> SetPoint( 2 * k_nb - 1 - m, xc[ m ], b.hi[ m ] ); }
         g -> SetFillColorAlpha( col, k_malpha ); g -> SetFillStyle( 1001 ); g -> SetLineWidth( 0 ); g -> Draw( "F SAME" );
-        std::vector< const std::vector< double > * > lines;
-        if ( edges ) { lines.push_back( &b.lo ); lines.push_back( &b.hi ); }
-        else lines.push_back( &b.ce );
-        for ( const auto * v : lines )
+        auto line = [ & ]( const std::vector< double > & y )
         {
-            auto * l = new TGraph( k_nb );
-            for ( int m = 0; m < k_nb; ++m ) l -> SetPoint( m, xc[ m ], ( *v )[ m ] );
-            l -> SetLineColor( col ); l -> SetLineWidth( 2 ); l -> Draw( "L SAME" );
-        }
+            auto * l = new TGraph( k_nb, xc, y.data() ); l -> SetLineColor( col ); l -> SetLineWidth( 1 ); l -> Draw( "L SAME" );
+        };
+        if ( edges ) { line( b.lo ); line( b.hi ); }
+        else line( b.ce );
     };
     // data: boxes of half the bin width centered on the bin (J. Nagle's Fig. 2), stat bars, closed markers
     auto draw_data = [ & ]( const std::vector< double > & y, const std::vector< double > & st, const std::vector< double > & sl,
@@ -406,7 +433,7 @@ int paper_xj_five_panel( const std::string & aafile,
         lg -> Draw(); ov -> Draw();
     };
 
-    auto * cv = new TCanvas( "c_xj_five_panel", "", 1800, 950 );
+    auto * cv = new TCanvas( "c_xj_five_panel", "", k_cw, k_ch );
     for ( int i = 0; i < k_np; ++i )
     {
         const int c = k_cls[ i ];
@@ -415,47 +442,38 @@ int paper_xj_five_panel( const std::string & aafile,
         auto * pt = make_pad( Form( "pt%d", i ), i, yr, 1.0, 0.0, tm_top );
         pt -> Draw(); pt -> cd();
         auto * fr = pt -> DrawFrame( k_xlo, 0.001, k_xhi, k_ytop, ";;1/N_{pair} dN_{pair}/dx_{J}" );
-        style_axis( fr -> GetXaxis(), 0, 0, 1.0, 505 ); style_axis( fr -> GetYaxis(), i == 0 ? k_asz : 0, i == 0 ? k_asz : 0, 1.35, 505 );
+        style_axis( fr -> GetXaxis(), false, false, 1.0, 505 ); style_axis( fr -> GetYaxis(), i == 0, i == 0, 1.55, 505 );
         for ( const auto & d : M ) draw_band( c < 0 ? d.vacb : d.med[ c ], d.col, c >= 0 );
         if ( c < 0 ) draw_data( pp.y, pp.st, pp.sl, pp.sh, kBlack, kGray + 1, 20 );
         else draw_data( aa[ c ].y, aa[ c ].st, aa[ c ].sl, aa[ c ].sh, kBlack, kGray + 1, 20 );
-        const double xl = fx( k_tx ), y0 = fy( k_ty );
-        text( xl, y0, k_tag[ i ], k_sz, 13, k_bold );
-        if ( i == 0 )
-        {
-            text( xl, y0 - 1 * k_dy, "#it{#bf{sPHENIX}} Internal", k_sz );
-            text( xl, y0 - 2 * k_dy, "R = 0.3 anti-k_{t}", k_sz );
-            text( xl, y0 - 3 * k_dy, "30 < p_{T,1} < 43.2 GeV", k_sz );
-            text( xl, y0 - 4 * k_dy, "p_{T,2} > 10.1 GeV", k_sz );
-        }
-        if ( i == 1 )
-        {
-            text( xl, y0 - 1 * k_dy, "#sqrt{s_{NN}} = 200 GeV", k_sz );
-            text( xl, y0 - 2 * k_dy, "#Delta#phi #geq 7#pi/8", k_sz );
-        }
+        const double xl = fx( k_tx );
+        for ( size_t q = 0; q < k_lines[ i ].size(); ++q ) text( xl, fy( k_ty - q * k_dyf ), k_lines[ i ][ q ].c_str() );
         if ( i == k_np - 1 )
         {
-            auto * lg = legend( xl - 0.015, y0 - 5.0 * k_dy, fx( 0.62 ), y0 - 1.0 * k_dy );
-            lg -> SetMargin( 0.32 );
+            // one row per entry, k_lpx apart, row centers on the text lines of panel (a)
+            const double ytop = fy( k_ty + 0.12 * k_dyf ), ybot = fy( k_ty - ( n_leg - 1 ) * k_dyf - 0.88 * k_dyf );
+            auto * lg = legend( fx( 0.0 ), ybot, fx( 1.0 ), ytop );
+            lg -> SetMargin( 0.10 );
             lg -> AddEntry( data_handle( kBlack, kGray + 1, 20 ), "Data", "PEF" );
-            for ( const auto & d : M )
+            auto add_model = [ & ]( const Mdl & d, const char * lab )
             {
                 auto * h = new TGraph(); h -> SetPoint( 0, -1, -1 );
-                h -> SetFillColorAlpha( d.col, k_malpha ); h -> SetFillStyle( 1001 ); h -> SetLineColor( d.col ); h -> SetLineWidth( 2 );
-                lg -> AddEntry( h, d.label.c_str(), "LF" );
-            }
+                h -> SetFillColorAlpha( d.col, k_malpha ); h -> SetFillStyle( 1001 ); h -> SetLineColor( d.col ); h -> SetLineWidth( 1 );
+                lg -> AddEntry( h, lab, "LF" );
+            };
+            for ( const auto & d : M ) add_model( d, d.label.c_str() );
             draw_legend( lg );
         }
         pt -> RedrawAxis();
 
-        // ---- ratio row: label at the upper right, where no panel has a curve near the top
+        // ---- ratio row: ratio label at the upper right, bold panel tag at the bottom left (as body Fig. 2)
         cv -> cd();
         auto * pr = make_pad( Form( "pr%d", i ), i, 0.0, yr, B / yr, 0.0 );
         pr -> SetLogy(); pr -> Draw(); pr -> cd();
         auto * frr = pr -> DrawFrame( k_xlo, k_rlo, k_xhi, k_rhi, i == k_np - 1 ? ";x_{J};Ratio" : ";;Ratio" );
-        style_axis( frr -> GetXaxis(), k_asz, i == k_np - 1 ? k_asz : 0, 1.1, 505 );
-        style_axis( frr -> GetYaxis(), i == 0 ? k_asz : 0, i == 0 ? k_asz : 0, 1.35, 505 );
-        if ( i == 0 ) frr -> GetYaxis() -> SetMoreLogLabels( false );
+        style_axis( frr -> GetXaxis(), true, i == k_np - 1, 1.05, 505 );
+        style_axis( frr -> GetYaxis(), i == 0, i == 0, 1.55, 505 );
+        frr -> GetYaxis() -> SetMoreLogLabels( false );
         TLine one; one.SetLineStyle( 2 ); one.SetLineColor( kGray + 2 ); one.SetLineWidth( 2 ); one.DrawLine( k_xlo, 1, k_xhi, 1 );
         for ( const auto & d : M ) draw_band( c < 0 ? d.vrat : d.rat[ c ], d.col, c >= 0 );
         if ( c >= 0 )
@@ -464,7 +482,8 @@ int paper_xj_five_panel( const std::string & aafile,
             for ( int m = 0; m < k_nb; ++m ) { st[ m ] = RAst[ c ].hi[ m ] - RA[ c ].ce[ m ]; sy[ m ] = RA[ c ].hi[ m ] - RA[ c ].ce[ m ]; }
             draw_data( RA[ c ].ce, st, sy, sy, kBlack, kGray + 1, 20 );
         }
-        text( fx( 0.95 ), fy( 0.93 ), c < 0 ? "vacuum / p+p data" : "Au+Au / p+p", k_sz, 33 );
+        text( fx( 0.95 ), fy( 0.94 ), c < 0 ? "vacuum / p+p data" : "Au+Au / p+p", 33 );
+        text( fx( k_tx ), fy( 0.06 ), k_tag[ i ], 11, k_bold );
         pr -> RedrawAxis();
     }
     cv -> SaveAs( ( outdir + "/xj_five_panel.pdf" ).c_str() );
