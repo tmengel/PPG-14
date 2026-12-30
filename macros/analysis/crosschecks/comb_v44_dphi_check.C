@@ -113,7 +113,7 @@ int comb_v44_dphi_check( const std::string & histdir, const std::string & config
         cv -> cd();
         auto * p1 = new TPad( Form( "p1_%zu", ip ), "", x0, 0.36, x1, 1.0 );
         p1 -> SetLeftMargin( 0.17 ); p1 -> SetRightMargin( 0.03 ); p1 -> SetTopMargin( 0.04 ); p1 -> SetBottomMargin( 0.02 ); p1 -> Draw(); p1 -> cd();
-        auto * fr = p1 -> DrawFrame( 0, 0, TMath::Pi(), 1.95 * h_ex -> GetMaximum(), ";;Pairs / (#pi/32) [10^{3}]" );
+        auto * fr = p1 -> DrawFrame( 0, 0, TMath::Pi(), 1.12 * h_inc -> GetMaximum(), ";;Pairs / (#pi/32) [10^{3}]" );
         fr -> GetXaxis() -> SetLabelSize( 0 ); fr -> GetYaxis() -> SetTitleOffset( 1.5 );
         h_ex -> SetMarkerStyle( 20 ); h_ex -> SetMarkerSize( 0.9 ); h_ex -> SetMarkerColor( kBlack ); h_ex -> SetLineColor( kBlack );
         h_inc -> SetMarkerStyle( 21 ); h_inc -> SetMarkerSize( 0.9 ); h_inc -> SetMarkerColor( kTeal + 3 ); h_inc -> SetLineColor( kTeal + 3 );
@@ -121,13 +121,12 @@ int comb_v44_dphi_check( const std::string & histdir, const std::string & config
         h_ff -> SetLineColor( kRed + 1 ); h_ff -> SetLineWidth( 3 ); h_ff -> SetLineStyle( 2 );
         h_f4 -> SetLineColor( kGreen + 3 ); h_f4 -> SetLineWidth( 3 ); h_f4 -> SetLineStyle( 7 );
         for ( auto * hh : { h_tr, h_ff, h_f4 } ) hh -> Draw( "HIST SAME" );
-        h_inc -> Draw( "PE SAME" ); h_ex -> Draw( "PE SAME" );
+        h_inc -> Draw( "PE SAME" );   // the exclusive pairs are not drawn: they only set the level
         // no tag text on this debug plot: the legend header names the centrality, and the legend sits above every point
-        // (the frame maximum is 1.95 x the highest point, the legend starts at 0.60 of the pad height)
+        // (small legend in the empty top center of the frame, above the minimum of the distribution)
         {
-            auto * lg = new TLegend( 0.21, 0.60, 0.95, 0.93 ); lg -> SetBorderSize( 0 ); lg -> SetFillStyle( 0 ); lg -> SetTextSize( 0.045 ); lg -> SetMargin( 0.12 );
+            auto * lg = new TLegend( 0.36, 0.66, 0.80, 0.93 ); lg -> SetBorderSize( 0 ); lg -> SetFillStyle( 0 ); lg -> SetTextSize( 0.036 ); lg -> SetMargin( 0.16 );
             lg -> SetHeader( cname[ c ] );
-            lg -> AddEntry( h_ex, "Exclusive pairs", "PE" );
             lg -> AddEntry( h_inc, "Inclusive, |#Delta#eta| > 0.8 (scaled)", "PE" );
             lg -> AddEntry( h_tr, "trend (nominal)", "L" );
             lg -> AddEntry( h_ff, "free v_{2,2}, v_{3,3}", "L" );
