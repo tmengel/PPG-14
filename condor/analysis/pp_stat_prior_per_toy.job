@@ -1,0 +1,20 @@
+# pp_stat_prior_per_toy.job: p+p statistical uncertainty of the binning-corrected reference with the prior re-derived per data toy,
+# and the fixed-prior pass that reproduces the toys of STORE/proj_correction_v3/stat_v1 (pp_stat_prior_per_toy.sh): 1 job of about
+# 15 min, 2.2 GB measured. The first attempt (cluster 792624) asked for 2 GB and was held at the memory limit during the fixed pass;
+# it was completed with RequestMemory raised on the queued job; this file asks for 4 GB. Output: the store PPSTAT (docs/STORE.md). Submit after "source setup.sh" and "mkdir -p $DIJET_ANA/condor/logs/analysis":
+#   R=/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004
+#   PP_NOM_RUN=$R/pp_aajes_runs_20261217/nominal/perbin/one_update_perbin \
+#   PP_PROJ=$R/a2w_aajes_is_20261217/runs/proj_correction_20261218/pp \
+#   OUT_DIR=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_ppstat_20261229 condor_submit pp_stat_prior_per_toy.job
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/pp_stat_prior_per_toy.sh
+Arguments      = "200 100"
+getenv         = PP_NOM_RUN, PP_PROJ, OUT_DIR
+request_memory = 4GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_pp_stat_prior_per_toy
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/pp_stat_prior_per_toy_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/pp_stat_prior_per_toy_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

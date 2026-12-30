@@ -1,0 +1,15 @@
+# xchk_redo_20261229.job: three cross checks redone on the final chain (xchk_redo_20261229.sh): bunch split (main, satellites),
+# jet-v2 injection, half closure (10 seeds). 4 jobs, each four classes, about 40-90 min, 3 GB. Outputs in
+# /sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_xchk_20261229/<study>.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/xchk_redo_20261229.sh
+Arguments      = "$(study) '0 1 2 3'"
+getenv         = DIJET_ANA
+request_memory = 3GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = ppg14_xchk_redo_20261229
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/xchk_redo_20261229_$(study)_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/xchk_redo_20261229_$(study)_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue study in (bunch_main bunch_sat jetv2 half_closure)

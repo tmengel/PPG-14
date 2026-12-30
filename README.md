@@ -50,7 +50,7 @@ in 0-10 % the result at two iterations depends strongly on the prior.
 | Sub-leading jet efficiency | per pair, in 1 GeV bins, from the same data | `EFF_PER_PAIR` in `configs/unfolding_final_v2/binning_AA.config` |
 | Unfolding | 2D Bayes in (pT,1, pT,2), per-bin prior updated once, 2 iterations in every class, reco underflow 25-30 GeV, truth floor 8.4 GeV | `condor/analysis/final_v2_chain_v7.sh`, `configs/unfolding_final_v2/binning_AA.config` |
 | Binning correction | per x_J bin, mean of three finer unfoldings (truth grid x2, truth grid x3, direct x_J cells) over the projection of the (pT1, pT2) grid; one correction per result | `condor/analysis/proj_correction_v3.job`, `macros/analysis/systematics/sys_binning_correction.C` |
-| Statistical uncertainty | toys that include the binning correction: 200 data toys with the prior re-derived per toy, 100 response toys per method | `condor/analysis/proj_correction_stat_v3.job` |
+| Statistical uncertainty | toys that include the binning correction: 200 data toys with the prior re-derived in every toy, 100 response toys per method; Au+Au and p+p alike | `condor/analysis/proj_correction_stat_v3.job` (Au+Au), `condor/analysis/pp_stat_prior_per_toy.job` (p+p) |
 | Systematics | per x_J bin, larger of up / down, in quadrature: JES (+-2.6 % (+) residual correction set to unity below 25 GeV) (+) JER (+) comb (level, v22, v33, sideband range (+) non-closure on PYTHIA jets embedded into minimum-bias data, matched jets at 1.37 and other jets at 1.55 times the raw pT) (+) unfolding = max(prior update, closure on a truth reweighted to the data, iterations +-1) (+) spread of the three binning methods (+) sub-leading efficiency (efficiency correction divided by kappa = true / Poisson efficiency, measured on the embedded-data sample). Every variation is the full chain with its own prior update | `macros/analysis/systematics/`, `configs/unfolding_final_v2/`, `configs/unfolding_ncorr_v1/` |
 | p+p reference | p+p trees through the same unfolding code and binning; data pT / 0.9311; JER and JES +-2.6 % variations; MBD efficiency | `condor/analysis/pp_unfold_v2.job`, `macros/analysis/pp/`, `condor/analysis/pp_mbd_eff.job` |
 
@@ -98,7 +98,8 @@ reweighted-truth closure `closure_reweighted_run_v1.sh`; residual JES at unity b
 efficiency correction `final_v2_noeff_v1.job`; toys on the variations `var_shift_stat_v1.job`; comb non-closure and efficiency variations
 `final_v2_ncorr_v{4,5,6,7}.job` with the configs of `configs/unfolding_ncorr_v1/`. Those configs are written by
 `macros/analysis/systematics/make_variation_configs.py` from the embedded-data tables in `output/systematics/inputs/embedded_data/`
-(fills `condor/sim/overlay_{closure,eff}_fill_v2.job`). p+p MBD efficiency: `condor/analysis/pp_mbd_eff.job`.
+(fills `condor/sim/overlay_{closure,eff}_fill_v2.job`). p+p MBD efficiency: `condor/analysis/pp_mbd_eff.job`. p+p statistical
+uncertainty with the prior re-derived in every data toy: `condor/analysis/pp_stat_prior_per_toy.job` (store `PPSTAT`).
 
 **Stage 3: tables and figures** from the stored runs, interactive, about 5 minutes:
 

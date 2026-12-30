@@ -1,0 +1,16 @@
+# Source: J. Nagle's figure of 2026-12-23 (crop nagle_pp_xscape_showers_20261223.pdf, md5 4ab792e6dd2156bb66eaae33a41c0170)
+# Method: vector PDF path coordinates (pymupdf), calibrated on the frame ticks;
+#   extract_endmatter_points.py in this directory. Precision about 0.01 pt (< 0.001 in the units below).
+# p+p 200 GeV, R = 0.3, 30 < pT,1 < 43.2 GeV, pT,2 > 10.1 GeV: (1/N_pair) dN_pair/dx_J per x_J bin.
+# His bin edges are the analysis edges rounded (0.28 0.34 0.40 0.48 0.58 0.70 0.83 1.0); the analysis edges are written.
+# Mean x_J in his legend: default 0.723, start scale halved 0.777, PYTHIA shower 0.737, no FSR 0.798, Monash 0.753;
+#   statistical uncertainty 0.004-0.005 (his caption). The stale p+p data of his figure are not extracted.
+@ xj_density
+# xj_low xj_high xscape_default xscape_start_scale_halved xscape_pythia_shower xscape_no_fsr pythia8_monash
+0.2800 0.3360 0.1691 0.0701 0.2771 0.0371 0.1711
+0.3360 0.4030 0.6551 0.4761 0.6291 0.1641 0.5981
+0.4030 0.4830 0.7701 0.4921 0.8391 0.4351 0.5101
+0.4830 0.5790 1.2630 0.6941 0.8421 0.8401 0.9770
+0.5790 0.6950 1.4900 1.1580 1.3840 0.8811 1.3660
+0.6950 0.8340 1.9370 1.8810 1.9180 1.6520 1.7350
+0.8340 1.0000 1.9530 2.7939 2.2290 3.2269 2.5049

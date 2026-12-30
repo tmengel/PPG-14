@@ -1,7 +1,8 @@
 // make_paper_model_curves.C: writes every model curve of the paper figures into one ROOT file; the figure macros (paper_model_comparison.C,
 // paper_dxj_vs_raa.C) read only this file and draw the keys given in their model-list argument.
 // Inputs:
-//   - modelfile   models_nagle_20261218.root (make_model_curves_nagle_v1.C): Hybrid-C, X-SCAPE, JEWEL 2.6.0 per class, result binning,
+//   - modelfile   models_nagle_20261218.root (make_model_curves_nagle_v1.C) or models_nagle_20261229b.root (make_model_curves_nagle_v3.C =
+//                 the same plus Hybrid-C kappa_sc = 0.60, key hybridc_k060; 2026-12-29 round P): Hybrid-C, X-SCAPE, JEWEL 2.6.0 per class, result binning,
 //                 unit area over x_J 0.28-1, direct x_J. JEWEL band = envelope of the three direct-x_J variants at an initial temperature
 //                 of 0.35 GeV (no recoils, recoils with 4MomSub, recoils with constituent subtraction), each relative to JEWEL without a
 //                 medium; the width is the spread between recoil treatments, not an uncertainty.
@@ -100,7 +101,7 @@ int make_paper_model_curves( const std::string & modelfile  = "output/unfolding/
         std::vector< std::string > vac;                  // per class ("" = class not available)
         std::vector< std::vector< std::string > > med;   // per class, the variants
     };
-    const std::string src_nagle = "models_nagle_20261218.root (make_model_curves_nagle_v1.C), direct x_J";
+    const std::string src_nagle = std::string( gSystem -> BaseName( modelfile.c_str() ) ) + " (make_model_curves_nagle_v1.C / _v3.C), direct x_J";
     const std::string src_old = "XJ_YIELDS.root, previous Hybrid calculation as received, 0-10 % only, renormalized over 0.28-1";
     auto per_class = [ & ]( const std::string & fmt ) { std::vector< std::string > r; for ( int c = 0; c < 4; ++c ) r.push_back( Form( fmt.c_str(), k_cn[ c ] ) ); return r; };
     auto variants = [ & ]( const std::string & fmt, const std::vector< std::string > & vs )
@@ -114,8 +115,10 @@ int make_paper_model_curves( const std::string & modelfile  = "output/unfolding/
     const std::vector< std::string > hyb_c = { "tc145_nowake", "tc145_wake", "tc170_nowake", "tc170_wake" };
     const std::vector< std::string > jwl = { "norecoil", "recoil_4momsub", "recoil_cs" };
     const std::vector< Key > K = {
-        { "hybridc", "Hybrid-C (envelope)", src_nagle + "; envelope of Tc 145 / 170 x wake / no wake; NOT cleared for public figures (J. Nagle 2026-12-21)",
+        { "hybridc", "Hybrid-C: #kappa_{sc} = 0.404", src_nagle + "; kappa_sc = 0.404, envelope of Tc 145 / 170 x wake / no wake; NOT cleared for public figures (J. Nagle 2026-12-21)",
           kAzure + 2, 0, 1, fm, per_class( "h_hybridc_vacuum_%s_direct" ), variants( "h_hybridc_%s_%s_direct", hyb_c ) },
+        { "hybridc_k060", "Hybrid-C: #kappa_{sc} = 0.60", src_nagle + "; kappa_sc = 0.60 (runs hc14k060), envelope of Tc 145 / 170 x wake / no wake, own vacuum per class",
+          kAzure - 4, 0, 1, fm, per_class( "h_hybridc_k060_vacuum_%s_direct" ), variants( "h_hybridc_k060_%s_%s_direct", hyb_c ) },
         { "xscape", "X-SCAPE (stat.)", src_nagle + "; MATTER+LBT, center +- stat",
           kGreen + 3, 0, 1, fm, { "h_xscape_vacuum_direct", "h_xscape_vacuum_direct", "h_xscape_vacuum_direct", "h_xscape_vacuum_direct" },
           variants( "h_xscape_%s_%s_direct", { "medium" } ) },

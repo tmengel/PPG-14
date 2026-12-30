@@ -1,0 +1,24 @@
+# Source: J. Nagle's figure of 2026-12-23 (crop nagle_lhc_dxj_raa_20261223.pdf, md5 9a0e7246a4df358d631638e3d7ffdbcd)
+# Method: vector PDF path coordinates (pymupdf), calibrated on the frame ticks;
+#   extract_endmatter_points.py in this directory. Precision about 0.01 pt (< 0.001 in the units below).
+# Panel (b): LHC, Pb+Pb 5.02 TeV, 0-10%, 158 < pT,1 < 178 GeV, R = 0.4.
+# x = R_AA of charged hadrons, 14 < pT < 29 GeV; y = Delta<x_J> (Pb+Pb - p+p).
+# Data: ATLAS dijet x_J and CMS h+- R_AA, as drawn in his figure (not re-derived from the publications).
+# His legend lists X-SCAPE MATTER+LBT, but no X-SCAPE object is drawn in this panel.
+@ hybridc_band_kappa0_to_0p60
+# raa dxj_low dxj_high (band of Hybrid-C over kappa_sc 0 to 0.60)
+1.0000 -0.0010 0.0010
+0.6340 -0.0408 -0.0348
+0.4820 -0.0615 -0.0555
+0.2469 -0.0708 -0.0648
+0.1839 -0.0992 -0.0932
+0.1349 -0.1185 -0.1125
+@ boxes
+# name raa_low raa_high dxj_low dxj_high
+data_atlas_cms 0.2579 0.3199 -0.1033 -0.0653
+hybridc_kappa0p404 0.2319 0.3449 -0.0692 -0.0596
+hybridc_kappa0p60 0.1269 0.1879 -0.1174 -0.1006
+jewel 0.3819 0.4600 -0.0570 -0.0300
+@ data_point
+# raa dxj (marker inside the ATLAS/CMS box; no stat bar drawn)
+0.2889 -0.0843

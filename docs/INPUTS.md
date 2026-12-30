@@ -1,6 +1,6 @@
 # Inputs of the chain
 
-The stores and their variable names (`S`, `N`, `DSTAGE`, `RESP`, `STORE`, `PPMBD`, `OVLMIX`, `OVLEFF`, `FINAL_STORE`) are defined in
+The stores and their variable names (`S`, `N`, `DSTAGE`, `RESP`, `STORE`, `PPMBD`, `PPSTAT`, `OVLMIX`, `OVLEFF`, `FINAL_STORE`) are defined in
 `docs/STORE.md`. Everything on tg01 and in other users' areas is read only for this chain. The variables in the second column below
 are those of `configs/paths/*.env`.
 
@@ -52,8 +52,10 @@ Friend trees: tested against the stored trees for the merge and the MDC2 mapping
 ## 3. Stored products the published result is made from
 
 Data stage `DSTAGE`, response trees `RESP`, unfolding runs `STORE` (every directory and the job that made it: `docs/STORE.md`),
-p+p MBD efficiency `PPMBD`, p+p runs `N/pp_aajes_runs_20261217/{nominal,jerup,jerdown,jesup,jesdown}` (trees and response
-`N/pp_aajes_20261217`). Stage 3 (`macros/analysis/make_final_results.sh`) reads `STORE`, `PPMBD` and the small inputs of section 2.
+p+p MBD efficiency `PPMBD`, p+p toys with the prior re-derived in every data toy `PPSTAT` (made from the nominal p+p run and
+`N/a2w_aajes_is_20261217/runs/proj_correction_20261218/pp`), p+p runs `N/pp_aajes_runs_20261217/{nominal,jerup,jerdown,jesup,jesdown}`
+(trees and response `N/pp_aajes_20261217`). Stage 3 (`macros/analysis/make_final_results.sh`) reads `STORE`, `PPMBD`, `PPSTAT` and the
+small inputs of section 2. The statistical uncertainties of both systems use the prior re-derived in every data toy.
 
 ## 4. Products of this repository
 

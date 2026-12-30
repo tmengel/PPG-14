@@ -97,7 +97,7 @@ int paper_dxj_vs_raa( const std::string & resdir = "plots/final_results",
     auto * cv = new TCanvas( "c_dxj_vs_raa", "", 750, 625 );
     cv -> SetLeftMargin( 0.17 ); cv -> SetRightMargin( 0.03 ); cv -> SetTopMargin( 0.03 ); cv -> SetBottomMargin( 0.15 );
     cv -> SetFrameLineWidth( 2 );
-    auto * fr = new TH1D( "h_frame_raa", ";R_{AA}^{h} (7 < p_{T}^{h} < 14 GeV);#Delta#LTx_{J}#GT", 10, 0.0, 1.0 );
+    auto * fr = new TH1D( "h_frame_raa", ";R_{AA}^{#pi^{0}} (7 < p_{T}^{#pi^{0}} < 14 GeV);#Delta#LTx_{J}#GT", 10, 0.0, 1.0 );
     fr -> SetDirectory( nullptr );
     for ( auto * a : { fr -> GetXaxis(), fr -> GetYaxis() } )
     {
@@ -105,7 +105,7 @@ int paper_dxj_vs_raa( const std::string & resdir = "plots/final_results",
         a -> SetNdivisions( 505 );
     }
     fr -> GetXaxis() -> SetTitleOffset( 1.3 ); fr -> GetYaxis() -> SetTitleOffset( 1.55 );
-    fr -> SetMinimum( -0.30 ); fr -> SetMaximum( 0.18 ); fr -> Draw( "AXIS" );
+    fr -> SetMinimum( -0.30 ); fr -> SetMaximum( 0.30 ); fr -> Draw( "AXIS" );
     TLine zero; zero.SetLineStyle( 2 ); zero.SetLineColor( kGray + 2 ); zero.SetLineWidth( 4 ); zero.DrawLine( 0, 0, 1, 0 );
 
     // models: boxes first, lines on top
@@ -144,49 +144,53 @@ int paper_dxj_vs_raa( const std::string & resdir = "plots/final_results",
     g_dat -> SetMarkerStyle( 20 ); g_dat -> SetMarkerSize( 1.3 ); g_dat -> SetMarkerColor( kBlack ); g_dat -> SetLineColor( kBlack );
     g_dat -> SetLineWidth( 6 ); g_dat -> Draw( "PZ SAME" );
 
-    const double y0 = 0.94;
-    text( 0.20, y0, "#it{#bf{sPHENIX}} Internal" );
-    text( 0.20, y0 - 1 * k_dy, "Au+Au #sqrt{s_{NN}} = 200 GeV" );
-    text( 0.20, y0 - 2 * k_dy, "p+p #sqrt{s} = 200 GeV" );
-    text( 0.955, y0, "anti-k_{t} R = 0.3", 33 );
-    text( 0.955, y0 - 1 * k_dy, "30 < p_{T,1} < 43.2 GeV", 33 );
-    text( 0.955, y0 - 2 * k_dy, "p_{T,2} > 10.1 GeV", 33 );
-
-    // data entry on one line, above the zero line: fill-only box, then the marker and stat bar from a label-less overlay
+    // tag and system at the top left, above the legend; the jet selection as a left-aligned block in the lower right
+    text( 0.205, 0.94, "#it{#bf{sPHENIX}} Internal" );
     {
-        const double x1 = 0.19, x2 = 0.95, y1 = 0.675, y2 = 0.675 + k_dy;
-        auto * f = new TGraph(); f -> SetFillColorAlpha( kGray + 1, k_alpha ); f -> SetFillStyle( 1001 ); f -> SetLineWidth( 0 );
-        auto * lg = legend( x1, y1, x2, y2 ); lg -> SetMargin( 0.10 );
-        lg -> AddEntry( f, "sPHENIX #Delta#LTx_{J}#GT, PHENIX #pi^{0} R_{AA}", "F" );
-        auto * ov = legend( x1, y1, x2, y2 ); ov -> SetMargin( 0.10 );
-        ov -> AddEntry( g_dat, " ", "PE" );
-        lg -> Draw(); ov -> Draw();
+        auto small = [ & ]( double x, double y, const char * t, int align, int size = 25 )
+        {
+            TLatex l; l.SetNDC(); l.SetTextFont( k_font ); l.SetTextSize( size ); l.SetTextAlign( align ); l.DrawLatex( x, y, t );
+        };
+        small( 0.205, 0.878, "Au+Au #sqrt{s_{NN}} = 200 GeV, 0-10%", 13 );
+        const double xl = 0.475, yt = 0.33, dt = 0.066;
+        small( xl, yt, "R = 0.3 anti-k_{t}", 13 );
+        small( xl, yt - 1 * dt, "30 < p_{T,1} < 43.2, p_{T,2} > 10.1 GeV", 13 );
     }
-    // models, lower right; "Group: entry" labels get a header row
+
+    // one legend above the zero line: the data entry first (fill-only box, with the marker and stat bar from a label-less overlay), then
+    // every model entry with its full name ("Group: entry" labels are written as "Group, entry")
     {
         std::vector< std::pair< TObject *, std::pair< std::string, std::string > > > rows;
-        std::string grp;
         for ( size_t k = 0; k < M.size(); ++k )
         {
             std::string lab = M[ k ].label;
             { const size_t pm = lab.find( " (MATTER+LBT)" ); if ( pm != std::string::npos ) lab.erase( pm, 13 ); }   // module names go into the caption
             const size_t cg = lab.find( ": " );
-            if ( cg != std::string::npos )
-            {
-                const std::string g = lab.substr( 0, cg + 1 );
-                if ( g != grp ) rows.push_back( { nullptr, { g, "" } } );
-                grp = g; lab = lab.substr( cg + 2 );
-            }
-            else grp.clear();
+            if ( cg != std::string::npos ) lab.replace( cg, 2, ", " );
             rows.push_back( { handle[ k ], { lab, M[ k ].draw == 1 ? "L" : "F" } } );
         }
-        if ( !rows.empty() )
+        // two columns: left column = data and the calculations with one entry,
+        // right column = the calculation with several entries ("Group, entry" labels)
+        std::vector< size_t > single, multi;
+        for ( size_t k = 0; k < rows.size(); ++k ) ( M[ k ].label.find( ": " ) == std::string::npos ? single : multi ).push_back( k );
+        const size_t nrow = std::max( single.size(), multi.size() );
+        const double x1 = 0.19, x2 = 0.955, dy = 0.052, y2 = 0.815 - dy, y1 = y2 - nrow * dy;
+        auto * f = new TGraph(); f -> SetFillColorAlpha( kGray + 1, k_alpha ); f -> SetFillStyle( 1001 ); f -> SetLineWidth( 0 );
+        // the data entry on its own row across the frame, above the two columns
+        auto * ld = legend( x1, y2, x2, y2 + dy ); ld -> SetMargin( 0.065 ); ld -> SetTextSize( 22 );
+        ld -> AddEntry( f, "sPHENIX #Delta#LTx_{J}#GT, PHENIX #pi^{0} R_{AA}", "F" );
+        auto * ov = legend( x1, y2, x2, y2 + dy ); ov -> SetMargin( 0.065 ); ov -> SetTextSize( 22 );
+        ov -> AddEntry( g_dat, " ", "PE" );
+        auto * lg = legend( x1, y1, x2, y2 ); lg -> SetMargin( 0.13 ); lg -> SetTextSize( 22 ); lg -> SetNColumns( 2 ); lg -> SetColumnSeparation( 0.0 );
+        auto blank = [ & ]( TLegend * l ) { l -> AddEntry( static_cast< TObject * >( nullptr ), " ", "" ); };
+        for ( size_t r = 0; r < nrow; ++r )
         {
-            const double x1 = 0.58, y1 = 0.18;
-            auto * lg = legend( x1, y1, 0.925, y1 + rows.size() * k_dy ); lg -> SetMargin( 0.13 );
-            for ( const auto & r : rows ) lg -> AddEntry( r.first, r.second.first.c_str(), r.second.second.c_str() );
-            lg -> Draw();
+            if ( r < single.size() ) { const auto & e = rows[ single[ r ] ]; lg -> AddEntry( e.first, e.second.first.c_str(), e.second.second.c_str() ); }
+            else blank( lg );
+            if ( r < multi.size() ) { const auto & e = rows[ multi[ r ] ]; lg -> AddEntry( e.first, e.second.first.c_str(), e.second.second.c_str() ); }
+            else blank( lg );
         }
+        ld -> Draw(); ov -> Draw(); lg -> Draw();
     }
 
     cv -> RedrawAxis();

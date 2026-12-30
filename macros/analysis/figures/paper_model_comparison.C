@@ -1,11 +1,12 @@
 // paper_model_comparison.C: paper Figs. 2-4 from the result files and the model-curve file of make_paper_model_curves.C.
 //   xj_aa_pp_four_panel.pdf   : four panels 0-10, 10-30, 30-50, 50-90 % on shared axes; top Au+Au (closed, stat bars, sys boxes over the
-//                               whole x_J bin) with p+p (open, its asymmetric boxes); bottom Au+Au / p+p, stat bars, boxes with the JES
+//                               central half of the x_J bin, as in J. Nagle's draft; 2026-12-29) with p+p (open, its asymmetric boxes); bottom Au+Au / p+p, stat bars, boxes with the JES
 //                               and JER correlated between the systems (h_ratio_tot_corr_cent<c> of <corrfile>; without it, Au+Au and p+p
 //                               sys in quadrature as uncorrelated).
 //   xj_models_ratio.pdf       : data Au+Au / p+p (as above) with each model as medium over its own vacuum (keys of <models>).
 //   mean_xj_delta_vs_cent.pdf : Delta<x_J> = <x_J>(Au+Au) - <x_J>(p+p) per class; data with stat bars and sys boxes (h_dmean_sys_corr of
-//                               <corrfile>); models as medium - own vacuum.
+//                               <corrfile>); models of <models3> (default with Hybrid-C kappa_sc = 0.404 and 0.60) as medium - own
+//                               vacuum; layout and fonts of paper_dxj_vs_raa.C (Fig. 5) since 2026-12-29.
 // Ratio axes logarithmic (0.1-15): the 0-10 % ratio reaches 7 at low x_J and 0.3 at x_J ~ 0.9. Every systematic box is clipped to the
 // frame of its pad. All text in pixel fonts; tag "sPHENIX Internal".
 // <x_J>: sum over the seven x_J bins of density x width x bin center over sum of density x width (0.28-1). The data <x_J> and its
@@ -14,8 +15,9 @@
 //                     and pp_final_hists_aajes_projcorr.root (h_final_xj_pp_unfold_range_1_iter_1, g_final_xj_pp_systematics_range_1_iter_1,
 //                     mean_pp, mean_stat_pp, mean_sys_{low,high}_pp)
 //          curvefile  output of make_paper_model_curves.C; corrfile sys_corr_update_v1.root; models comma-separated keys (legend order)
+//          of Figs. 2-3; models3 the same for Fig. 4
 // Outputs: <outdir>/xj_aa_pp_four_panel.pdf, xj_models_ratio.pdf, mean_xj_delta_vs_cent.pdf, f123_values.txt (every plotted number)
-//   root -l -b -q 'paper_model_comparison.C+("<datadir>","<curvefile>","<outdir>","<corrfile>")'
+//   root -l -b -q 'paper_model_comparison.C+("<datadir>","<curvefile>","<outdir>","<corrfile>"[,"<models>","<models3>"])'
 
 #ifndef _PAPER_MODEL_COMPARISON_C_
 #define _PAPER_MODEL_COMPARISON_C_
@@ -51,13 +53,13 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
                             const std::string & curvefile = "plots/final_results/paper/paper_model_curves.root",
                             const std::string & outdir    = "plots/final_results/paper",
                             const std::string & corrfile  = "",
-                            const std::string & models    = "hybridc,xscape,jewel" )
+                            const std::string & models    = "hybridc,xscape,jewel",
+                            const std::string & models3   = "hybridc,hybridc_k060,xscape,jewel" )
 {
     SetsPhenixStyle();
     gSystem -> Exec( ( "mkdir -p " + outdir ).c_str() );
 
     const int k_nb = 7;
-    const double k_ylo3 = -0.34, k_yhi3 = 0.17;   // F3 y range
     const double k_xe[ k_nb + 1 ] = { 0.28, 0.336, 0.403, 0.483, 0.579, 0.695, 0.834, 1.0 };
     const char * k_cl[ 4 ] = { "0-10 %", "10-30 %", "30-50 %", "50-90 %" };
     const char * k_cn[ 4 ] = { "0_10", "10_30", "30_50", "50_90" };
@@ -152,9 +154,10 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
 
     // ---- models from the curve file
     struct Mdl { std::string key, label; int col { 1 }, draw { 0 }, lsty { 1 }; TGraphAsymmErrors * gr[ 4 ] { nullptr, nullptr, nullptr, nullptr }; TGraphAsymmErrors * gd { nullptr }; };
-    std::vector< Mdl > M;
+    // load the models of a comma-separated key list; false if a key is missing
+    auto load = [ & ]( const std::string & list, std::vector< Mdl > & out ) -> bool
     {
-        std::stringstream ss( models ); std::string k;
+        std::stringstream ss( list ); std::string k;
         while ( std::getline( ss, k, ',' ) )
         {
             if ( k.empty() ) continue;
@@ -164,16 +167,19 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
             auto * drw = dynamic_cast< TParameter< int > * >( fm -> Get( ( "draw_" + k ).c_str() ) );
             auto * lst = dynamic_cast< TParameter< int > * >( fm -> Get( ( "lstyle_" + k ).c_str() ) );
             d.gd = dynamic_cast< TGraphAsymmErrors * >( fm -> Get( ( "g_dmean_" + k ).c_str() ) );
-            if ( !lab || !col || !drw || !lst || !d.gd ) { std::cout << "paper_model_comparison - model key " << k << " not in " << curvefile << std::endl; return 1; }
+            if ( !lab || !col || !drw || !lst || !d.gd ) { std::cout << "paper_model_comparison - model key " << k << " not in " << curvefile << std::endl; return false; }
             d.label = lab -> GetTitle(); d.col = col -> GetVal(); d.draw = drw -> GetVal(); d.lsty = lst -> GetVal();
             for ( int c = 0; c < 4; ++c )
             {
                 d.gr[ c ] = dynamic_cast< TGraphAsymmErrors * >( fm -> Get( Form( "g_ratio_%s_c%d", k.c_str(), c ) ) );
-                if ( d.gr[ c ] && d.gr[ c ] -> GetN() != k_nb ) { std::cout << "paper_model_comparison - " << k << " class " << c << " has " << d.gr[ c ] -> GetN() << " points" << std::endl; return 1; }
+                if ( d.gr[ c ] && d.gr[ c ] -> GetN() != k_nb ) { std::cout << "paper_model_comparison - " << k << " class " << c << " has " << d.gr[ c ] -> GetN() << " points" << std::endl; return false; }
             }
-            M.push_back( d );
+            out.push_back( d );
         }
-    }
+        return true;
+    };
+    std::vector< Mdl > M, M3;   // M: Figs. 2-3 (<models>); M3: Fig. 4 (<models3>)
+    if ( !load( models, M ) || !load( models3, M3 ) ) return 1;
     // Delta<x_J> of model k in class c: center, lo, hi; false if the class is absent
     auto dmean = [ & ]( const Mdl & d, int c, double & ce, double & lo, double & hi ) -> bool
     {
@@ -221,7 +227,7 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
 
     // ---- values file
     FILE * txt = fopen( ( outdir + "/f123_values.txt" ).c_str(), "w" );
-    fprintf( txt, "# paper_model_comparison: data %s, models %s (keys %s)\n# x_J per unit x_J, unit area over 0.28-1 (p+p area before renormalization %.5f)\n", datadir.c_str(), curvefile.c_str(), models.c_str(), pp_area );
+    fprintf( txt, "# paper_model_comparison: data %s, models %s (keys %s; Fig. 4 keys %s)\n# x_J per unit x_J, unit area over 0.28-1 (p+p area before renormalization %.5f)\n", datadir.c_str(), curvefile.c_str(), models.c_str(), models3.c_str(), pp_area );
     fprintf( txt, corrfile.empty() ? "# ratio boxes: Au+Au sys (+) p+p sys, uncorrelated; upper box uses the p+p low side\n" : "# ratio boxes and Delta<x_J> boxes: JES and JER correlated between Au+Au and p+p, symmetric\n" );
     fprintf( txt, "\n## F1 xj_aa_pp_four_panel\np+p: <x_J> %.4f +- %.4f (stat) +%.4f -%.4f (sys)\n  x_J      value    stat     sys-     sys+\n", pp.mu, pp.mst, pp.msh, pp.msl );
     for ( int m = 0; m < k_nb; ++m ) fprintf( txt, "  %.3f    %.4f   %.4f   %.4f   %.4f\n", xc[ m ], pp.y[ m ], pp.st[ m ], pp.sl[ m ], pp.sh[ m ] );
@@ -243,7 +249,7 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
         }
     fprintf( txt, "\n## F3 mean_xj_delta_vs_cent: Delta<x_J> = <x_J>(Au+Au) - <x_J>(p+p)\n" );
     for ( int c = 0; c < 4; ++c ) fprintf( txt, "data %-8s %+.4f +- %.4f (stat) +%.4f -%.4f (sys)\n", k_cl[ c ], dd[ c ], dst[ c ], dsh[ c ], dsl[ c ] );
-    for ( const auto & d : M )
+    for ( const auto & d : M3 )
         for ( int c = 0; c < 4; ++c )
         {
             double ce, lo, hi;
@@ -255,6 +261,8 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
     // ================= drawing: pixel fonts, one font size per figure =================
     const int k_font = 43, k_bold = 63;
     const double k_alpha = 0.45;   // every systematic box
+    const double k_bw = 0.25;      // half width of a systematic box in units of the x_J bin width (box = central 50 % of the bin,
+                                   // as measured in the figures of J. Nagle's draft, 2026-12-29)
     auto text = [ & ]( double x, double y, const char * s, int sz, int align = 13, int font = 43 )
     {
         TLatex l; l.SetNDC(); l.SetTextFont( font ); l.SetTextSize( sz ); l.SetTextAlign( align ); l.DrawLatex( x, y, s );
@@ -324,10 +332,10 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
         }
         lg -> Draw(); ov -> Draw();
     };
-    // data ratio Au+Au / p+p: grey box over the whole bin (sys), black point with the stat bar only
+    // data ratio Au+Au / p+p: grey box over the central half of the bin (sys), black point with the stat bar only
     auto draw_ratio_data = [ & ]( int c ) -> TGraphAsymmErrors *
     {
-        for ( int m = 0; m < k_nb; ++m ) fbox( k_xe[ m ], RA[ c ].r[ m ] - RA[ c ].sl[ m ], k_xe[ m + 1 ], RA[ c ].r[ m ] + RA[ c ].sh[ m ], kGray + 1, k_alpha );
+        for ( int m = 0; m < k_nb; ++m ) fbox( xc[ m ] - k_bw * xw[ m ], RA[ c ].r[ m ] - RA[ c ].sl[ m ], xc[ m ] + k_bw * xw[ m ], RA[ c ].r[ m ] + RA[ c ].sh[ m ], kGray + 1, k_alpha );
         auto * g = new TGraphAsymmErrors();
         for ( int m = 0; m < k_nb; ++m ) { g -> SetPoint( m, xc[ m ], RA[ c ].r[ m ] ); g -> SetPointError( m, 0, 0, RA[ c ].st[ m ], RA[ c ].st[ m ] ); }
         g -> SetMarkerStyle( 20 ); g -> SetMarkerSize( 1.3 ); g -> SetMarkerColor( kBlack ); g -> SetLineColor( kBlack ); g -> SetLineWidth( 3 );
@@ -344,7 +352,12 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
             TObject * obj = handle[ k ] ? static_cast< TObject * >( handle[ k ] ) : new TGraph();
             std::string lab = M[ k ].label;
             const size_t cg = lab.find( ": " );
+            // a group with a single member in the list is written on one row as "Group, entry"
+            int nsame = 0;
             if ( cg != std::string::npos )
+                for ( size_t q = k0; q < k1; ++q ) nsame += M[ q ].label.compare( 0, cg + 2, lab, 0, cg + 2 ) == 0;
+            if ( cg != std::string::npos && nsame == 1 ) { lab.replace( cg, 2, ", " ); grp.clear(); }
+            else if ( cg != std::string::npos )
             {
                 const std::string g = lab.substr( 0, cg + 1 );
                 if ( g != grp ) rows.push_back( { nullptr, g, "" } );
@@ -370,8 +383,8 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
             auto * fr = pt -> DrawFrame( k_xlo, 0.001, k_xhi, ytop, ";;1/N_{pair} dN_{pair}/dx_{J}" );
             style_axis( fr -> GetXaxis(), 0, 0, 1.0, 505 ); style_axis( fr -> GetYaxis(), i == 0 ? k_sz : 0, k_sz, k_yoff, 506 );
             fr -> GetXaxis() -> SetLabelSize( 0 );
-            for ( int m = 0; m < k_nb; ++m ) fbox( k_xe[ m ], pp.y[ m ] - pp.sl[ m ], k_xe[ m + 1 ], pp.y[ m ] + pp.sh[ m ], kRed - 9, k_alpha );
-            for ( int m = 0; m < k_nb; ++m ) fbox( k_xe[ m ], aa[ c ].y[ m ] - aa[ c ].sl[ m ], k_xe[ m + 1 ], aa[ c ].y[ m ] + aa[ c ].sh[ m ], kGray + 1, k_alpha );
+            for ( int m = 0; m < k_nb; ++m ) fbox( xc[ m ] - k_bw * xw[ m ], pp.y[ m ] - pp.sl[ m ], xc[ m ] + k_bw * xw[ m ], pp.y[ m ] + pp.sh[ m ], kRed - 9, k_alpha );
+            for ( int m = 0; m < k_nb; ++m ) fbox( xc[ m ] - k_bw * xw[ m ], aa[ c ].y[ m ] - aa[ c ].sl[ m ], xc[ m ] + k_bw * xw[ m ], aa[ c ].y[ m ] + aa[ c ].sh[ m ], kGray + 1, k_alpha );
             auto * gp = new TGraphAsymmErrors(); auto * ga = new TGraphAsymmErrors();
             for ( int m = 0; m < k_nb; ++m )
             {
@@ -453,7 +466,7 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
             if ( !( i == 1 || ( i == 3 && M.size() > k_first ) ) ) continue;
             const size_t k0 = i == 1 ? 0 : k_first, k1 = i == 1 ? std::min( M.size(), k_first ) : M.size();
             const double x0 = fx( 0.07 ), lx1 = x0 - 0.03, lx2 = fx( 1.0 );
-            // a label wider than the space left of the frame edge is split at its last " (" (else its last ", ") onto a second row
+            // a label wider than the space left of the frame edge is split at its last " (" (else at its last ", ", without the comma) onto a second row
             const double k_room = ( lx2 - lx1 ) * ( 1 - k_mar ) - 0.04;
             std::vector< Row > raw;
             if ( i == 1 ) raw.push_back( { hdat, "Data", "PEF" } );
@@ -464,7 +477,7 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
                 UInt_t tw = 0, th = 0; t.GetBoundingBox( tw, th );
                 const double wndc = double( tw ) / ( gPad -> GetWw() * gPad -> GetAbsWNDC() );
                 size_t cut = r.lab.rfind( " (" ), keep = cut, skip = cut + 1;
-                if ( cut == std::string::npos ) { cut = r.lab.rfind( ", " ); keep = cut + 1; skip = cut + 2; }
+                if ( cut == std::string::npos ) { cut = r.lab.rfind( ", " ); keep = cut; skip = cut + 2; }   // the comma is dropped at the break
                 if ( r.obj && wndc > k_room && cut != std::string::npos )
                 {
                     lrows[ i ].push_back( { r.obj, r.lab.substr( 0, keep ), r.opt } );
@@ -554,47 +567,27 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
         cv -> SaveAs( ( outdir + "/xj_models_ratio.pdf" ).c_str() );
     }
 
-    // ===== F3 (paper Fig. 4): Delta<x_J> per class; 750 x 625 canvas with 28-px text, meant for 0.5 \linewidth
+    // ===== F3 (paper Fig. 4): Delta<x_J> per class, models of <models3>; layout and fonts of paper_dxj_vs_raa.C (Fig. 5):
+    // 750 x 625 canvas, tag 28 px top left, system line 25 px below it, legend 22 px below that (data and single-entry models in the left
+    // column, "Group, entry" models in the right one), jet selection as a left-aligned 25-px block in the empty lower left of the frame.
     {
-        const int k_sz = 28; const double k_dy = 0.056;
-        // legend rows; more than k_maxin rows do not fit in the frame: the canvas is widened and the legend goes right of the frame
-        std::vector< TGraph * > handle( M.size(), nullptr );
-        for ( size_t k = 0; k < M.size(); ++k ) handle[ k ] = new TGraph();
-        std::vector< Row > rows;
-        rows.push_back( { data_handle( kBlack, kGray + 1, 20, 6 ), "Data", "PEF" } );
-        model_rows( rows, 0, M.size(), handle );
-        const size_t k_maxin = 6;
-        const bool outside = rows.size() > k_maxin;
-        const double W = outside ? 1110 : 750, sx = 750 / W;   // sx converts NDC positions of the 750-px layout
-        auto * cv = new TCanvas( "c_mean_xj_delta_vs_cent", "", int( W ), 625 );
-        cv -> SetLeftMargin( 0.17 * sx ); cv -> SetRightMargin( outside ? 1 - 0.97 * sx : 0.03 ); cv -> SetTopMargin( 0.03 ); cv -> SetBottomMargin( 0.15 );
+        const int k_sz = 28, k_sm = 25, k_lg = 22;
+        const double k_ylo = -0.30, k_yhi = 0.25;
+        auto * cv = new TCanvas( "c_mean_xj_delta_vs_cent", "", 750, 625 );
+        cv -> SetLeftMargin( 0.17 ); cv -> SetRightMargin( 0.03 ); cv -> SetTopMargin( 0.03 ); cv -> SetBottomMargin( 0.15 );
         cv -> SetFrameLineWidth( 2 );
         auto * fr = new TH1D( "h_frame_delta", ";Au+Au centrality class;#Delta#LTx_{J}#GT", 4, 0, 4 ); fr -> SetDirectory( nullptr );
         for ( int i = 0; i < 4; ++i ) fr -> GetXaxis() -> SetBinLabel( i + 1, k_clt[ k_order3[ i ] ] );
         style_axis( fr -> GetXaxis(), k_sz, k_sz, 1.3, 505 ); style_axis( fr -> GetYaxis(), k_sz, k_sz, 1.55, 505 );
         fr -> GetXaxis() -> SetLabelOffset( 0.012 );
-        // lower y edge that keeps the legend (bottom left, up to frame x = 2.25) below the data
-        double ytop = 0;
-        for ( int i = 0; i < 2; ++i ) { const int c = k_order3[ i ]; ytop = std::min( ytop, dd[ c ] - std::max( dsl[ c ], dst[ c ] ) ); }
-        for ( const auto & d : M )
-        {
-            double ce[ 4 ], lo[ 4 ], hi[ 4 ]; bool has[ 4 ];
-            for ( int i = 0; i < 4; ++i ) has[ i ] = dmean( d, k_order3[ i ], ce[ i ], lo[ i ], hi[ i ] );
-            const bool band = d.draw != 1 && has[ 0 ] && has[ 1 ] && has[ 2 ] && has[ 3 ];
-            for ( int i = 0; i < 2; ++i ) if ( has[ i ] ) ytop = std::min( ytop, d.draw == 1 ? ce[ i ] : lo[ i ] );
-            if ( band ) ytop = std::min( ytop, lo[ 1 ] + 0.75 * ( lo[ 2 ] - lo[ 1 ] ) );
-        }
-        ytop -= 0.015;
-        const double k_fb = 0.15, k_fh = 0.82, k_ly = 0.18;   // frame bottom and height, legend bottom (NDC)
-        const double a = ( k_ly - k_fb + ( rows.size() + 1 ) * k_dy ) / k_fh;
-        const double ylo3 = outside ? k_ylo3 : std::min( k_ylo3, ( ytop - a * k_yhi3 ) / ( 1 - a ) );
-        std::cout << "F3: y minimum " << ylo3 << std::endl;
-        fr -> SetMinimum( ylo3 ); fr -> SetMaximum( k_yhi3 ); fr -> Draw( "AXIS" );
+        fr -> SetMinimum( k_ylo ); fr -> SetMaximum( k_yhi ); fr -> Draw( "AXIS" );
         TLine zero; zero.SetLineStyle( 2 ); zero.SetLineColor( kGray + 2 ); zero.SetLineWidth( 4 ); zero.DrawLine( 0, 0, 4, 0 );
+        std::vector< TGraph * > handle( M3.size(), nullptr );
+        for ( size_t k = 0; k < M3.size(); ++k ) handle[ k ] = new TGraph();
         for ( int pass = 0; pass < 2; ++pass )
-            for ( size_t k = 0; k < M.size(); ++k )
+            for ( size_t k = 0; k < M3.size(); ++k )
             {
-                const auto & d = M[ k ];
+                const auto & d = M3[ k ];
                 if ( ( d.draw == 1 ) != ( pass == 1 ) ) continue;
                 handle[ k ] -> SetFillColorAlpha( d.col, 0.40 ); handle[ k ] -> SetFillStyle( 1001 );
                 handle[ k ] -> SetLineColor( d.col ); handle[ k ] -> SetLineStyle( d.lsty ); handle[ k ] -> SetLineWidth( d.draw == 1 ? 6 : 0 );
@@ -620,18 +613,43 @@ int paper_model_comparison( const std::string & datadir   = "plots/final_results
         for ( int i = 0; i < 4; ++i ) { const int c = k_order3[ i ]; gd -> SetPoint( i, i + 0.5, dd[ c ] ); gd -> SetPointError( i, 0, 0, dst[ c ], dst[ c ] ); }
         gd -> SetMarkerStyle( 20 ); gd -> SetMarkerSize( 1.3 ); gd -> SetMarkerColor( kBlack ); gd -> SetLineColor( kBlack ); gd -> SetLineWidth( 6 );
         gd -> Draw( "PZ SAME" );
-        const double x0 = 0.21 * sx, y0 = 0.935;
-        text( x0, y0, k_tag, k_sz );
-        text( x0, y0 - 1 * k_dy, "Au+Au #sqrt{s_{NN}} = 200 GeV", k_sz );
-        text( x0, y0 - 2 * k_dy, "p+p #sqrt{s} = 200 GeV", k_sz );
-        text( 0.955 * sx, y0, "anti-k_{t} R = 0.3", k_sz, 33 );
-        text( 0.955 * sx, y0 - 1 * k_dy, "30 < p_{T,1} < 43.2 GeV", k_sz, 33 );
-        text( 0.955 * sx, y0 - 2 * k_dy, "p_{T,2} > 10.1 GeV", k_sz, 33 );
-        auto * lg = outside ? legend( 0.975 * sx, y0 + 0.03 - rows.size() * k_dy, 0.995, y0 + 0.03, k_sz )
-                            : legend( 0.20, k_ly, 0.62, k_ly + ( rows.size() + 1 ) * k_dy, k_sz );
-        if ( outside ) lg -> SetMargin( 0.18 );
-        for ( const auto & r : rows ) lg -> AddEntry( r.obj, r.lab.c_str(), r.opt.c_str() );
-        draw_legend( lg );
+        // check: nothing of the data or the bands inside the legend area (above y_leg) or the selection block (lower left)
+        const double k_fb = 0.15, k_fh = 0.82;
+        auto yndc = [ & ]( double y ) { return k_fb + k_fh * ( y - k_ylo ) / ( k_yhi - k_ylo ); };
+        text( 0.205, 0.94, k_tag, k_sz );
+        text( 0.205, 0.878, "Au+Au #sqrt{s_{NN}} = 200 GeV", k_sm );
+        const double k_sx = 0.205, k_syt = 0.30, k_sdt = 0.066;
+        text( k_sx, k_syt, "R = 0.3 anti-k_{t}", k_sm );
+        text( k_sx, k_syt - k_sdt, "30 < p_{T,1} < 43.2, p_{T,2} > 10.1 GeV", k_sm );
+        // legend: labels as in Fig. 5 ("Group: entry" -> "Group, entry"; the band definitions "(stat.)", "(envelope)" go into the caption)
+        std::vector< size_t > single, multi;
+        std::vector< std::string > lab( M3.size() );
+        for ( size_t k = 0; k < M3.size(); ++k )
+        {
+            lab[ k ] = M3[ k ].label;
+            const size_t pp0 = lab[ k ].find( " (" ); if ( pp0 != std::string::npos ) lab[ k ].erase( pp0 );
+            const size_t cg = lab[ k ].find( ": " );
+            if ( cg != std::string::npos ) { lab[ k ].replace( cg, 2, ", " ); multi.push_back( k ); } else single.push_back( k );
+        }
+        const size_t nrow = std::max( single.size() + 1, multi.size() );
+        const double x1 = 0.19, x2 = 0.955, dy = 0.052, y2 = 0.835, y1 = y2 - nrow * dy;
+        std::cout << "F3: legend bottom NDC " << y1 << ", zero line NDC " << yndc( 0 ) << ", selection block top " << k_syt << " (y " << k_ylo + ( k_syt - k_fb ) / k_fh * ( k_yhi - k_ylo ) << ")" << std::endl;
+        auto * lg = legend( x1, y1, x2, y2, k_lg ); lg -> SetMargin( 0.13 ); lg -> SetNColumns( 2 ); lg -> SetColumnSeparation( 0.0 );
+        auto * ov = legend( x1, y1, x2, y2, k_lg ); ov -> SetMargin( 0.13 ); ov -> SetNColumns( 2 ); ov -> SetColumnSeparation( 0.0 );
+        auto blank = [ & ]( TLegend * l ) { l -> AddEntry( static_cast< TObject * >( nullptr ), " ", "" ); };
+        auto * fdat = new TGraph(); fdat -> SetFillColorAlpha( kGray + 1, k_alpha ); fdat -> SetFillStyle( 1001 ); fdat -> SetLineWidth( 0 );
+        auto * gdat = data_handle( kBlack, kGray + 1, 20, 6 );
+        for ( size_t r = 0; r < nrow; ++r )
+        {
+            // left column: Data, then the single-entry models
+            if ( r == 0 ) { lg -> AddEntry( fdat, "Data", "F" ); ov -> AddEntry( gdat, " ", "PE" ); }
+            else if ( r - 1 < single.size() ) { const size_t k = single[ r - 1 ]; lg -> AddEntry( handle[ k ], lab[ k ].c_str(), M3[ k ].draw == 1 ? "L" : "F" ); blank( ov ); }
+            else { blank( lg ); blank( ov ); }
+            if ( r < multi.size() ) { const size_t k = multi[ r ]; lg -> AddEntry( handle[ k ], lab[ k ].c_str(), M3[ k ].draw == 1 ? "L" : "F" ); }
+            else blank( lg );
+            blank( ov );
+        }
+        lg -> Draw(); ov -> Draw();
         cv -> RedrawAxis();
         cv -> SaveAs( ( outdir + "/mean_xj_delta_vs_cent.pdf" ).c_str() );
     }

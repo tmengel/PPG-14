@@ -27,8 +27,10 @@ regenerated from the tables in `output/systematics/inputs/embedded_data/` by `ma
 | `OVLUP`, `OVLDN`, `OVLMIXUP`, `OVLMIXDN`, `EFFK` | identical keys and values |
 | `EFFKOWN` | identical except three sub-leading bins (10-30 % bin 6, 30-50 % bin 4, 50-90 % bin 3; keys `COMB_NC_C{1,2,3}_W*`), where the stored config has 0 and the generator 0.0099 (kappa just above 1). The stored runs used the stored config; the effect on the efficiency part (larger of `EFFK`, `EFFKOWN`) is negligible |
 
-The embedded-data fills (`condor/sim/overlay_{closure,eff}_fill_v2.job`) and the p+p MBD efficiency (`condor/analysis/pp_mbd_eff.job`)
-were not rerun; their outputs are in `OVLMIX`, `OVLEFF` and `PPMBD`.
+The embedded-data fills (`condor/sim/overlay_{closure,eff}_fill_v2.job`), the p+p MBD efficiency (`condor/analysis/pp_mbd_eff.job`)
+and the p+p toys (`condor/analysis/pp_stat_prior_per_toy.job`) were not rerun; their outputs are in `OVLMIX`, `OVLEFF`, `PPMBD` and
+`PPSTAT`. The p+p toys run the toy macro of the binning correction twice on the same toys (same seed): with the prior fixed, which
+reproduces the stored p+p toys of `STORE/proj_correction_v3/stat_v1` exactly, and with the prior re-derived in every data toy.
 
 ## Stage 3: tables and figures (rerun, identical)
 
@@ -38,15 +40,18 @@ scripts/compare_results.sh <new directory> <published result directory>
 ```
 
 `make_final_results.sh` runs every step from the stored runs: `sys_binning_correction.C`, `sys_inclusive_term.C`, `sys_unfolding_term.C`,
-`sys_comb_nonclosure.C`, `sys_efficiency_nonclosure.C`, `sys_signed_cov.C`, `sys_corr_update.C`, `pp_mbd_apply.C`
-(`macros/analysis/systematics/`), then the figures (`docs/FIGURES.md`). It reads only the stores and files of this repository, compiles
+`sys_comb_nonclosure.C`, `sys_efficiency_nonclosure.C`, `sys_signed_cov.C`, `sys_corr_update.C`, `pp_mbd_apply.C`,
+`pp_stat_prior_per_toy.C` (`macros/analysis/systematics/`), then the figures (`docs/FIGURES.md`). It reads only the stores and files of this repository, compiles
 the macros in a scratch copy, and writes `sys/`, `pp/`, `figures/`, `paper/`, `steps/` (the output of each systematic step) and `logs/`.
 It refuses an existing output directory and any directory inside the repository.
 
-Outcome of `compare_results.sh` against the published result: **48 the same, 0 different, 7 not made**.
+Outcome of `compare_results.sh` against the published result: **48 the same, 0 different, 7 not made** (before the p+p statistical
+step was added). With that step, tables only (`FIGS=0`): all 11 files of `sys/` and `pp/` that the driver makes are the same (p+p ROOT
+file 19 objects, `pp_stat_prior_per_toy.txt`); the figures were not compared again. `PP_PRIOR_PER_TOY=0` gives the p+p file with the
+prior fixed (record).
 
 - Text tables: every number identical (the headers name the macros and inputs, which differ in wording only).
-- ROOT files: every object identical (`unfold_sys_v3_projcorr` 128 objects, `proj_correction_v14` 302, `sys_corr_update_v1` 10, p+p 14);
+- ROOT files: every object identical (`unfold_sys_v3_projcorr` 128 objects, `proj_correction_v14` 302, `sys_corr_update_v1` 10, p+p 14 before the p+p statistical step);
   the model-curve file has 120 identical objects and one text object that names the macro.
 - Figures: every PDF page pixel-identical.
 - Not made by the driver: `PUBLISHED.txt` (md5 list of the publication), `figures/log.txt`, `paper/log.txt`, `paper/log_f123.txt`,

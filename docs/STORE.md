@@ -13,11 +13,12 @@ into a new directory.
 | `RESP` | `N/a2w_aajes_is_20261217/response_sets` | response trees `{nom,jerUp,jerDn}_emf_rhonf` |
 | `STORE` | `S/final_v2_20261221` | unfolding runs of the result and every stored input of the post-processing (own `README.md`) |
 | `PPMBD` | `S/final_v2_ppmbdeff_v2_20261229/pp_mbd_eff_v2.{root,txt}` | MBD efficiency of the triggered p+p dijets |
+| `PPSTAT` | `S/final_v2_ppstat_20261229` | p+p toys of the binning-corrected result, 200 data + 100 response toys per method, seed 4357: `proj_correction_stat_pp_pertoy.{root,log}` (prior re-derived in every data toy, the quoted p+p statistical uncertainty) and `proj_correction_stat_pp_fixed.{root,log}` (prior fixed, identical to the p+p toys in `STORE/proj_correction_v3/stat_v1`); `condor/analysis/pp_stat_prior_per_toy.job` |
 | `OVLMIX` | `S/final_v2_overlayclosure_mix_20261229` | PYTHIA jets embedded into minimum-bias Au+Au data: fill of the comb non-closure (two jet scales) |
 | `OVLEFF` | `S/final_v2_overlayeff_20261229` | the same embedded-data sample, fill of the sub-leading efficiency |
 | `FINAL_STORE` | `S/PPG-14_final_20261217` (default of `configs/paths/store.env`) | output of a full rerun from the trees; a new rerun sets its own |
 
-`DSTAGE` and `RESP` are the inputs of the unfolding runs. `STORE` holds the runs; together with `PPMBD` and the small inputs of this
+`DSTAGE` and `RESP` are the inputs of the unfolding runs. `STORE` holds the runs; together with `PPMBD`, `PPSTAT` and the small inputs of this
 repository it is everything `macros/analysis/make_final_results.sh` reads.
 
 ## STORE

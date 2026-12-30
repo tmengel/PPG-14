@@ -1,0 +1,80 @@
+# Source: J. Nagle's figure of 2026-12-23 (crop nagle_xscape_eloss_modules_20261223.pdf, md5 fe20804aa6340b73bcf89c10d18ea040)
+# Method: vector PDF path coordinates (pymupdf), calibrated on the frame ticks;
+#   extract_endmatter_points.py in this directory. Precision about 0.01 pt (< 0.001 in the units below).
+# Left: Delta<x_J> (Au+Au - p+p) per centrality class, R = 0.3 dijets, from X-SCAPE with four energy-loss modules.
+# Right: R_AA of charged hadrons in 0-10% Au+Au from the same calculations (MATTER+MARTINI not drawn there),
+#   and PHENIX pi0 R_AA from HEPData ins1127262 Fig. 11 (box = correlated syst; the 12% global uncertainty is not shown).
+# The stale sPHENIX boxes of his left panel are not extracted. Marker half-height 0.0125 in R_AA.
+# HEPData replacement (make_hepdata_points.py, hepdata/README.md): external data points are from HEPData,
+#   the model curves are as read off his figure (lines above).
+# PHENIX: point at bin center, bar = "pT Uncorr", box = "pT Corr", "Global" (about 12 %) not drawn;
+#   10-30 % = Ncoll-weighted mean of 10-20 % (602.6) and 20-30 % (373.8).
+@ dxj_matter_lbt
+# class dxj_low dxj_high
+50-90 -0.0352 -0.0222
+30-50 -0.0428 -0.0326
+10-30 -0.0961 -0.0805
+0-10 -0.1031 -0.0929
+@ dxj_lbt_qhat_noQ2
+# class dxj_low dxj_high
+50-90 -0.0418 -0.0298
+30-50 -0.0743 -0.0639
+10-30 -0.0887 -0.0805
+0-10 -0.1230 -0.1150
+@ dxj_matter_martini
+# class dxj_low dxj_high
+50-90 -0.0156 -0.0008
+30-50 -0.0142 -0.0034
+10-30 -0.0111 -0.0015
+0-10 -0.0205 -0.0113
+@ dxj_matter_adscft
+# class dxj_low dxj_high
+50-90 -0.0147 0.0019
+30-50 -0.0255 -0.0141
+10-30 -0.0563 -0.0443
+0-10 -0.0824 -0.0712
+@ raa_matter_lbt
+# pt raa_low raa_high (charged hadrons, 0-10%)
+7.4993 0.1633 0.2695
+8.4998 0.1322 0.1712
+9.4993 0.2007 0.2955
+10.9996 0.1943 0.2901
+12.9996 0.1785 0.3011
+14.9996 0.1872 0.2896
+17.9991 0.2060 0.2604
+@ raa_lbt_qhat_noQ2
+# pt raa_low raa_high (charged hadrons, 0-10%)
+7.4993 0.1068 0.1600
+8.4998 0.1197 0.2175
+9.4993 0.0906 0.1266
+10.9996 0.1209 0.1737
+12.9996 0.0811 0.1075
+14.9996 0.0823 0.1083
+17.9991 0.1094 0.2130
+@ raa_matter_adscft
+# pt raa_low raa_high (charged hadrons, 0-10%)
+7.4993 0.1377 0.2315
+8.4998 0.2139 0.2839
+9.4993 0.1806 0.2502
+10.9996 0.2512 0.3720
+12.9996 0.3098 0.4002
+14.9996 0.2770 0.4160
+17.9991 0.2817 0.3923
+@ phenix_pi0_0-10
+# pt raa stat_low stat_high sys_low sys_high stat_hidden_flag (HEPData; flag = stat below the marker half-height)
+5.2500 0.1859 0.0014 0.0014 0.0238 0.0238 1
+5.7500 0.1855 0.0018 0.0018 0.0238 0.0238 1
+6.2500 0.1882 0.0023 0.0023 0.0242 0.0242 1
+6.7500 0.1922 0.0029 0.0029 0.0248 0.0248 1
+7.2500 0.1908 0.0036 0.0036 0.0246 0.0246 1
+7.7500 0.1967 0.0045 0.0045 0.0255 0.0255 1
+8.2500 0.1990 0.0056 0.0056 0.0242 0.0242 1
+8.7500 0.1970 0.0066 0.0066 0.0241 0.0241 1
+9.2500 0.2241 0.0089 0.0089 0.0275 0.0275 1
+9.7500 0.2250 0.0109 0.0109 0.0284 0.0284 1
+11.0000 0.2253 0.0077 0.0077 0.0337 0.0337 1
+13.0000 0.2403 0.0151 0.0151 0.0502 0.0502 0
+15.0000 0.3244 0.0367 0.0367 0.0906 0.0906 0
+17.0000 0.3763 0.0722 0.0722 0.1343 0.1343 0
+# 18-20 GeV row from HEPData added 2026-12-29 (his figure shows it; the read-off stopped at 17 GeV)
+19.0000 0.2639 0.1000 0.1000 0.1152 0.1152 0

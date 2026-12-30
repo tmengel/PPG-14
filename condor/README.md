@@ -19,6 +19,7 @@ Order, commands and sizes: top-level `README.md`, "How to rerun". Files:
 | Embedded-data fills behind those configs | `sim/overlay_closure_fill_v2.job`, `sim/overlay_eff_fill_v2.job` | the `.sh` of the same names |
 | p+p | `analysis/pp_unfold_v2.job` (= `pp_unfold.job` + `FINAL_STORE`, `PP_STORE`, `PP_OUT` passed to the job) | `analysis/pp_unfold.sh` |
 | p+p MBD efficiency | `analysis/pp_mbd_eff.job` | `analysis/pp_mbd_eff.sh` |
+| p+p toys with the prior re-derived in every data toy (and the fixed-prior pass on the same toys) | `analysis/pp_stat_prior_per_toy.job` | `analysis/pp_stat_prior_per_toy.sh` |
 
 The iteration scans (`macros/analysis/crosschecks/iterscan_npnf_run_all_v2.sh`) and the reweighted-truth closure
 (`closure_reweighted_run_v1.sh`) run interactively. Tables and figures: `macros/analysis/make_final_results.sh`.
