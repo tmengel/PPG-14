@@ -3,7 +3,7 @@
 // xchk_readout_corr_v1.C (2026-12-23): read-out of cross-check runs of the chain "final_v2" against the nominal, with the nominal
 // binning correction of the class applied to both (as the cross checks of the note): per class the unit-area x_J distribution in the
 // 7 bins over 0.28-1, the change per bin [%] and the shift of <x_J>.
-// Projection as proj_correction_v9.C: h_flat_unfold_pt1pt2_1 (2 iterations) on the 15 x 15 pT grid, histo_opps::project_xj over the
+// Projection as systematics/sys_binning_correction.C: h_flat_unfold_pt1pt2_1 (2 iterations) on the 15 x 15 pT grid, histo_opps::project_xj over the
 // leading bins 30-43.2 GeV, sub-leading from 10.1 GeV.
 // Inputs : entries  "label=pattern;label=pattern;..." with %d for the class in each pattern (unfolding_hists_AA_cent_%d_r03_nominal.root)
 //          nominal  pattern of the nominal run

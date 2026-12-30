@@ -1,0 +1,14 @@
+# pp_mbd_eff.job: MBD efficiency of truth dijets in p+p against x_J (pp_mbd_eff.sh): 1 job, seven PYTHIA trees of
+# 4-5 GB each staged in sequence; set PPMBD_OUT (a new directory) in the submitting shell, about 20-30 min, 2 GB memory, 8 GB disk.
+Universe       = vanilla
+initialDir     = $ENV(DIJET_ANA)/condor/analysis
+Executable     = $ENV(DIJET_ANA)/condor/analysis/pp_mbd_eff.sh
+environment    = "PPMBD_OUT=$ENV(PPMBD_OUT)"
+request_memory = 2GB
+request_disk   = 8GB
+PeriodicHold   = (NumJobStarts>=1 && JobStatus == 1)
+batch_name     = pp_mbd_eff
+Output         = $ENV(DIJET_ANA)/condor/logs/analysis/pp_mbd_eff_$(CLUSTER).out
+Error          = $ENV(DIJET_ANA)/condor/logs/analysis/pp_mbd_eff_$(CLUSTER).err
+Log            = /tmp/condorjob-tmengel.log
+Queue

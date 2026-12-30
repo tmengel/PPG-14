@@ -8,7 +8,7 @@
 // pair of the leading jet and every sub-leading candidate in place of the sub-leading efficiency correction, with its own prior
 // update (final_v2_chain_v1.sh). It has no finer unfoldings of its own, so "after" uses the nominal binning correction of the class
 // for both (as final_v2_xchk_run_v1.sh); "before" is the ratio of the uncorrected projections.
-// This macro does not redo v9: it reads the two output files of proj_correction_v9.C, copies every object and replaces, for the
+// This macro does not redo v9: it reads the two output files of systematics/sys_binning_correction.C (proj_correction_v9.*), copies every object and replaces, for the
 // four Au+Au classes, the totals:
 //   <v9dir>/unfold_sys_v3_projcorr.root : h_rel_tot_cent<c>, g_sys_cent<c>, mean_sys_cent<c>; new h_rel_inclusive_cent<c>,
 //                                          mean_inclusive_cent<c>

@@ -7,7 +7,7 @@ comb-fit variations) and the pT above which trend and error are held constant (`
 
 | Directory | Sample | Use |
 |---|---|---|
-| `data_127cnn/` | data, 127 runs with the neighbour-table centrality | **nominal** (`FLOW_TREND_FILE`) |
+| `data_127cnn/` | data, 127 runs with the neighbor-table centrality | **nominal** (`FLOW_TREND_FILE`) |
 | `sim_A1_closure_v8/` | simulation, 13 samples, nominal response; from the closure fills `${N}/comb_closure_v8_A1` (2026-12-16) | the simulation's own trend for the closure of the subtraction; not read by the data chain. `trend_sim.txt`, `groups_sim.txt`: the fit points behind it |
 
 - **Key**: `FLOW_TREND_FILE` (path of one `trend.config`), read by `macros/analysis/unfolding/makeUnfoldingHists.C`,

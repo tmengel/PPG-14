@@ -1,159 +1,53 @@
 # Figures of the note and the paper
 
-Labels: `sPHENIX Internal` everywhere, except the full closure (`sPHENIX Simulation` by default since 2026-12-18). Never
-"Preliminary".
+Labels: `sPHENIX Internal` everywhere, except the full closure (`sPHENIX Simulation`). Never "Preliminary".
 
-Abbreviations: `S` = the stored run `${N}/a2w_aajes_is_20261217/runs/aajes_is_20261217` (`configs/paths/store.env` defines `N`),
-`W` = `${N}/w2_aajes_crosschecks_20261217` (the cross-check runs of 12-17), `W3` = `${N}/w3_notefigs_20261217`, SLE = the
-sub-leading efficiency `probability_hists_AA_r03_rhonf_emf_div_notube.root` of the data pass (`docs/INPUTS.md`). Note paths are
-relative to the note's `fig/`; `aajes/` stands for `fig/aajes_is_20261217/`.
+Stores (`STORE`, `N`, `S`) as in `docs/STORE.md`. Paper and result figures come from the post-processing driver; the note figures
+of the method come from the drivers in the second table. Note paths are relative to the note's `fig/`.
 
-Status: **reproduced here** = rerun from this repository on `S` on 2026-12-18 (into scratch) and compared with the note's PDF
-(`gs -sDEVICE=txtwrite` for the text, `gs -sDEVICE=png16m -r70` for the pixels); **ported, not rerun** = the code is here but the
-step needs a job or an input that was not rerun; **external** = made outside this analysis chain, source given.
+## Result and paper figures (made by `macros/analysis/make_final_results.sh <new dir>`)
 
-## Drivers
+| Output | Macro | Content |
+|---|---|---|
+| `figures/xj_final_{all,cent<c>}`, `relunc_cent<c>`, `xj_vs_prelim_{all,cent<c>}`, `xj_compare_{all,cent<c>}`, `final_values.txt` | `plotting/results/plot_final.C` | unfolded x_J per class with statistical bars and systematic boxes; relative uncertainties per source; comparison with the preliminary result and earlier stages of this chain |
+| `figures/corrections_per_result.pdf` | `macros/analysis/systematics/sys_binning_correction.C` | binning correction per result |
+| `paper/paper_model_curves.root` | `macros/analysis/figures/make_paper_model_curves.C` | all model curves of the paper figures (Hybrid-C, X-SCAPE, JEWEL 2.6.0 band from the three recoil treatments in direct x_J) with labels, colors and styles |
+| `paper/h_final_xj_unfolded_AA_cent_all_*`, `h_final_jewel_*_cent_<c>_*`, `h_final_hybrid_*_cent_0_*`, `paper_xj_values_*.txt` | `macros/analysis/figures/paper_xj.C` | x_J per class with p+p and the models |
+| `paper/xj_aa_pp_four_panel.pdf`, `xj_models_ratio.pdf`, `mean_xj_delta_vs_cent.pdf`, `f123_values.txt` | `macros/analysis/figures/paper_model_comparison.C` | paper Figs. 2-4: Au+Au / p+p, ratio to p+p with the models, Delta<x_J> against centrality (JES / JER correlated between Au+Au and p+p) |
+| `paper/dxj_vs_raa.pdf` | `macros/analysis/figures/paper_dxj_vs_raa.C` | paper Fig. 5: Delta<x_J> in 0-10 % against the charged-hadron R_AA; model points and the PHENIX R_AA digitized from the model authors' figure |
+| `pp/pp_compare_projcorr.{pdf,txt}`, `pp_final_hists_aajes_projcorr.root` (with the MBD-efficiency correction) | `macros/analysis/figures/note_pp_compare.C` | p+p result against the preliminary one |
 
-Every driver sources `setup.sh`, compiles the macro in a scratch copy, reads its inputs read only and refuses an existing output
-directory. `<run base>` is a name below `output/unfolding` or an absolute path (for the note: `S`).
+Paper Fig. 1 (delta phi with the combinatoric background, three stacked panels): `macros/analysis/figures/paper_comb_dphi_aajes_v8.C`,
+run on `${STORE}/views/nominal/unfolding_hists` with `configs/unfolding_final_v2` (not part of the driver; v1-v7 are earlier looks).
+The end-matter figures of the paper (`paper_endmatter_*`) are made by their own macros.
 
-| Driver | Makes |
+## Note figures of the method
+
+`<run base>` is a name below `output/unfolding` or an absolute path. Every driver sources `setup.sh`, compiles the macro in a scratch
+copy, reads its inputs read only and refuses an existing output directory.
+
+| Note figure | Driver / macro |
 |---|---|
-| `plotting/make_results_aajes_v2.sh results <run base>` | `<run base>/sys/unfold_sys_v3{.txt,_mean.txt,.root}` (every number of the result tables) and `<run base>/plots/final_v2/` with `results/plot_final_aajes_v2.C` |
-| `plotting/make_final_plots_aajes_v3.sh <run base> <outdir>` | the result figures only, with `results/plot_final_aajes_v3.C` (= v2 numbers; needs `<run base>/sys/unfold_sys_v3.root`). `RESULT_LOOK=new` (default): x_J comparison legend "this analysis", "unscaled towers, no residual JES correction", "2026-12-15 version", "September version", "preliminary (sPH-CONF-JET-2025-05)"; comparison with the preliminary result with ratio range 0-2.8 and a taller comparison frame (legend clear of the points). `RESULT_LOOK=old`: pixel-identical to v2 |
-| `plotting/make_paper_figures.sh <run base> <p+p base> <outdir>` | paper figures and the p+p comparison (rows below) |
-| `plotting/make_note_figures_aajes.sh <run base> <outdir> [steps]` | steps `flow example iterscan closure control calib` (header). `CLOSURE_LABEL=Simulation` (default) / `Internal` (as the note); `CONTROL_LEGEND=new` (default, sum-E_T weight legend clear of the curves) / `old` (as the note) |
-| `macros/analysis/crosschecks/w2_xchk_run_v2.sh <run base> <outdir> [checks]` | `xchk_{projection,bunch,inclusive,flavor}_cent<c>.pdf` from the cross-check runs in `XCHK_STORE` (default `W`) |
-| `macros/analysis/crosschecks/w2_xchk_var_v2.sh <run base> <outdir>` | `var_{jes,jer,comb,prior}_cent<c>.pdf` (`w2_xchk_xj_v2.C`). `W2_VN_LABEL=new` (default): comb legend `v_{2,2}`, `v_{3,3}`; `old`: as the note |
-| `macros/analysis/crosschecks/w2_xchk_var_v3.sh <run base> <outdir>` | `var_priorupdate_cent<c>.pdf` (`w2_xchk_xj_v2.C`) |
-| `macros/analysis/crosschecks/w2_xchk_var_v4.sh <run base> <outdir>` | `var_comb_cent<c>.pdf` with all six variations of the term (v2 lacks the `v_{3,3}` downward one); the note figure since 12-18 |
-| `macros/analysis/crosschecks/closure_half_v2.sh <even> <odd> <SLE> <published sys> <outdir>` | `l22_mirror_closure_cent<c>.pdf` (= `closure_half_cent<c>.pdf`) and `l22_mirror_closure.txt` (`l22_mirror_closure_v3.C`: the half closure with the simulation truth only; v1 / `l22_mirror_closure_v2.C` also drew the quenched-truth test, removed from the note on 12-18) |
-| `condor/sim/kappasim_A2wv16.{sh,job}` | the even / odd simulation halves for `closure_half_v2.sh` (`sim_match_calib_v2.C`, `comb_closure_fill_v11.C`); condor |
-| `condor/analysis/closure_full_v1.sh <run base> <outdir> [classes]` | the FULL closure unfolding (`response_matrices/*_FULL_nominal.root`) read by the `closure` step |
-| `macros/analysis/crosschecks/iterscan_npnf_run_all.sh <run base> <outdir>` | the iteration scan `np<n>/perbin/c<c>.txt` read by the `iterscan` step (`prior_scheme_scan_v6.C`, `../unfolding/priorPt2GivenPt1.h`) |
-| `macros/analysis/crosschecks/refold_compare_v1.sh <run base> <outdir> [inclusive run]` | `refold_w30-36_excl_incl.pdf`, `refold_w36-43_excl_incl.pdf` (`fiveidx_unfold_compare_v4.C`; inclusive run default `W/refold/incl_as_nominal`). `REFOLD_LOOK=new` (default): x range from the first pT,2 bin, y range that holds every bar, labels clear of the data, acceptance text "z-dependent acceptance, \|eta^jet\| < 0.8 at z = 0"; `old`: as the note |
-| `macros/analysis/crosschecks/xj_projection_run_v2.sh <run base> <outdir> [sys]` | `xj_projection_filled_truth_v3.{pdf,txt}` (`xj_projection_v3.C`). v1 / v2 (`xj_projection_run_v1.sh`) divided the direct truth x_J by the bin width once more than the projected one (the response code already divides twice); their 30-45 % difference was this error. Kept as records |
-| `condor/analysis/proj_correction_v1.job` (`proj_correction_v1.sh <class> ["direct x2 x3"]`), then `macros/analysis/crosschecks/proj_correction_v1.C(<projdir>, <nominal run>, <sys/unfold_sys_v3.root>, <outdir>, 0.10, 0.6)` | Branch `projection-correction`, NOT part of the result: projection correction as in PPG-08 (data unfolded with direct x_J cells and with the truth grid x 2 and x 3; correction = mean of the three ratios to the nominal projection, uncertainty = RMS, low-x_J bins merged above an RMS of 0.10). `proj_correction_ratios.pdf`, `xj_before_after.pdf`, `proj_correction_v1.{txt,root}` (nominal before and after) |
-| `condor/analysis/proj_correction_v2.job` (`proj_correction_v2.sh <class>`, 4 jobs) and `proj_correction_pp_v2.job` (`proj_correction_pp_v2.sh`, 1 job; `_pp_v1` fails on the x 3 grid, record), then `macros/analysis/crosschecks/proj_correction_v2.C(<projdir>, <sys/unfold_sys_v3.root>, <pp_final_hists_aajes.root>, <outdir>, 0.10, 0.6, 0.0007)` | Branch `projection-correction`, NOT part of the result: one projection correction per result (Au+Au nominal, the 13 systematic variations and the result without the prior update per class; the five p+p runs), each from its own data and response (`finebin_unfold_v2.C`, `direct_xj_unfold_v2.C`, p+p response `pp/createResponse_exclusive_v3e_AA.cxx` with `pp/histo_opps_v2.h`, i.e. `v3d` with the normalization arrays of `normalize_histo` enlarged from 30 to 512 bins); systematics built again from the corrected results with the rules of `unfold_sys_v3.C` and `note_pp_compare_aajes_v2.C`. `corrections_per_result.pdf`, `xj_before_after.pdf`, `sys_before_after.pdf`, `mean_xj_before_after.pdf`, `xj_aa_vs_pp_before_after.pdf`, `proj_correction_v2.{txt,root}` |
-| `macros/analysis/crosschecks/proj_correction_v3.C(<projdir>, <sys/unfold_sys_v3.root>, <pp_final_hists_aajes.root>, <outdir>)` on the outputs of the v2 jobs | The result with the binning correction applied: `unfold_sys_v3_projcorr.root`, `pp_final_hists_aajes_projcorr.root`, `proj_correction_v3.{txt,root}`, the five before / after plots. The result figures are then made with `plotting/results/plot_final_aajes_v2.C`, `macros/analysis/figures/paper_xj_aajes_v2.C` and `macros/analysis/figures/note_pp_compare_projcorr_v1.C` on these files |
-| `condor/analysis/proj_correction_stat_v2.job` (wrapper `proj_correction_stat_v1.sh`, macro `macros/analysis/crosschecks/proj_correction_stat_v1.C`; env `PROJ_OUT`, `PROJ_NOM_RUN`, `PP_OUT`; 5 jobs, about 13 minutes, 8 GB requested, 1.7 GB used) | Statistical uncertainty of the corrected result: `<projdir>/stat_v1/proj_correction_stat_{c0,c1,c2,c3,pp}.root`. 200 data toys (each unfolded with the projection response and the three finer responses, prior per toy for Au+Au, fixed for p+p) and 100 response toys per method |
-| `macros/analysis/crosschecks/proj_correction_v4.C(<projdir>, <sys/unfold_sys_v3.root>, <pp_final_hists_aajes.root>, <outdir>, <projdir>/stat_v1)` | As v3 (same central values and systematics) with the statistical uncertainties per bin and on `<x_J>` from the toy files. The result figures are then made with `plotting/results/plot_final_aajes_v4.C` (no September result), `macros/analysis/figures/paper_xj_aajes_v2.C` and `macros/analysis/figures/note_pp_compare_projcorr_v2.C` |
-| `macros/analysis/crosschecks/proj_correction_v6.C(<projdir>, "", <pp file>, <outdir>, <statdir>, 0.10, 0.6, 0.0007, <iterdir>)` | final_v2 (12-21, J. Nagle's review): as v4 with three more parts in the total: the spread of the three correction methods, the sideband-range variation of the combinatoric term (larger of COMBSB20 / COMBSB22, replaces the n-sideband and R variations) and the iteration term (final pass 1 and 3 iterations with the prior pass at 2, larger of the two, from `<iterdir>/np2/perbin/c<c>.root`); COMBPT2 is drawn but not in the total. `proj_correction_v5.C` is the same without the iteration term |
-| `macros/analysis/crosschecks/iterscan_npnf_run_all_v2.sh <run dir> <config> <outdir>`, then `macros/analysis/figures/note_iterscan_grid_v1.C(<scandir>, <outdir>)` | iteration scan of a run directory given by path (final_v2 view) and its figures `iterscan_meanxj.pdf`, `iterscan_xj_cent<c>.pdf`, table `iterscan_grid.txt` |
-| `macros/analysis/crosschecks/closure_reweighted_run_v1.sh <run dir> <config> <outdir>`, then `macros/analysis/figures/note_closure_reweighted_v1.C(<dir>, <outdir>)` | closure of the chain on a reweighted truth without fluctuations (`prior_scheme_scan_v6.C`, generator test on): `closure_reweighted_{xjdata,perbindata}.pdf`, `closure_reweighted.txt` |
-| `macros/analysis/figures/mirror_compare_v1.C(<nominal view>, <mirror view>, <config>, <sys file>, 1, <outdir>)` | mirrored-response cross check with the final response (`condor/analysis/mirror_final_v1.job`, `mirror_final_chain_v1.{sh,job}`): `mirror_vs_nominal_cent<c>.pdf`, `mirror_vs_nominal.txt` |
-| `macros/analysis/crosschecks/w2_xchk_run_v3.sh <run base> <proj_correction_v3.root> <projdir>/stat_v1 <outdir>` (`w2_xchk_var_v5.sh`, `w2_xchk_xj_v3.C`) | The variation and cross-check figures of the note after the binning correction (36 PDFs, `var_means.txt`, `xchk_means.txt`). JES, JER, combinatoric and prior-update variations with their own correction; bunch, inclusive, flavor, JEWEL / half-strength prior and combinatoric non-closure with the nominal correction of the class |
-| `macros/analysis/crosschecks/final_v2_xchk_run_v1.sh <final_v2 store> <proj_correction_v6.root> <outdir>` (`w2_xchk_xj_v3.C`) | final_v2 (12-21): variation and cross-check figures after the binning correction. JES, JER, comb (level, v22, v33, sideband range) and "without the prior update" with their own correction; inclusive pairs, flavor mix (QQMIX38 against FLAVNOM), JEWEL prior, comb non-closure, mirrored response and the residual JES below 25 GeV with the nominal correction of their class. `var_{jes,jer,comb,priorupdate,prior,comb_nc}_cent<c>.pdf`, `xchk_{inclusive,flavor,mirror,jes_low}_cent<c>.pdf`, `xchk_means.txt` |
-| `plotting/results/plot_final_aajes_v5.C(<unfold_sys_v3_projcorr.root of v6>, <records...>, <outdir>, false)` | as v4, with the method-spread and iteration sources in `relunc_cent<c>.pdf` (final_v2 recipe) |
-| `macros/analysis/crosschecks/proj_correction_v7.C(<projdir>, "", <pp file>, <outdir>, <statdir>, 0.10, 0.6, 0.0007, <iterdir>, <pp iterdir>, <closure dir>, <generator>)` | final_v2 recipe v7 (12-22): as v6 with JES / JER / comb as the larger of the two sides, iterations as the largest change among the six neighbors of (2, 2) (Au+Au and p+p), and a closure part from `<closure dir>/c<c>.root` (`h_cxj_<generator>_perbin_it2` against `h_ctrue_<generator>`); the total takes the larger of prior update and closure |
-| `macros/analysis/crosschecks/proj_correction_v8.C(<same arguments as v7>)` | recipe decided 12-22: as v7 with the iteration part from (1, 1) and (3, 3) against (2, 2); closure generator `perbindata` in the boxes, `xjdata` as a cross check |
-| `plotting/results/plot_final_aajes_v6.C(<unfold_sys_v3_projcorr.root of v7>, <records...>, <outdir>, false)` | as v5, with the closure part in `relunc_cent<c>.pdf` |
-| `macros/analysis/crosschecks/closure_reweighted_run_v2.sh <run dir> <config> <outdir>` (`prior_scheme_scan_v7.C`) | as v1, and writes for each generator the reco-level chi2/ndf of its pseudo-data to the data (`CPSEUDO` lines of `c<c>.txt`) |
-| `macros/analysis/crosschecks/proj_correction_v9.C` | candidate recipe v9: as v8, with the comb non-closure in the comb part and the JES below 25 GeV ("unity") in the JES part; tables and the before / after figures |
-| `macros/analysis/crosschecks/forward_fold_v1.C` (run like `prior_scheme_scan_v7.C`, two more arguments: model file, p+p file) | truth hypotheses (simulation, p+p shape, models) and the refolded result folded with the response, at the reconstructed level: `h_rxj_*`, `FFXJ` / `CPSEUDO` lines of `c<c>.txt` |
-| `macros/analysis/crosschecks/sys_whatif_incl_flavor_v1.C` (config, `views/all/unfolding_hists`, `proj_correction_v9.root`, outdir) | boxes of recipe v9 with the inclusive and parton-tag terms added in quadrature (what-if comparison; pure qq / qg+gg runs from `condor/analysis/final_v2_flavpure_v1.job`) |
-| `macros/analysis/crosschecks/comb_bkg_checks_v2.C(<nominal unfolding_hists>, configs/unfolding_final_v2, <outdir>)` | 12-23, checks of the combinatoric background on the stored delta-phi histograms (questions on Fig. 1 of the paper draft): size of the level / v22 / v33 band in the window, sideband residuals, signal and S / B per (pT1, pT2) bin for four background shapes (trend, trend + v44, free, free + v44); `comb_bkg_checks.txt`, `sb_vs_{pt2,xj}.pdf`, `dphi_sum_*`, `dphi_lowpt2_cent<c>.pdf`. `_v1` is the same with uncorrected figure layout |
-| `macros/analysis/crosschecks/sys_signed_cov_v1.C(<projdir>, proj_correction_v11.root, <statdir>, <iterdir>, <pp iterdir>, <closdir>, <b11dir>, <nomdir>, <toydir>, <outdir>)` | 12-23, signed shift of every x_J bin per systematic source (recipe v11), statistical covariance of the toys, and the Au+Au / p+p ratio and Delta<x_J> with JES / JER correlated between the systems; `sys_signed.txt`, `stat_cov.txt`, `sys_signed_cov_v1.root`. Reproduces the stored JES, JER and iteration parts exactly |
-| `macros/analysis/crosschecks/xchk_readout_corr_v1.C("label=pattern;...", <nominal pattern>, proj_correction_v11.root, <out>)` | 12-23, read-out of cross-check runs against the nominal after the nominal binning correction (x_J per bin, change, shift of <x_J>). Runs: `condor/analysis/final_v2_combv4_v1.{sh,job}` (fourth harmonic, configs `unfolding_combv4_v1/`), `condor/sim/match_uevar_v1.{sh,job}` + `condor/analysis/final_v2_uevar_v1.{sh,job}` (underlying-event term off / up / down, tables `output/calibrations/ue_term/uevar_v1/`) |
-| `macros/analysis/crosschecks/forward_fold_plots_v1.C("<indir>","<outdir>")` | `forward_fold_cent<c>.pdf`: reco-level x_J of the data against the folded hypotheses, ratio to the data; `forward_fold_chi2.txt` |
-| `macros/analysis/crosschecks/iterscan_stat_plots_v1.C("<S>/iterscan_npnf/np2/perbin","<outdir>")` | `iterscan_stat_meanxj.pdf` (<x_J> against iterations with the toy statistical uncertainty), `iterscan_stat_sigma.pdf` (sigma_conv against iterations) |
-| `macros/analysis/crosschecks/iterscan_npnf_run_all_v2.sh` on the p+p run | p+p (N_prior, N_final) scan `iterscan_npnf_pp/np2/perbin/c0.*`, read by `proj_correction_v7.C` |
-| `macros/analysis/crosschecks/proj_correction_closure_v1.C` | Test of the binning correction on the simulation truth: `proj_correction_closure_{nominal,PRIMER2_nominal}.{pdf,txt}` |
-| `macros/analysis/crosschecks/matching_efficiency_v1.C(<matched tree>, <outdir>, <tag>)` | `matching_efficiency_<tag>.{pdf,txt}`: fraction of truth jets with a reconstructed partner per class, for the present matcher (reco pT >= 5 GeV). Input: a matched tree of `condor/sim/match.sh nom Jet30` with `MATCH_KEEP_ALL=1` (60 files, 262,147 events for the note figure); stored output `output/crosschecks/matching_efficiency/` |
-| `UNFOLD=<S>/A1_scaled/perbin/one_update_perbin SUBEFF_FILE=<SLE> ITERS=1111 ONLY="subeff unfolding" OUT=<dir> plotting/make_note_plots.sh` | `subeff/probabilities_AA_r03_eff.pdf` (= `subleading_eff_per_class.pdf`), `unfolding/iteration_tune_normalized_AA_cent_<c>_r03_nominal.pdf` (= `iteration_tune_cent<c>.pdf`) |
-| `root -l -b -q 'macros/preprocessing/data/plot_centcalib_v2.C+("<derive>/centcalib_derive.root","<derive>/centcalib_scales.txt","<outdir>")'` | `cent_nine_methods.pdf`, `nlead_per_mb_event.pdf`; `<derive>` = `${N}/centcalib_lead24_20261213/derive`. 4th argument `old_ratio` (default false: ratio range extended to every bar, class labels below the frame; true: as the note) |
-| `macros/analysis/crosschecks/overview_plots_lead26_v2.C` (interpreted, from a directory that holds `results/september/uncertainties`; arguments in its header) | `sys_source_cent<c>.pdf`; the note's `*_crop.pdf` are these after `gs -sDEVICE=eps2write` + `ps2pdf -dEPSCrop` |
+| `aajes/legfix_v2/xchk_{projection,bunch,inclusive,flavor}_cent<c>` | `macros/analysis/crosschecks/w2_xchk_run_v3.sh` (after the binning correction; cross-check runs in `XCHK_STORE`) |
+| `aajes/legfix_v2/var_{jes,jer,prior}_cent<c>`, `var_comb_cent<c>`, `aajes/priorupdate_v3/var_priorupdate_cent<c>` | `macros/analysis/crosschecks/w2_xchk_var_v{2,4,3}.sh <run base> <outdir>` (`w2_xchk_xj_v2.C`) |
+| `aajes/legfix_v3/closure_half_cent<c>` | `macros/analysis/crosschecks/closure_half_v2.sh` on the even / odd simulation halves of `condor/sim/kappasim_A2wv16.{sh,job}` |
+| `aajes/closure_FULL_cent<c>` | `condor/analysis/closure_full_v1.sh`, then `plotting/make_note_figures_aajes.sh <run base> <outdir> closure` |
+| `aajes/iterscan_npnf_cent<c>` | `macros/analysis/crosschecks/iterscan_npnf_run_all_v2.sh`, then step `iterscan` |
+| `aajes/noteworker_v1/var_comb_nc_cent<c>`, `{control_leadpt,sumet_weight}` | step `control` (`note_comb_nc_bins_aajes_v1.C`, `note_control_figs_aajes_v2.C`) |
+| `aajes/noteworker_v1/{emf_jes_calib_r03,residual_jes_mu,residual_jes_corr,jer_smear_r03}` | step `calib` (`note_calib_figs_aajes_v1.C`; needs `EMF_FILE`, the CDB `JES_Calibration_EMfrac` payload) |
+| `aajes/flow_trend_data127`, `aajes/comb_example_c{0,3}_lead8_sub3` | steps `flow`, `example` |
+| `aajes/subleading_eff_per_class`, `aajes/iteration_tune_cent<c>` | `plotting/make_note_plots.sh` with `ONLY="subeff unfolding"` (`plotting/note/note_sub_eff.C`, `note_iteration_tune.C`) |
+| `aajes/refold_w30-36_excl_incl`, `aajes/refold_w36-43_excl_incl` | `macros/analysis/crosschecks/refold_compare_v1.sh` |
+| `aajes/xj_projection_filled_truth_v3` | `macros/analysis/crosschecks/xj_projection_run_v2.sh` (`xj_projection_v3.C`) |
+| `truth_matching/matching_efficiency_jet30e_20261218` | `macros/analysis/crosschecks/matching_efficiency_v1.C` on a matched Jet30 tree (`condor/sim/match.sh nom Jet30`, `MATCH_KEEP_ALL=1`) |
+| `update_20261215/{cent_nine_methods,nlead_per_mb_event}` | `macros/preprocessing/data/plot_centcalib_v2.C` on `${N}/centcalib_lead24_20261213/derive` |
+| `prelimcomp_final_20261215/sys_source_cent<c>_crop` | `macros/analysis/crosschecks/overview_plots_lead26_v2.C` (needs the per-source files of the September result, not in this repository) |
+| cross-check figures of the combinatoric subtraction, the response and the unfolding (note section on cross checks) | the `crosschecks/` macros named in each figure's caption source; embedded-data closure `overlay_closure_ana_v3.C`, efficiency `overlay_eff_ana_v2.C`, response diagnosis `response_diag_plots_v2.C`, MBD efficiency `systematics/pp_mbd_eff.C` and `crosschecks/mbd_eff_aa_plot_v1.C` |
 
-## Note figures
+## Not made here
 
-| Note figure | Driver / macro | Status |
-|---|---|---|
-| `aajes/desk03_final_v6/xj_final_{all,cent<c>}` | `make_results_aajes_v2.sh` or `make_final_plots_aajes_v3.sh` | reproduced here: values and text identical; the note's PDFs were drawn by an earlier version of the macro from the same `unfold_sys_v3.root`, so not pixel-identical, same look |
-| `aajes/desk03_final_v6/relunc_cent<c>` | same | reproduced here: values identical. The look differs from the note: this repository's macro uses a 3x maximum so the legend clears the curves, a violet comb line and the label "JES (+-2.6 %)" |
-| `aajes/desk03_vs_prelim_pu/xj_vs_prelim_cent<c>` | same | reproduced here: values and text identical. v3 (the note figure since 12-18): ratio range 0-2.8 (the 30-50 % lowest box reaches 2.52) |
-| `aajes/final_w5/xj_compare_cent<c>` | same | reproduced here: pixel-identical (v2, and v3 with the old look); v3 default (the note figure since 12-18) has the new legend names and a taller frame |
-| `aajes/pp_compare_jes` | `make_paper_figures.sh` (`note_pp_compare_aajes_v2.C`) | ported 2026-12-17; not rerun on 12-18 |
-| `aajes/legfix_v2/xchk_{projection,bunch,inclusive,flavor}_cent<c>` | `w2_xchk_run_v2.sh` | reproduced here: identical. Needs the cross-check runs in `W` (`docs/INPUTS.md`) |
-| `aajes/legfix_v2/var_{jes,jer,comb,prior}_cent<c>` | `w2_xchk_var_v2.sh` (`w2_xchk_xj_v2.C`), not `note_var_xj_v2.C` | reproduced here: identical with `W2_VN_LABEL=old`; the default relabels the comb legend |
-| `aajes/legfix_v2/var_comb_cent<c>` (since 12-18) | `w2_xchk_var_v4.sh` (`w2_xchk_xj_v2.C`) | remade here from the stored run: the six variations of `unfold_sys_v3.C` (level, `v_{2,2}`, `v_{3,3}`, up and down) |
-| `aajes/priorupdate_v3/var_priorupdate_cent<c>` | `w2_xchk_var_v3.sh` (`w2_xchk_xj_v2.C`) | reproduced here: identical |
-| `aajes/legfix_v3/closure_half_cent<c>` (since 12-18) | `closure_half_v2.sh` on the halves of `kappasim_A2wv16.sh` | analysis step reproduced here (identical) from the 12-17 halves; the halves are ported, not rerun (condor over the simulation trees; they used the reweights in `N/closure_half_A2wv16_20261217/reweight`, `docs/INPUTS.md`) |
-| `aajes/noteworker_v1/var_comb_nc_cent<c>` | `make_note_figures_aajes.sh` step `control` (`w2_xchk_xj_v2.C`, `note_comb_nc_bins_aajes_v1.C`) | reproduced here: identical |
-| `aajes/noteworker_v1/{control_leadpt,sumet_weight}` | step `control` (`note_control_figs_aajes_v2.C`) | reproduced here: identical with `CONTROL_LEGEND=old`; the default moves the sum-E_T legend |
-| `aajes/noteworker_v1/{emf_jes_calib_r03,residual_jes_mu,residual_jes_corr,jer_smear_r03}` | step `calib` (`note_calib_figs_aajes_v1.C`) | reproduced here: identical (needs `EMF_FILE`, the CDB `JES_Calibration_EMfrac` payload) |
-| `aajes/flow_trend_data127` | step `flow` (`comb_closure_v2_plots_v9.C`, `note_flow_trend_aajes_v1.C`) | reproduced here: identical |
-| `aajes/comb_example_c{0,3}_lead8_sub3` | step `example` (`method_map_plots_v1.C`) | reproduced here: identical |
-| `aajes/iterscan_npnf_cent<c>` | `iterscan_npnf_run_all.sh`, then step `iterscan` (`note_iter_npnf_v2.C`) | reproduced here: identical |
-| `aajes/closure_FULL_cent<c>` | `closure_full_v1.sh` (condor), then step `closure` (`note_closure_full_aajes_v2.C`) | plot step reproduced here (identical with `CLOSURE_LABEL=Internal`) from `W3/closure_full`; the FULL unfolding is ported, not rerun |
-| `aajes/subleading_eff_per_class`, `aajes/iteration_tune_cent<c>` | `make_note_plots.sh` (call above; `plotting/note/note_sub_eff.C`, `note_iteration_tune.C`) | reproduced here: identical. The `example` step's `subleading_eff_per_class.pdf` is a different figure |
-| `aajes/refold_w30-36_excl_incl`, `aajes/refold_w36-43_excl_incl` | `refold_compare_v1.sh` | reproduced here: identical with `REFOLD_LOOK=old` |
-| `aajes/xj_projection_filled_truth_v3` (since 12-18) | `xj_projection_run_v2.sh` | made here from the stored run |
-| `truth_matching/matching_efficiency_jet30e_20261218` (since 12-18) | `matching_efficiency_v1.C` | made here (60 Jet30 files matched with `match.sh`); replaces the three September panels below in the note |
-| `update_20261215/{cent_nine_methods,nlead_per_mb_event}` | `plot_centcalib_v2.C` (`plot_centcalib.C` = the note's version) | reproduced here: pixel-identical with `old_ratio = true`. 12-13 material |
-| `prelimcomp_final_20261215/sys_source_cent<c>_crop` | `overview_plots_lead26_v2.C` + crop | reproduced here: pixel-identical to the uncropped original, text identical to the crop. 12-15 result (labelled so in the appendix). Needs the 12-15 table `output/comparisons/records/A1_scaled_perbin_w30.root`, the September per-source files `results/september/uncertainties/systematics_AA_cent_<c>_r03.root` (1.1 MB, not in this repository) and D. Lis's preliminary totals (`/sphenix/user/dlis/Projects/jet/ppg08-analysis/forJamie/uncertainties`, read in place) |
-| `update_20261215/comb_persample_pt2_cent0-10` | `overview_extra_lead26_v1.C` (not in this repository) | external: the state of the macro that wrote the 3-panel PDF is lost (the current version writes `*_w<n>` only) |
-| `jetreco_jstgtf03_20261215/rho_flowchart` | `jstgtf03/analysis/onemethod/code/flowchart_{standalone,body}.tex`, `make.sh flowchart` | external (jstgtf03 project, `/sphenix/user/tmengel/jstgtf03`) |
-| `jetreco_jstgtf03_20261215/f_knee_fit` | `jstgtf03/analysis/rho/knee_fit_fig.C` (`make.sh`), inputs `analysis/inputs/rho_calibrations/campaign_v4/run2auau_v4/{knee_all.root,knee.txt}` | external |
-| `jetreco_jstgtf03_20261215/affine_{bias,rms}_oh` | `jstgtf03/analysis/onemethod/code/fig_affine.C` (`make.sh affine`), about 400 files of `perf_final/ue/run2auau_final/ue2` in the jstgtf03 tg01 area | external |
-| `jetreco_jstgtf03_20261215/f_{alpha,beta}_strip` | `jstgtf03/analysis/onemethod/code/payload_fig_strip.C` (`run_payload_fig.sh`), payload `rho_ue_payload_run2auau_mask_54532-54604.root` (12-07 set, not the v4 / calo004 payloads of this analysis) | external. The jet-reconstruction figures of this group are R = 0.4 / generic, not remade for R = 0.3 |
-| `hijing_scale_v4_20261215/sumet_{cemc,ihcal,ohcal}_{mb,emb}` | `jstgtf03/calibrations/campaign_v4set/scales/scales_plot.C` (`scales/plots.sh`), fits `scales/fit/{mb_all,emb_all}` | external |
-| `rho_subtraction/rho_debug_val_run54912_ev134` | copy in `jstgtf03/pending_removal/JetUESub-JSTG-TF03/macros/data/macros/rho_debug_plots/` (2026-08-19) | external, macro not identified |
-| `rho_subtraction/{jes_across_R_r03,jes_across_R_r04,jes_across_R_r05,centrality_check_rho,centrality_check_nominal,fixed_seeding_check}` | images imported with the note (12-11) | external, source not found (JES of the rho subtraction for R = 0.3, 0.4, 0.5) |
-| `hijing_afterburner/{flowAfterburner_v2,flucuation_validation,flucuation_validation_sigma,flucuation_validation_vn}` | images of the TF03 note (`jstgtf03/note/ananote/fig/afterburner/`, md5 identical) | external, no macro |
-| `hijing_afterburner/{hijing_only_scaling_v1,hijing_only_scaling_v2,all_vn_hijing_afterburner,phenix_flowfluc_plot}` | images imported with the note (12-11); the last is a PHENIX figure | external, source not found |
-| `truth_matching/matching_eff_{acceptance,rank,cent}_r03` | `plot_matching_efficiency.C` (not in this repository; crops of pages 1-3), September matched trees | external (September era); no longer in the note since 12-18 |
-| `unfolding/response_diagram.png` | hand-made schematic | external |
-| `detector_geom/*` | commented out in the note (not compiled) | not used |
-
-## Paper figures
-
-| Paper figure | Driver / macro | Status |
-|---|---|---|
-| `h_final_xj_unfolded_AA_cent_all_r03_range_1_aajes_pu_20261217`, `h_final_jewel_xj_unfolded_AA_cent_{0-3}_..._aajes_pu_20261217`, `h_final_hybrid_xj_unfolded_AA_cent_0_..._aajes_pu_20261217`, `paper_xj_values_aajes_pu_20261217.txt` | `make_paper_figures.sh` (`macros/analysis/figures/paper_xj_aajes_v2.C`) | reproduced (2026-12-17). The header correction of `paper_xj_aajes_v2.C` was made by another session |
-| `dphi_COMB_modulation_AA_cent_{0-3}_r03_aajes_20261217` | same (`paper_comb_dphi_aajes_v1.C`) | reproduced (2026-12-17) |
-| p+p points of the paper figures | same (`note_pp_compare_aajes_v2.C`, `crosschecks/fiveidx_unfold_compare_v3.C`) | reproduced (2026-12-17) |
-| `response_matrix_AA_cent_0_r03_nominal`, `dphi_COMB_modulation_AA_cent_3_r03`, `h_xj_unfolded_AA_cent_0_r03_range_1` | earlier iterations kept in the draft | external (study code, not in this repository) |
-| `xj_aa_pp_four_panel` (draft of J. Nagle's F1; candidate final_v2, `ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/f123_drafts_v1/`) | `macros/analysis/figures/paper_f123_drafts_v1.C` | draft (2026-12-22), not in the paper |
-| `xj_models_ratio` (draft of F2: data Au+Au / p+p with Hybrid, X-SCAPE, JEWEL medium / own vacuum) | same | draft (2026-12-22), not in the paper |
-| `mean_xj_delta_vs_cent`, `f123_values.txt` (draft of F3: <x_J>(Au+Au) - <x_J>(p+p) with the model Deltas) | same | draft (2026-12-22), not in the paper |
-
-## Studies after 2026-12-22 (cross checks, and the recipes v12 / v13)
-
-Outputs are in the analysis working directory, `ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/<name>/` (each with a README or a
-table), stores on tg01 under `ppg14/final_v2_*`. Note section "Cross checks of the combinatoric subtraction, the response and the unfolding".
-
-| Macros and scripts | What | Output directory |
-|---|---|---|
-| `crosschecks/proj_correction_v12.C`, `proj_correction_v13.C`, `sys_corr_update_v1.C`, `sys_single_unfold_v1.C` | recipe v12 (one unfolding term) and v13 (comb non-closure from embedded data), Delta<x_J> with correlated JES / JER, comparison figure of the boxes | `proj_correction_v12`, `proj_correction_v13`, `result_figs_v7`, `sys_single_unfold_v1`; published in `ppg14/results/final` |
-| `crosschecks/overlay_closure_fill_v1.C`, `overlay_closure_ana_v{1,2,3}.C`, `condor/sim/overlay_closure_fill_v1.{sh,job}`; `configs/unfolding_ncorr_v1/{OVLUP,OVLDN}`, `condor/analysis/final_v2_ncorr_v4.job`; `crosschecks/var_comb_nc_ovl_run_v1.sh` | closure of the combinatoric subtraction on PYTHIA embedded into minimum-bias data (v3: grouped sub-leading bins), the variation runs of recipe v13 and the note figure `var_comb_nc_cent<c>` | `overlay_closure_v1`, `overlay_closure_v2_alllead`, `overlay_closure_v3_groups` |
-| `crosschecks/comb_bkg_checks_v{1,2}.C`, `comb_closure_sim_v1.C`, `condor/sim/comb_closure_sim_v{1,2}.job`; `configs/unfolding_combv4_v1`, `condor/analysis/final_v2_combv4_v1.*` | background band, signal over background, closure in HIJING, fourth-order and free-fit background shapes | `comb_bkg_checks_v2`, `comb_closure_sim_v1`, `combv4_v1` |
-| `output/calibrations/ue_term/uevar_v1/`, `condor/sim/match_uevar_v1.*`, `match_ueinsitu_v1.job`, `condor/analysis/final_v2_uevar_v{1,2}.*` | response with the UE term off, up, down and at the scale of the calibrated jets | `uevar_v1`, `deepdive_v1/tables` |
-| `unfolding/cap_event_weights_v1.C`, `condor/analysis/final_v2_chain_v8.sh`, `final_v2_wcap_v1.*` | capped event weights | `wcap_v1` |
-| `crosschecks/sys_signed_cov_v{1,2}.C`, `sys_signed_plots_v1.C`, `xchk_readout_corr_v1.C`, `xchk_overlay_plot_v1.C` | signed shifts, toy covariance, correlated JES / JER (recipe v11), read-out of cross-check runs | `sys_signed_cov_v2` |
-| `crosschecks/response_diag_v2.C`, `response_diag_plots_v2.C`, `condor/analysis/response_diag_v2.*`, `response_diag_list_v1.*` | refold against the data with simulation-statistics errors, mirrored response | `response_diag_v2` |
-| `configs/unfolding_{ncorr_v1,recocut_v1,jesscan_v1}`, `condor/analysis/final_v2_{ncorr_v1..v5,recocut_v1,recocut_v2,jesscan_v1}.*`, `crosschecks/deepdive_iter_v1.C` | chain variants: non-closure as a correction, reco region (without 25-30 GeV, with 20.9-25 GeV), JES scan, efficiency ratios removed (`MASKK`, `EFFK`); <x_J> against iterations | `closure_0to30_v1`, `deepdive_v1` |
-| `crosschecks/row25_data_vs_sim_v1.C`, `fake_vs_bkg_v1.C`, `fake_vs_bkg_trees_v1.C` | 25-30 GeV row data against simulation, fakes against background | `row25_v1`, `fake_vs_bkg_v1` |
-| `crosschecks/feedup_mb_v1.C`, `feedup_rows_v1.C`, `condor/analysis/feedup_*`; `configs/unfolding_feedup_v1` | random-cone fluctuations, leading-jet rows from 20.85 GeV | `feedup_v1` |
-| `crosschecks/unf_structure_v{1,2}.C`, `unf_structure_plots_v2.C` (`_plots_v1.C` superseded), `condor/analysis/unf_structure_v1.*` | origin of the reco yield, sensitivity to the truth, pseudo-data, other truth windows | `unf_structure_v1` |
-| `crosschecks/mask_eff_*_v1.C`, `mask_eff_ana_v2.C`, `condor/sim/mask_eff_{sim,mb}_v1.*`, `condor/analysis/mask_eff_data_v1.*` | sub-leading efficiency: Poisson against true efficiency in HIJING | `mask_eff_v1` |
-| `crosschecks/overlay_eff_fill_v2.C`, `overlay_eff_ana_v2.C`, `overlay_eff_mb_v1.C`, `overlay_resp_ana_v1.C`, `condor/sim/overlay_eff_fill_v2.*` (v1 fill and analysis superseded: weighting error) | sub-leading efficiency and response statistics from PYTHIA embedded into minimum-bias data | `overlay_eff_v1` |
-| `crosschecks/mbd_eff_aa_bedges_v1.C`, `mbd_eff_aa_fill_v2.C` (v1 superseded), `mbd_eff_aa_plot_v1.C`, `condor/sim/mbd_eff_aa_fill_v2.*` | minimum-bias requirement in Au+Au with impact-parameter classes | `mbd_eff_aa_v1` |
-| `crosschecks/constituent_cut_{sim,tree,ana}_v1.C`, `condor/sim/constituent_cut_sim_v1.*`, `condor/analysis/constituent_cut_data_v1.*` | jet-level selection against fluctuation jets (not pursued) | `constituent_cut_v1` |
-| `figures/paper_f123_drafts_v3.C` | summary figures with correlated JES / JER boxes as published in `ppg14/results/final/paper` on 2026-12-29 | `result_figs_v7/f123` |
-| `figures/paper_comb_dphi_aajes_v6.C` | paper Fig. 1: delta phi with the combinatoric background, one three-panel canvas | `ppg14/output/paper_build/figs_remake_20261229` |
-| `figures/make_paper_model_curves_v1.C` -> `paper_model_curves_v1.root` | all model curves of the paper figures with labels, colors and styles; the figure macros take a comma-separated model list (default `hybridc,xscape,jewel`; optional keys `jewel_4momsub`, `jewel_norecoil`, `hybrid_old*`) | same |
-| `figures/paper_f123_drafts_v11.C` | paper Figs. 2-4 (four-panel Au+Au / p+p, model ratio, Delta<x_J> against centrality) on `proj_correction_v13` and `sys_corr_update_v1.root`; v4-v10 are superseded drafts of the paper-figure session | same |
-| `figures/paper_dxj_vs_raa_v5.C` | paper Fig. 5 (Delta<x_J> in 0-10 % against hadron R_AA); data point from `ppg14/results/final`, model points and the PHENIX R_AA digitized from J. Nagle's figure; v1-v4 superseded | same |
-| `crosschecks/proj_correction_v14.C` | recipe v14, published 2026-12-29 evening: v13 with the mixed-scale comb non-closure (`OVLMIXUP` / `OVLMIXDN`) and the efficiency term max(`EFFK`, `EFFKOWN`) in place of the inclusive term; the efficiency term is also stored under the old names `h_rel_inclusive_*` | `ppg14/results/final/sys` (`SL/proj_correction_v14`) |
-| `crosschecks/overlay_closure_fill_v2.C`, `condor/sim/overlay_closure_fill_v2.{sh,job}`, `overlay_closure_ana_v3.C`, `make_ovl_configs_v1.py` -> `configs/unfolding_ncorr_v1/{OVLMIXUP,OVLMIXDN}` | embedded-data closure with separate scales (1.37 matched, 1.55 other jets), grouped sub-leading bins, keys of the comb non-closure | `SL/overlay_closure_v4_scales/mix` |
-| `crosschecks/overlay_eff_ana_v2.C` (fill `condor/sim/overlay_eff_fill_{v2,s155_v1}.job`) -> `configs/unfolding_ncorr_v1/{EFFK,EFFKOWN}` (keys written by hand) | kappa = true / Poisson sub-leading efficiency on the embedded-data sample | `SL/overlay_eff_v1/s155_w2` |
-| `crosschecks/pp_mbd_eff_v2.C`, `pp_mbd_apply_v1.C` | p+p MBD efficiency of the dijets and its application to the p+p result | `S/final_v2_ppmbdeff_v2_20261229`, `ppg14/results/final/pp` |
-| `figures/make_paper_model_curves_v2.C` -> `paper_model_curves_v2.root` | model curves of the published figures (Hybrid-C, JEWEL 2.6.0 three-variant band in direct x_J) | `SL/result_figs_v9` |
-| `figures/paper_f123_drafts_v12.C` | paper Figs. 2-4 on `proj_correction_v14` with the v2 model curves, as published 2026-12-29 evening (supersedes the `_v3` and `_v11` rows above) | `ppg14/results/final/paper` |
-| `figures/paper_dxj_vs_raa_v6.C` | paper Fig. 5 on the v14 result and the v2 model curves; writes `dxj_vs_raa_v5.pdf` (name inherited from v5), published as `dxj_vs_raa.pdf` | `ppg14/results/final/paper` |
-| `macros/analysis/make_final_v2_v14.sh <new dir>` | the whole post-processing of the published result (tables, ROOT files, all figures above, `plot_final_aajes_v7.C`, `paper_xj_aajes_v2.C`, `note_pp_compare_projcorr_v2.C`); reproduced the publication exactly on 2026-12-29 (`docs/REPRODUCTION.md`) | `<new dir>` |
-
-## Not ported
-
-- `plotting/note/` and the other topics of `plotting/make_note_plots.sh` are the versions of 2026-12-16 (A1_scaled stage); only
-  `subeff` and the iteration scan of `unfolding` were rerun on the final result.
+- Jet-reconstruction and UE figures of the rho subtraction (`jetreco_jstgtf03_*`, `rho_subtraction/*`, `hijing_scale_v4_*`,
+  `hijing_afterburner/*`): made in the jet-reconstruction project, R = 0.4 / generic.
+- `update_20261215/comb_persample_pt2_cent0-10`: the macro state that wrote it is lost.
+- `unfolding/response_diagram.png`: hand-made schematic.
+- `plotting/note/` topics other than `subeff` and the iteration scan describe an earlier stage of the chain.

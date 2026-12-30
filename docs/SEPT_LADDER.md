@@ -1,4 +1,4 @@
-# September ladder (2026-12-22)
+# September ladder
 
 Question: the unfolded 30-50 % top x_J bin (0.834-1.0, unit area over 0.28-1, no binning correction) is 1.08 in the September
 result and 1.73 in the sub1 nominal (2.10 with the binning correction). The data, the sub1 collection and every September switch
@@ -27,7 +27,7 @@ the published stores and `SEPTLADDER_STORE == FINAL_STORE`.
 | E11 | older efficiency | E11a `EFF_PER_PAIR: 0` (per pT2 bin, same file); E11b the September file `dijet-ana-auau/macros/unfolding/starting_v005/probability_hists_AA_r03.root` (holds only `h_pt2_bin_log_correction_0-3`, so only with E11a) | config + staged file |
 
 Configs: `configs/unfolding_septladder_v1/<step>/binning_AA.config`, made by `make_septladder_configs_v1.sh` from
-`configs/unfolding_final_v2/binning_AA.config` (header line names the recipe). Step table (config, data, efficiency, response):
+`configs/unfolding_final_v2/binning_AA.config` (the header line names the systematic configuration it belongs to). Step table (config, data, efficiency, response):
 `configs/unfolding_septladder_v1/steps_v1.txt`.
 
 ## Ladder (cumulative; cheapest and most suspicious first)
@@ -97,7 +97,7 @@ mkdir -p ${SEPTLADDER_STORE}/data_septeff && cp /sphenix/user/tmengel/dijet-ana-
 | rawpt (`septladder_rawpt_v1.job`) | 1 | about 10 min (17.9 s per 300k of 10.9M entries) | 2 GB | 14 GB |
 | D: 5 steps (+2 optional) | 20 (+8) | about 5 min | 3 GB | |
 
-The 358 chunk jobs are short (2-3 min); grouping them would need a new wrapper. The CEO decides.
+The 358 chunk jobs are short (2-3 min); grouping them would need a new wrapper.
 
 ## Read-out
 
@@ -126,8 +126,8 @@ outside a run directory is harmless.
   The jet veto uses `jet_unsub_pT - jet_pT`; after the swap `jet_pT` is raw while `jet_unsub_pT` is unchanged, so the veto quantity
   changes (inference from the branch content, not verified against September).
 - E11b: the pT2 scale of the September efficiency file is not verified (probably raw pT2).
-- `binning_prior_AA.config` (edited by the 12-04 `run_septvariant.sh`) does not exist in this chain; nothing corresponds to it.
-- The 12-04 emulations (`run_septvariant.sh`, other chain) are a guide only: none, comb, veto, floor, samples, all: 30-50 % not run
+- `binning_prior_AA.config` (edited by the earlier `run_septvariant.sh`) does not exist in this chain; nothing corresponds to it.
+- The earlier emulations (`run_septvariant.sh`, other chain) are a guide only: none, comb, veto, floor, samples, all: 30-50 % not run
   there; 10-30 % top bin 2.05 / 1.75 / 1.75 / 1.88 / 1.76 / 1.60 against the September 1.14.
 
 ## Files

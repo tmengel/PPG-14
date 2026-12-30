@@ -43,9 +43,9 @@
 #include <vector>
 
 int fake_vs_bkg_v1( const std::string & filldir = "/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_combclosure_20261223/fill",
-                    const std::string & simtxt  = "/sphenix/user/tmengel/ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/comb_closure_sim_v1/comb_closure_sim.txt",
+                    const std::string & simtxt  = "plots/crosschecks/comb_closure_sim_v1/comb_closure_sim.txt",
                     const std::string & rundir  = "/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/runs/nominal",
-                    const std::string & outdir  = "/sphenix/user/tmengel/ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/fake_vs_bkg_v1" )
+                    const std::string & outdir  = "plots/crosschecks/fake_vs_bkg_v1" )
 {
     SetsPhenixStyle();
     gSystem -> Exec( Form( "mkdir -p %s", outdir.c_str() ) );

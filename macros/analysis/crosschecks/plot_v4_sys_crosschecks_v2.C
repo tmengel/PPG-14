@@ -29,9 +29,10 @@
 #include <string>
 #include <vector>
 
-int plot_v4_sys_crosschecks_v2( const std::string & cand = "/sphenix/user/tmengel/ppg14/candidates/a2w_jer_sumw_v1",
+int plot_v4_sys_crosschecks_v2( const std::string & cand = "",
                                 const std::string & outdir = "plots/v4" )
 {
+    if ( cand.empty() ) { std::cerr << "plot_v4_sys_crosschecks_v2: give the candidate directory (record of an earlier chain)" << std::endl; return 1; }
     SetsPhenixStyle();
     gSystem -> Exec( Form( "mkdir -p %s", outdir.c_str() ) );
     const std::string sys = cand + "/production/unfolding/sys/", run = cand + "/output/unfolding/NEWTREND/A1_scaled/perbin/";

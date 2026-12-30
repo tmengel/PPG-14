@@ -1,6 +1,6 @@
 // note_xj_before_after_v1.C
 // Purpose: figure of the analysis note "x_J before and after the binning correction" with the systematic boxes of
-//          the published recipe (v13). Same layout as figure 2 of proj_correction_v9.C, but read from the stored
+//          the published systematics. Same layout as figure 2 of systematics/sys_binning_correction.C, but read from the stored
 //          v13 file instead of recomputed, so the boxes are the ones of the final result.
 // Input:   proj_correction_v13.root (results/final/sys): h_xj_{before,after}_<tag> (bin error = stat),
 //          g_sys_{before,after}_<tag> (asymmetric total systematic), h_rel_method_after_<tag> (RMS of the three

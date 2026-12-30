@@ -14,7 +14,7 @@ source "${DIJET_ANA}/setup.sh" > /dev/null || { echo "ERROR: setup.sh"; exit 1; 
 B=/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221
 OUT=${FFIT_OUT:-${B}/forward_fit_v2}
 MODELS=${DIJET_ANA}/output/unfolding/inputs/model_truth/models_nagle_20261218.root
-PP=${FFIT_PP:-/sphenix/user/tmengel/ppg14/slides/pp_aajes_ceo_20261217/plots/jes_v2/pp_final_hists_aajes.root}
+PP=${FFIT_PP:-${DIJET_ANA}/output/systematics/inputs/pp_final_hists_aajes.root}
 [ -s "${MODELS}" ] && [ -s "${PP}" ] || { echo "ERROR: missing ${MODELS} or ${PP}"; exit 1; }
 X=${DIJET_ANA}/macros/analysis
 export ROOT_INCLUDE_PATH="${OFFLINE_MAIN}/rootmacros:${DIJET_ANA}/src/dijetana:${X}/crosschecks:${X}/unfolding:${ROOT_INCLUDE_PATH}"   # the order of the working interactive runs

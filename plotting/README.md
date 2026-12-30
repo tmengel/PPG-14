@@ -2,16 +2,20 @@
 
 ## Final result
 
+The tables and figures of the published result are made by `../macros/analysis/make_final_results.sh` (`../docs/REPRODUCTION.md`);
+its result-figure macro is `results/plot_final.C`. The drivers here are those of the projection before the binning correction and
+of the note figures of the method.
+
 | Driver | Does |
 |---|---|
-| `make_results_aajes_v2.sh results <run base>` | `<x_J>` and statistical errors (`xjSystematics.C`), systematics (`unfold_sys_v3.C`), result figures (`results/plot_final_aajes_v2.C`) into `<run base>/sys` and `<run base>/plots/final_v2`; never overwrites |
-| `make_paper_figures.sh <run base> <p+p base> <outdir>` | p+p comparison, paper x_J figures, paper delta-phi figures into `<outdir>/{pp_cmp,pp_cmp_jes,pp,paper}` |
-| `make_final_plots_aajes_v3.sh <run base> <outdir>` | result figures only, with `results/plot_final_aajes_v3.C` (= v2 numbers): `RESULT_LOOK=new` (default) renames the comparison legend and sets the ratio range of the comparison with the preliminary result to 0-2.8 with a taller comparison frame; `old` is pixel-identical to v2. Needs `<run base>/sys/unfold_sys_v3.root` |
+| `make_results_aajes_v2.sh results <run base>` | `<x_J>` and statistical errors (`xjSystematics.C`), systematics of the projection (`unfold_sys_v3.C`), figures (`results/plot_final_aajes_v2.C`) into `<run base>/sys` and `<run base>/plots/final_v2`; never overwrites |
+| `make_paper_figures.sh <run base> <p+p base> <outdir>` | p+p comparison before the binning correction, x_J figures with `paper_xj.C`, delta-phi figures into `<outdir>/{pp_cmp,pp_cmp_jes,pp,paper}` |
+| `make_final_plots_aajes_v3.sh <run base> <outdir>` | figures only, with `results/plot_final_aajes_v3.C` (= v2 numbers, other legend names and ratio range) |
 | `make_note_figures_aajes.sh <run base> <outdir> [steps]` | note figures (flow trend, subtraction examples, iteration scan, full closure, control, calibration); variables in its header |
 
 Figure by figure: `docs/FIGURES.md`.
 
-## Record (2026-12-16, earlier nominals)
+## Record (earlier stages of the chain)
 
 The text below was written for the A1_scaled / A2W_JER_SUMW stages. `make_results.sh`, `make_results_v2.sh` and
 `make_results_aajes_v1.sh` are not in this repository; `make_plots.sh`, `make_note_plots.sh`, `note/` and
@@ -27,7 +31,7 @@ opened where stated.
 | File | Does |
 |---|---|
 | `make_results_v2.sh <run base> [tag]` | tables of the A2W_JER_SUMW result (12-17): `../macros/analysis/unfolding/xjSystematics_v2.C` on `output/unfolding/<run base>`, window 30-43.2 GeV, no projection term; writes `<run base>/sys/<tag>_perbin_w30{.txt,_mean.txt,.root,.log}`, never overwrites. Same call as the stored tables |
-| `make_results_aajes_v2.sh {targets,results} <run base>` | tables and figures of the nominal A2W_AAJES_IS with the final systematic recipe (12-17): `xjSystematics.C` (<x_J>, stat; window bins 8-10), `../macros/analysis/unfolding/unfold_sys_v3.C` (JES +-2.6 %, JER up/down, comb, prior update PRIMER2_nominal vs nominal), `results/plot_final_aajes_v2.C` (x_J, relative uncertainties, five-result comparison, comparison with the preliminary) into `<run base>/plots/final_v2`. Checks the needed variations first, never overwrites. Run on `aajes_is_20261217` |
+| `make_results_aajes_v2.sh {targets,results} <run base>` | tables and figures of the projection without the binning correction: `xjSystematics.C` (<x_J>, stat; window bins 8-10), `../macros/analysis/unfolding/unfold_sys_v3.C` (JES +-2.6 %, JER up/down, comb, prior update PRIMER2_nominal vs nominal), `results/plot_final_aajes_v2.C` (x_J, relative uncertainties, five-result comparison, comparison with the preliminary) into `<run base>/plots/final_v2`. Checks the needed variations first, never overwrites. Run on `aajes_is_20261217` |
 | `make_results_aajes_v1.sh <run base>` | superseded record (JEWEL / mirror recipe): `xjSystematics.C` (<x_J>, stat; window bins 8-10), `../macros/analysis/unfolding/unfold_sys_v2.C` (recipe: JES +-2.6 %, JER up/down, comb, JEWEL prior, mirror in 0-10 %), `results/plot_final_aajes_v1.C` (x_J, relative uncertainties, comparison). Never overwrites. Run on `aajes_is_20261217` |
 | `make_results.sh [run base]` (A1_scaled stage, archived 12-17) | x_J per bin with statistical and systematic uncertainties and `<x_J>` of `output/unfolding/<run base>` (default `final_trend2_127cnn_it2222`), with `../macros/analysis/unfolding/xjSystematics.C` compiled in scratch; writes `<run base>/sys/<RESPONSE_SCHEME>_perbin_w30{.txt,_mean.txt,.root,.log}`. Skips a run base without results, never overwrites. About 1 minute |
 | `make_plots.sh` | Result figures from that systematics file (`SYSFILE`, default `${UNFOLD_RUN_BASE}/sys/<RESPONSE_SCHEME>_perbin_w30.root`) with the two macros of `results/`. `MODEL=""` or `PP=""` switches an overlay off. Tested, about 40 s |

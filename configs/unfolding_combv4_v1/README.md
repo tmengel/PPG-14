@@ -1,6 +1,6 @@
 # unfolding_combv4_v1
 
-Cross checks of the combinatoric shape with a fourth harmonic (J. Nagle, 2026-12-23, item 3), run with
+Cross checks of the combinatoric shape with a fourth harmonic (review item 3), run with
 `condor/analysis/final_v2_combv4_v1.{sh,job}` into `final_v2_20261221/combv4_v1/<name>`.
 
 | Directory | Config |

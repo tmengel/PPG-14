@@ -1,6 +1,6 @@
 # Cross check: final_v2 nominal with the sub1 jets
 
-Written 2026-12-22. This is a cross check, not part of the result or of the systematics.
+This is a cross check, not part of the result or of the systematics.
 
 ## What it is
 
@@ -10,7 +10,7 @@ The final_v2 nominal (four centrality classes, variation "nominal" only) is run 
 (EM-fraction and legacy, R = 0.3, `set_jet_radius(0.3)`, minimum calibrated pT 5 GeV). Everything downstream of the trees reads it
 by name, so no new trees are needed.
 
-Branch check, 2026-12-22, on one data tree, one embedding skim and one MDC2 skim: every `sub1_jet_*`, `sub1_rc_*` and `sub1_njet`
+Branch check on one data tree, one embedding skim and one MDC2 skim: every `sub1_jet_*`, `sub1_rc_*` and `sub1_njet`
 branch is filled. There is no empty branch and no missing calibration.
 
 ## What is re-derived for sub1
@@ -46,8 +46,8 @@ These inputs were derived for rhonf and are used unchanged:
 
 | File | Role |
 |---|---|
-| `macros/calibrations/aa_residual_jes/emf_response_maps_v2.C` | `emf_response_maps_v1.C` (the desk's `l28_emf_maps_v1.C`) with a 5th argument for the collection. With "rhonf" it gives the same 156 histograms as v1, bin for bin |
-| `condor/sim/emfmap_sub1_v1.{sh,job}` | 18 map parts, staged like the desk job that made the rhonf maps |
+| `macros/calibrations/aa_residual_jes/emf_response_maps_v2.C` | `emf_response_maps_v1.C` with a 5th argument for the collection. With "rhonf" it gives the same 156 histograms as v1, bin for bin |
+| `condor/sim/emfmap_sub1_v1.{sh,job}` | 18 map parts, staged like the job that made the rhonf maps |
 | `condor/sim/aajes_fit_sub1_v1.{sh,job}` | checks the part count, hadds the parts, runs `aa_residual_jes_v1.C` |
 | `condor/data/aajes_chunk_sub1_v1.{sh,job}` | `aajes_chunk_v1` with `JET_COLL` and the sub1 residual JES (358 chunks) |
 | `condor/data/aajes_merge_sub1_v1.{sh,job}` | `aajes_merge_v1` with `JET_COLL` (also passed to `subleading_eff.C`) |
@@ -88,7 +88,7 @@ condor_submit condor/analysis/sub1_unfold_v1.job     # 6. 4 jobs, after 3b and 5
 Before step 6, check the response sets: `${FINAL_STORE}/response_sets/nom_emf_sub1/nevents.txt` must list the same 13 samples as the rhonf set (`jet5`, `jet10e`, `jet10m`, `jet10n`,
 `jet15e`, `jet15n`, `jet20e`, `jet30e`, `jet40e`, `jet50e`, `jet10`, `jet20`, `jet30`).
 
-Downstream: the statistical toys and the projection correction (`proj_correction_stat_v1.sh`, `proj_correction_v9.C`) read a
+Downstream: the statistical toys and the projection correction (`proj_correction_stat_v1.sh`, `macros/analysis/systematics/sys_binning_correction.C`) read a
 nominal run. Point them at `${FINAL_STORE}/unfold/views/nominal`. That part is not prepared here.
 
 ### Optional: trend refit for sub1
@@ -101,7 +101,7 @@ nominal run. Point them at `${FINAL_STORE}/unfold/views/nominal`. That part is n
 3. Run step 6 again with `SUB1_CFGDIR=<new dir>` and `SUB1_UNFOLD_BASE=${FINAL_STORE}/unfold_trendsub1`, after `make_rundir.sh` for
    that base.
 
-## Local tests (2026-12-22, sphnxuser02, outputs in /tmp/sub1_xchk)
+## Local tests (outputs in /tmp/sub1_xchk)
 
 - **Maps.** On 2 Jet30 files, `emf_response_maps_v2.C` with "rhonf" equals v1 in all 156 histograms. With "sub1", 59 of the 156
   differ.

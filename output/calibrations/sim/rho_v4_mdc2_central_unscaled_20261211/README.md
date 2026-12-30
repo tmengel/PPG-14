@@ -7,7 +7,7 @@ pass `condor/sim/mdc2_mb_tree_v1.job`. Made on 12-11; the md5 sums are in `MANIF
   - 600 of 600 jobs, 0 failed, 2,997,600 events read.
   - The job log says "scales 1.00 1.00 1.00".
   - It was merged with `NEXPECT=600 macros/calibrations/mdc2_ue_central/merge.sh ue2 N/mdc2_ue_central_v003_unscaled`.
-  - Per layer, 20,664 of 24,960 bins were fitted and 4,296 were filled from neighbours.
+  - Per layer, 20,664 of 24,960 bins were fitted and 4,296 were filled from neighbors.
   - Library ana.589 + rho candidate 6, CDB tag MDC2.
 - `knee.txt` is a copy of `../rho_cand4_mdc2_central_20261209/knee.txt`.
 - `smap_payload.root` is a copy of `remake_20261206/mdc2_ue_central_v001/smap_payload.root`. Neither file depends on the scales.

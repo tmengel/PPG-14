@@ -1,6 +1,6 @@
 # uevar_v1: variations of the underlying-event resolution term (2026-12-23)
 
-Tables for the cross check of the second smearing term (J. Nagle, 12-23, item 9), in the format of
+Tables for the cross check of the second smearing term (review item 9), in the format of
 `../A2w_unscaled_sumet/ue_mb_mb_unscaled_uesumet_core_applied.txt` (the nominal). Used by `condor/sim/match_uevar_v1.sh`.
 
 | File | Term |

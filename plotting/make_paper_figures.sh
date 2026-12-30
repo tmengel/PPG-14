@@ -9,7 +9,7 @@
 #   pp_cmp/, pp_cmp_jes/   fiveidx_unfold_compare_v3.C on the p+p runs (compare.txt: x_J values, refolding)
 #   pp/                    note_pp_compare_aajes_v2.C: pp_compare.pdf, pp_values.txt, pp_final_hists_aajes.root (stat = response (+)
 #                          data toys, boxes = JER (+) JES per side)
-#   paper/                 paper_xj_aajes_v2.C: h_final_xj_unfolded_AA_cent_all_*, h_final_jewel_*_cent_<c>_*, h_final_hybrid_*_cent_0_*,
+#   paper/                 paper_xj.C: h_final_xj_unfolded_AA_cent_all_*, h_final_jewel_*_cent_<c>_*, h_final_hybrid_*_cent_0_*,
 #                          paper_xj_values_*.txt; paper_comb_dphi_aajes_v1.C: dphi_COMB_modulation_AA_cent_<c>_r03_*
 # The macros are compiled in a scratch copy. A few minutes, interactive node.
 set -euo pipefail
@@ -32,7 +32,7 @@ done
 [ -e "${OUT}" ] && { echo "ERROR: ${OUT} exists; not overwritten"; exit 1; }
 mkdir -p "${OUT}"; OUT=$(readlink -f "${OUT}")
 SCR=$(mktemp -d "${TMPDIR:-/tmp}/make_paper_figures.XXXXXX")
-cp "${DIJET_ANA}/macros/analysis/crosschecks/fiveidx_unfold_compare_v3.C" "${DIJET_ANA}"/macros/analysis/figures/{note_pp_compare_aajes_v2,paper_xj_aajes_v2,paper_comb_dphi_aajes_v1}.C "${SCR}/"
+cp "${DIJET_ANA}/macros/analysis/crosschecks/fiveidx_unfold_compare_v3.C" "${DIJET_ANA}"/macros/analysis/figures/{note_pp_compare_aajes_v2,paper_xj,paper_comb_dphi_aajes_v1}.C "${SCR}/"
 ln -s "${DIJET_ANA}/output/comparisons" "${SCR}/results"     # note_pp_compare reads results/{september,preliminary}/final_hists
 PPCFG=${DIJET_ANA}/configs/unfolding_pp_lead26_v1/emf_div/binning_AA.config
 R=perbin/one_update_perbin
@@ -44,8 +44,8 @@ root -l -b -q "fiveidx_unfold_compare_v3.C+(\"p+p=${PP}/nominal/${R}@0;JES up=${
 root -l -b -q "note_pp_compare_aajes_v2.C+(\"${OUT}/pp_cmp/compare.txt\",\"${OUT}/pp_cmp_jes/compare.txt\",\"${PP}/nominal/${R}\",\"${OUT}/pp\")" > "${SCR}/pp.log" 2>&1 \
     || { echo "ERROR: note_pp_compare_aajes_v2.C, see ${SCR}/pp.log"; exit 1; }
 MT=${DIJET_ANA}/output/unfolding/inputs/model_truth
-root -l -b -q "paper_xj_aajes_v2.C+(\"${B}/sys/unfold_sys_v3.root\",\"${OUT}/pp/pp_final_hists_aajes.root\",\"${MT}/JEWEL_xj_centrality.root\",\"${MT}/XJ_YIELDS.root\",\"${OUT}/paper\",\"_aajes_pu_20261217\")" > "${SCR}/paper_xj.log" 2>&1 \
-    || { echo "ERROR: paper_xj_aajes_v2.C, see ${SCR}/paper_xj.log"; exit 1; }
+root -l -b -q "paper_xj.C+(\"${B}/sys/unfold_sys_v3.root\",\"${OUT}/pp/pp_final_hists_aajes.root\",\"${MT}/JEWEL_xj_centrality.root\",\"${MT}/XJ_YIELDS.root\",\"${OUT}/paper\",\"_aajes_pu_20261217\")" > "${SCR}/paper_xj.log" 2>&1 \
+    || { echo "ERROR: paper_xj.C, see ${SCR}/paper_xj.log"; exit 1; }
 root -l -b -q "paper_comb_dphi_aajes_v1.C+(\"${D}/unfolding_hists\",\"${DIJET_ANA}/configs/unfolding_aajes_is\",\"${OUT}/paper\",\"_aajes_20261217\")" > "${SCR}/paper_dphi.log" 2>&1 \
     || { echo "ERROR: paper_comb_dphi_aajes_v1.C, see ${SCR}/paper_dphi.log"; exit 1; }
 cp "${SCR}"/*.log "${OUT}/"

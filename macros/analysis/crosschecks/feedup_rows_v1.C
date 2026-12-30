@@ -55,7 +55,7 @@ int feedup_rows_v1( const std::string & pairdir  = "/sphenix/tg/tg01/jets/tmenge
                     const std::string & config   = "/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_AA.config",
                     const std::string & rundir   = "/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/runs/nominal",
                     const std::string & lead20   = "/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_feedup_20261228/lead20/unfolding_hists",
-                    const std::string & outdir   = "/sphenix/user/tmengel/ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/feedup_v1",
+                    const std::string & outdir   = "plots/crosschecks/feedup_v1",
                     const long maxev = -1 )
 {
     SetsPhenixStyle();

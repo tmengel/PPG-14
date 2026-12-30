@@ -1,6 +1,6 @@
 # t0_fallback: main-bunch t0 of the runs without bunch classes in the centrality payload
 
-`t0_fallback.txt` (columns run, t0 [ns], t0_rms [ns], source) holds the main-bunch t0 centre of the 15 runs of the nominal
+`t0_fallback.txt` (columns run, t0 [ns], t0_rms [ns], source) holds the main-bunch t0 center of the 15 runs of the nominal
 127 whose calo004 `CentralityScale` payload has no bunch classes: 54423, 54485, 54487, 54488, 54591, 54932 (six of the
 118 runs) and the nine late runs 54677, 54684, 54689, 54693, 54697, 54754, 54768, 54794, 54798.
 

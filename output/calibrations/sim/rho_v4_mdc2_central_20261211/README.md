@@ -6,7 +6,7 @@ Payload directory of `condor/sim/mdc2_reco_v5_v4rho_campaign.job` (mdc2_v003). M
 - `rho_ue_payload.root`: step ue2 of cluster 1024910 (sphnxuser05), 300 of 300 jobs, 0 failed, 2,997,600 events read, merged with
   `macros/calibrations/mdc2_ue_central/merge.sh` from `/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/mdc2_ue_central_v002/`.
   HIJING scales on the whole towers EMCal / IHCal / OHCal 0.99 / 1.29 / 1.34 (job log: "scales 0.99 1.29 1.34"). Library ana.589 +
-  rho candidate 6. 20,664 of 24,960 (ieta, z, Q') bins fitted per layer, 4,296 filled from neighbours.
+  rho candidate 6. 20,664 of 24,960 (ieta, z, Q') bins fitted per layer, 4,296 filled from neighbors.
 - `knee.txt`: copy of `../rho_cand4_mdc2_central_20261209/knee.txt` (MBD only, independent of the scales).
 - `smap_payload.root`: copy of `remake_20261206/mdc2_ue_central_v001/smap_payload.root` (tower shape ratios, independent of the scales).
 

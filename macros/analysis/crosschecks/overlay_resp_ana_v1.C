@@ -52,7 +52,7 @@ int overlay_resp_ana_v1( const std::string & filldir = "/sphenix/tg/tg01/jets/tm
                          const std::string & rundir  = "/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/runs/nominal",
                          const std::string & pairdir = "/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/a2w_aajes_is_20261217/response_sets/nom_emf_rhonf/exclusive",
                          const std::string & config  = "/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_AA.config",
-                         const std::string & outdir  = "/sphenix/user/tmengel/ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/overlay_eff_v1/resp",
+                         const std::string & outdir  = "plots/crosschecks/overlay_eff_v1/resp",
                          const long maxev = -1 )
 {
     SetsPhenixStyle();

@@ -1,6 +1,6 @@
 # configs/unfolding_bchecks_20261221
 
-Check configuration for item B9 of J. Nagle's final review (`condor/analysis/nagle_bcheck_v1.sh`, check `trend`). Not a configuration
+Check configuration for review item B9 (`condor/analysis/nagle_bcheck_v1.sh`, check `trend`). Not a configuration
 of the result.
 
 | File | What |

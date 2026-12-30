@@ -1,0 +1,12 @@
+# <x_J> over 0.28 < x_J < 1, truth leading jet 30-43.2 GeV, after the binning correction (from proj_correction_v9.txt)
+# stat = toy spread (200 data toys with the prior per toy, 100 response toys per method; p+p prior fixed)
+# sys (recipe v11) = JES (+) JER (+) comb (+) max(prior update, closure) (+) method (+) iterations (+) inclusive
+#   inclusive = min( |inclusive selection - nominal|, |result without the efficiency correction - nominal| ) (Au+Au)
+#   JES = larger of the +-2.6 % shifts (+) residual Au+Au correction set to unity below 25 GeV; comb = level, v22, v33, sideband range (+) non-closure
+#   iterations = larger change of (1, 1) and (3, 3) against (2, 2); closure = reweighted truth, per-(pT1, pT2) generator
+class     <x_J>   stat    sys_up  sys_dn | JES    JER    comb   prior-update closure method iterations inclusive
+0-10 %    0.5732  0.0135  0.0618  0.0618 | 0.0228 0.0073 0.0157 0.0411       0.0130  0.0020 0.0319 0.0170
+10-30 %   0.6713  0.0098  0.0486  0.0486 | 0.0166 0.0134 0.0125 0.0004       0.0115  0.0020 0.0363 0.0173
+30-50 %   0.7226  0.0104  0.0106  0.0106 | 0.0076 0.0044 0.0029 0.0009       0.0037  0.0020 0.0028 0.0004
+50-90 %   0.7476  0.0145  0.0122  0.0122 | 0.0068 0.0049 0.0008 0.0064       0.0050  0.0021 0.0056 0.0000
+p+p       0.7747  0.0013  0.0078  0.0090 | 0.0038 0.0050 -      -            -       0.0022 0.0061 -

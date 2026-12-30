@@ -18,7 +18,7 @@ cp ${N}/mdc2_mb_tree_v1_unscaled/mbtree_v1_*.root "${WORK}/mb/"
 cp ${N}/ue_sumet_lead24_20261212/cones/cevents_mb_unscaled.root ${N}/ue_sumet_lead24_20261212/cones/cevents_data.root "${WORK}/"
 ls "${WORK}"/mb/*.root > "${WORK}/mb.list"
 cp macros/analysis/crosschecks/feedup_mb_v1.C "${WORK}/"
-W=/sphenix/user/tmengel/ppg14/output/ue_smearing/ue_mb_lead24_20261213/ue_mb_mb_unscaled_weight.txt
+W=${DIJET_ANA}/output/ue_smearing/ue_mb_lead24_20261213/ue_mb_mb_unscaled_weight.txt
 E=/sphenix/tg/tg01/jets/tmengel/ppg14/desk03_aaJES_20261217/data_v2/efficiency/probability_hists_AA_r03_rhonf_emf_div_notube.root
 C=${DIJET_ANA}/output/calibrations
 cd "${WORK}"

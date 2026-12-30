@@ -12,7 +12,7 @@
 // v1 had the JER only.
 // Outputs: <outdir>/pp_compare.pdf   re-unfolded p+p (stat bars, JER (+) JES boxes) against the September and the preliminary p+p, ratio below
 //          <outdir>/pp_final_hists_aajes.root  h_final_xj_pp_unfold_range_1_iter_1, g_final_xj_pp_systematics_range_1_iter_1
-//                   (names of the September final_hists, so that paper_xj_aajes_v2.C reads it as the p+p reference)
+//                   (names of the September final_hists, so that paper_xj.C reads it as the p+p reference)
 //          <outdir>/pp_values.txt
 //   root -l -b -q 'macros/analysis/figures/note_pp_compare_aajes_v2.C("<compare.txt>","<compare_jes.txt>","<rundir>","<outdir>")'
 #include <sPhenixStyle.C>

@@ -3,11 +3,11 @@
 # varied up / down by the closure of the combinatoric subtraction on PYTHIA embedded into minimum-bias data (runs OVLUP / OVLDN of
 # condor/analysis/final_v2_ncorr_v4.job) against the nominal, with the nominal binning correction of the class
 # (macros/analysis/crosschecks/w2_xchk_xj_v3.C, unchanged).
-# Usage: var_comb_nc_ovl_run_v1.sh <outdir> [corr file, default the published proj_correction_v13.root] [store, default final_v2_20261221]
+# Usage: var_comb_nc_ovl_run_v1.sh <outdir> <corr file: proj_correction_v13.root, steps/comb_nonclosure of make_final_results.sh> [store, default final_v2_20261221]
 set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT=${1:?Usage: var_comb_nc_ovl_run_v1.sh <outdir> [corr file] [store]}
-CORR=${2:-/sphenix/user/tmengel/ppg14/results/final/sys/proj_correction_v13.root}
+CORR=${2:?Usage: var_comb_nc_ovl_run_v1.sh <outdir> <corr file> [store]}
 B=${3:-/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221}
 export DIJET_SETUP_QUIET=1
 set +u; source "${script_dir}/../../../setup.sh" < /dev/null > /dev/null 2>&1; set -u

@@ -49,7 +49,7 @@
 int fake_vs_bkg_trees_v1( const std::string & pairdir = "/sphenix/tg/tg01/jets/tmengel/ppg14/remake_20261211_calo004/a2w_aajes_is_20261217/response_sets/nom_emf_rhonf/exclusive",
                           const std::string & config  = "/sphenix/user/tmengel/PPG-14/configs/unfolding_final_v2/binning_AA.config",
                           const std::string & rundir  = "/sphenix/tg/tg01/jets/tmengel/ppg14/final_v2_20261221/runs/nominal",
-                          const std::string & outdir  = "/sphenix/user/tmengel/ppg14/slides/nagle_review_ceo_20261221/plots/final_v2/fake_vs_bkg_v1",
+                          const std::string & outdir  = "plots/crosschecks/fake_vs_bkg_v1",
                           const std::string & only    = "",
                           const long maxev = -1 )
 {
